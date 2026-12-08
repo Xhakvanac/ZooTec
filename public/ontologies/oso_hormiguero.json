@@ -1,0 +1,2780 @@
+{
+  "_comment": "Generado para WebVOWL (VOWL 2.0 / compatible con WebVOWL 1.1.7) desde core_base.owl + oso_hormiguero.owl",
+  "header": {
+    "languages": [
+      "es",
+      "undefined"
+    ],
+    "baseIris": [
+      "http://www.w3.org/2000/01/rdf-schema",
+      "http://www.w3.org/2001/XMLSchema",
+      "http://bioontoapp.edu/ontologies/core",
+      "http://bioontoapp.edu/ontologies/oso_hormiguero"
+    ],
+    "title": {
+      "es": "Ontología del Oso Hormiguero"
+    },
+    "iri": "http://bioontoapp.edu/ontologies/oso_hormiguero",
+    "version": "1.0.0",
+    "author": [
+      "Integrante Base (Oso Hormiguero)"
+    ],
+    "description": {
+      "es": "Ontología base de la familia Myrmecophagidae (osos hormigueros): incluye al Oso Hormiguero Gigante (Yurumí), al Tamandúa y al Serafín del Platanar, con sus hábitats, superpoderes físicos, dieta de insectos sociales e inferencias lógicas."
+    }
+  },
+  "namespace": [
+    {
+      "name": "core",
+      "iri": "http://bioontoapp.edu/ontologies/core#"
+    },
+    {
+      "name": "oso_hormiguero",
+      "iri": "http://bioontoapp.edu/ontologies/oso_hormiguero#"
+    },
+    {
+      "name": "xsd",
+      "iri": "http://www.w3.org/2001/XMLSchema#"
+    },
+    {
+      "name": "owl",
+      "iri": "http://www.w3.org/2002/07/owl#"
+    },
+    {
+      "name": "rdfs",
+      "iri": "http://www.w3.org/2000/01/rdf-schema#"
+    }
+  ],
+  "class": [
+    {
+      "id": "thing56",
+      "type": "owl:Thing"
+    },
+    {
+      "id": "class1",
+      "type": "owl:Class"
+    },
+    {
+      "id": "class2",
+      "type": "owl:Class"
+    },
+    {
+      "id": "class3",
+      "type": "owl:Class"
+    },
+    {
+      "id": "class4",
+      "type": "owl:Class"
+    },
+    {
+      "id": "class5",
+      "type": "owl:Class"
+    },
+    {
+      "id": "class6",
+      "type": "owl:Class"
+    },
+    {
+      "id": "class7",
+      "type": "owl:Class"
+    },
+    {
+      "id": "class8",
+      "type": "owl:Class"
+    },
+    {
+      "id": "class9",
+      "type": "owl:Class"
+    },
+    {
+      "id": "class10",
+      "type": "owl:Class"
+    },
+    {
+      "id": "class11",
+      "type": "owl:Class"
+    },
+    {
+      "id": "class12",
+      "type": "owl:Class"
+    },
+    {
+      "id": "class13",
+      "type": "owl:Class"
+    },
+    {
+      "id": "class14",
+      "type": "owl:Class"
+    },
+    {
+      "id": "class15",
+      "type": "owl:Class"
+    },
+    {
+      "id": "class16",
+      "type": "owl:Class"
+    },
+    {
+      "id": "class17",
+      "type": "owl:Class"
+    },
+    {
+      "id": "class18",
+      "type": "owl:Class"
+    },
+    {
+      "id": "class19",
+      "type": "owl:Class"
+    },
+    {
+      "id": "class20",
+      "type": "owl:Class"
+    },
+    {
+      "id": "class21",
+      "type": "owl:Class"
+    },
+    {
+      "id": "class22",
+      "type": "owl:Class"
+    },
+    {
+      "id": "class23",
+      "type": "owl:Class"
+    },
+    {
+      "id": "class24",
+      "type": "owl:Class"
+    },
+    {
+      "id": "class25",
+      "type": "owl:Class"
+    },
+    {
+      "id": "class26",
+      "type": "owl:Class"
+    },
+    {
+      "id": "class27",
+      "type": "owl:Class"
+    },
+    {
+      "id": "class28",
+      "type": "owl:Class"
+    },
+    {
+      "id": "class29",
+      "type": "owl:Class"
+    },
+    {
+      "id": "class30",
+      "type": "owl:Class"
+    },
+    {
+      "id": "class31",
+      "type": "owl:Class"
+    },
+    {
+      "id": "class32",
+      "type": "owl:Class"
+    },
+    {
+      "id": "class33",
+      "type": "owl:Class"
+    },
+    {
+      "id": "class34",
+      "type": "owl:Class"
+    },
+    {
+      "id": "class35",
+      "type": "owl:Class"
+    },
+    {
+      "id": "class36",
+      "type": "owl:Class"
+    },
+    {
+      "id": "class37",
+      "type": "owl:Class"
+    },
+    {
+      "id": "class38",
+      "type": "owl:Class"
+    },
+    {
+      "id": "class39",
+      "type": "owl:Class"
+    },
+    {
+      "id": "class40",
+      "type": "owl:Class"
+    },
+    {
+      "id": "class41",
+      "type": "owl:Class"
+    },
+    {
+      "id": "class42",
+      "type": "owl:Class"
+    },
+    {
+      "id": "class43",
+      "type": "owl:Class"
+    },
+    {
+      "id": "class44",
+      "type": "owl:Class"
+    },
+    {
+      "id": "class45",
+      "type": "owl:Class"
+    },
+    {
+      "id": "class46",
+      "type": "owl:Class"
+    },
+    {
+      "id": "class47",
+      "type": "owl:Class"
+    },
+    {
+      "id": "class48",
+      "type": "owl:Class"
+    },
+    {
+      "id": "class49",
+      "type": "owl:Class"
+    },
+    {
+      "id": "class50",
+      "type": "owl:Class"
+    },
+    {
+      "id": "class51",
+      "type": "owl:Class"
+    },
+    {
+      "id": "class52",
+      "type": "owl:Class"
+    },
+    {
+      "id": "class53",
+      "type": "owl:Class"
+    },
+    {
+      "id": "class54",
+      "type": "owl:Class"
+    },
+    {
+      "id": "class55",
+      "type": "owl:Class"
+    },
+    {
+      "id": "datatype57",
+      "type": "rdfs:Datatype"
+    },
+    {
+      "id": "datatype58",
+      "type": "rdfs:Datatype"
+    },
+    {
+      "id": "datatype59",
+      "type": "rdfs:Datatype"
+    },
+    {
+      "id": "datatype60",
+      "type": "rdfs:Datatype"
+    },
+    {
+      "id": "datatype61",
+      "type": "rdfs:Datatype"
+    },
+    {
+      "id": "datatype62",
+      "type": "rdfs:Datatype"
+    },
+    {
+      "id": "datatype63",
+      "type": "rdfs:Datatype"
+    },
+    {
+      "id": "datatype64",
+      "type": "rdfs:Datatype"
+    },
+    {
+      "id": "datatype65",
+      "type": "rdfs:Datatype"
+    },
+    {
+      "id": "datatype66",
+      "type": "rdfs:Datatype"
+    },
+    {
+      "id": "datatype67",
+      "type": "rdfs:Datatype"
+    }
+  ],
+  "classAttribute": [
+    {
+      "id": "thing56",
+      "iri": "http://www.w3.org/2002/07/owl#Thing",
+      "baseIri": "http://www.w3.org/2002/07/owl",
+      "label": {
+        "IRI-based": "Thing",
+        "es": "Entidad (owl:Thing)"
+      }
+    },
+    {
+      "id": "class1",
+      "iri": "http://bioontoapp.edu/ontologies/core#Animal",
+      "baseIri": "http://bioontoapp.edu/ontologies/core",
+      "label": {
+        "es": "Animal",
+        "IRI-based": "Animal"
+      },
+      "instances": 0,
+      "comment": {
+        "es": "Ser vivo del reino Animalia que se desplaza, se alimenta de otros seres vivos y habita en algún ecosistema del planeta."
+      },
+      "attributes": [
+        "external"
+      ],
+      "subClasses": [
+        "class7",
+        "class8",
+        "class9",
+        "class32",
+        "class33",
+        "class34",
+        "class35",
+        "class36",
+        "class37",
+        "class38",
+        "class39",
+        "class54"
+      ]
+    },
+    {
+      "id": "class2",
+      "iri": "http://bioontoapp.edu/ontologies/core#Habitat",
+      "baseIri": "http://bioontoapp.edu/ontologies/core",
+      "label": {
+        "es": "Hábitat",
+        "IRI-based": "Habitat"
+      },
+      "instances": 0,
+      "comment": {
+        "es": "El hogar natural donde vive un animal y encuentra comida, agua y refugio."
+      },
+      "attributes": [
+        "external"
+      ],
+      "subClasses": [
+        "class19",
+        "class20",
+        "class21",
+        "class22",
+        "class23",
+        "class24"
+      ]
+    },
+    {
+      "id": "class3",
+      "iri": "http://bioontoapp.edu/ontologies/core#Alimentacion",
+      "baseIri": "http://bioontoapp.edu/ontologies/core",
+      "label": {
+        "es": "Alimentación",
+        "IRI-based": "Alimentacion"
+      },
+      "instances": 0,
+      "comment": {
+        "es": "Tipo de comida o recurso natural que consumen los animales para tener energía."
+      },
+      "attributes": [
+        "external"
+      ],
+      "subClasses": [
+        "class12",
+        "class13",
+        "class14"
+      ]
+    },
+    {
+      "id": "class4",
+      "iri": "http://bioontoapp.edu/ontologies/core#Taxonomia",
+      "baseIri": "http://bioontoapp.edu/ontologies/core",
+      "label": {
+        "es": "Taxonomía",
+        "IRI-based": "Taxonomia"
+      },
+      "instances": 0,
+      "comment": {
+        "es": "Clasificación científica que agrupa a los animales en grandes familias según sus parentescos."
+      },
+      "attributes": [
+        "external"
+      ],
+      "subClasses": [
+        "class25",
+        "class26",
+        "class27"
+      ]
+    },
+    {
+      "id": "class5",
+      "iri": "http://bioontoapp.edu/ontologies/core#EstadoConservacion",
+      "baseIri": "http://bioontoapp.edu/ontologies/core",
+      "label": {
+        "es": "Estado de Conservación",
+        "IRI-based": "EstadoConservacion"
+      },
+      "instances": 0,
+      "comment": {
+        "es": "Semáforo de la naturaleza (UICN) que indica si una especie está a salvo o necesita protección urgente."
+      },
+      "attributes": [
+        "external"
+      ],
+      "subClasses": [
+        "class15",
+        "class16",
+        "class17",
+        "class18"
+      ]
+    },
+    {
+      "id": "class6",
+      "iri": "http://bioontoapp.edu/ontologies/core#CaracteristicaFisica",
+      "baseIri": "http://bioontoapp.edu/ontologies/core",
+      "label": {
+        "es": "Característica Física",
+        "IRI-based": "CaracteristicaFisica"
+      },
+      "instances": 0,
+      "comment": {
+        "es": "Superpoder o rasgo especial del cuerpo de un animal que le ayuda a sobrevivir."
+      },
+      "attributes": [
+        "external"
+      ],
+      "subClasses": [
+        "class28",
+        "class47",
+        "class48",
+        "class49",
+        "class50",
+        "class51",
+        "class52"
+      ]
+    },
+    {
+      "id": "class7",
+      "iri": "http://bioontoapp.edu/ontologies/core#Herbivoro",
+      "baseIri": "http://bioontoapp.edu/ontologies/core",
+      "label": {
+        "es": "Herbívoro",
+        "IRI-based": "Herbivoro"
+      },
+      "instances": 0,
+      "comment": {
+        "es": "Animal que se alimenta principalmente de plantas, hojas, frutas o semillas."
+      },
+      "attributes": [
+        "external"
+      ],
+      "superClasses": [
+        "class1"
+      ]
+    },
+    {
+      "id": "class8",
+      "iri": "http://bioontoapp.edu/ontologies/core#Carnivoro",
+      "baseIri": "http://bioontoapp.edu/ontologies/core",
+      "label": {
+        "es": "Carnívoro",
+        "IRI-based": "Carnivoro"
+      },
+      "instances": 0,
+      "comment": {
+        "es": "Animal cuya dieta proviene de otros animales (incluidos insectos y pequeños vertebrados)."
+      },
+      "attributes": [
+        "external"
+      ],
+      "subClasses": [
+        "class10"
+      ],
+      "superClasses": [
+        "class1"
+      ]
+    },
+    {
+      "id": "class9",
+      "iri": "http://bioontoapp.edu/ontologies/core#Omnivoro",
+      "baseIri": "http://bioontoapp.edu/ontologies/core",
+      "label": {
+        "es": "Omnívoro",
+        "IRI-based": "Omnivoro"
+      },
+      "instances": 0,
+      "comment": {
+        "es": "Animal que puede comer tanto plantas y frutas como otros animales."
+      },
+      "attributes": [
+        "external"
+      ],
+      "superClasses": [
+        "class1"
+      ]
+    },
+    {
+      "id": "class10",
+      "iri": "http://bioontoapp.edu/ontologies/core#Insectivoro",
+      "baseIri": "http://bioontoapp.edu/ontologies/core",
+      "label": {
+        "es": "Insectívoro",
+        "IRI-based": "Insectivoro"
+      },
+      "instances": 0,
+      "comment": {
+        "es": "Carnívoro especializado que se alimenta casi exclusivamente de insectos."
+      },
+      "attributes": [
+        "external"
+      ],
+      "subClasses": [
+        "class11"
+      ],
+      "superClasses": [
+        "class8"
+      ]
+    },
+    {
+      "id": "class11",
+      "iri": "http://bioontoapp.edu/ontologies/core#Mirmecofago",
+      "baseIri": "http://bioontoapp.edu/ontologies/core",
+      "label": {
+        "es": "Mirmecófago",
+        "IRI-based": "Mirmecofago"
+      },
+      "instances": 0,
+      "comment": {
+        "es": "¡Experto en hormigas y termitas! Es un animal insectívoro cuya comida favorita son los insectos sociales."
+      },
+      "attributes": [
+        "external"
+      ],
+      "subClasses": [
+        "class41"
+      ],
+      "superClasses": [
+        "class10"
+      ]
+    },
+    {
+      "id": "class12",
+      "iri": "http://bioontoapp.edu/ontologies/core#InsectoSocial",
+      "baseIri": "http://bioontoapp.edu/ontologies/core",
+      "label": {
+        "es": "Insecto Social",
+        "IRI-based": "InsectoSocial"
+      },
+      "instances": 0,
+      "comment": {
+        "es": "Pequeños insectos como hormigas y termitas que viven organizados en grandes colonias."
+      },
+      "attributes": [
+        "external"
+      ],
+      "subClasses": [
+        "class45",
+        "class46"
+      ],
+      "superClasses": [
+        "class3"
+      ]
+    },
+    {
+      "id": "class13",
+      "iri": "http://bioontoapp.edu/ontologies/core#AlimentoVegetal",
+      "baseIri": "http://bioontoapp.edu/ontologies/core",
+      "label": {
+        "es": "Alimento Vegetal",
+        "IRI-based": "AlimentoVegetal"
+      },
+      "instances": 0,
+      "comment": {
+        "es": "Hojas, frutas, raíces, néctar o semillas que sirven de alimento."
+      },
+      "attributes": [
+        "external"
+      ],
+      "superClasses": [
+        "class3"
+      ]
+    },
+    {
+      "id": "class14",
+      "iri": "http://bioontoapp.edu/ontologies/core#PresaVertebrada",
+      "baseIri": "http://bioontoapp.edu/ontologies/core",
+      "label": {
+        "es": "Presa Vertebrada",
+        "IRI-based": "PresaVertebrada"
+      },
+      "instances": 0,
+      "comment": {
+        "es": "Peces, aves, reptiles o mamíferos que forman parte de la cadena alimenticia."
+      },
+      "attributes": [
+        "external"
+      ],
+      "superClasses": [
+        "class3"
+      ]
+    },
+    {
+      "id": "class15",
+      "iri": "http://bioontoapp.edu/ontologies/core#EnPeligroCritico",
+      "baseIri": "http://bioontoapp.edu/ontologies/core",
+      "label": {
+        "es": "En Peligro Crítico",
+        "IRI-based": "EnPeligroCritico"
+      },
+      "instances": 0,
+      "comment": {
+        "es": "Alerta roja: quedan muy pocos ejemplares en la naturaleza y necesitan ayuda inmediata."
+      },
+      "attributes": [
+        "external"
+      ],
+      "superClasses": [
+        "class5"
+      ]
+    },
+    {
+      "id": "class16",
+      "iri": "http://bioontoapp.edu/ontologies/core#EnPeligro",
+      "baseIri": "http://bioontoapp.edu/ontologies/core",
+      "label": {
+        "es": "En Peligro",
+        "IRI-based": "EnPeligro"
+      },
+      "instances": 1,
+      "comment": {
+        "es": "Alerta naranja: corre un riesgo muy alto de desaparecer si no cuidamos su hogar."
+      },
+      "individuals": [
+        {
+          "iri": "http://bioontoapp.edu/ontologies/oso_hormiguero#EstadoEnPeligroRegional",
+          "baseIri": "http://bioontoapp.edu/ontologies/oso_hormiguero",
+          "labels": {
+            "es": "En Peligro Regional",
+            "IRI-based": "EstadoEnPeligroRegional"
+          }
+        }
+      ],
+      "attributes": [
+        "external"
+      ],
+      "superClasses": [
+        "class5"
+      ]
+    },
+    {
+      "id": "class17",
+      "iri": "http://bioontoapp.edu/ontologies/core#Vulnerable",
+      "baseIri": "http://bioontoapp.edu/ontologies/core",
+      "label": {
+        "es": "Vulnerable",
+        "IRI-based": "Vulnerable"
+      },
+      "instances": 1,
+      "comment": {
+        "es": "Alerta amarilla: todavía hay poblaciones, pero su hábitat se está reduciendo y debemos protegerlo."
+      },
+      "individuals": [
+        {
+          "iri": "http://bioontoapp.edu/ontologies/oso_hormiguero#EstadoVulnerableUICN",
+          "baseIri": "http://bioontoapp.edu/ontologies/oso_hormiguero",
+          "labels": {
+            "es": "Vulnerable (UICN)",
+            "IRI-based": "EstadoVulnerableUICN"
+          }
+        }
+      ],
+      "attributes": [
+        "external"
+      ],
+      "superClasses": [
+        "class5"
+      ]
+    },
+    {
+      "id": "class18",
+      "iri": "http://bioontoapp.edu/ontologies/core#PreocupacionMenor",
+      "baseIri": "http://bioontoapp.edu/ontologies/core",
+      "label": {
+        "es": "Preocupación Menor",
+        "IRI-based": "PreocupacionMenor"
+      },
+      "instances": 1,
+      "comment": {
+        "es": "Semáforo verde: la especie tiene poblaciones saludables en la naturaleza."
+      },
+      "individuals": [
+        {
+          "iri": "http://bioontoapp.edu/ontologies/oso_hormiguero#EstadoPreocupacionMenor",
+          "baseIri": "http://bioontoapp.edu/ontologies/oso_hormiguero",
+          "labels": {
+            "es": "Preocupación Menor (UICN)",
+            "IRI-based": "EstadoPreocupacionMenor"
+          }
+        }
+      ],
+      "attributes": [
+        "external"
+      ],
+      "superClasses": [
+        "class5"
+      ]
+    },
+    {
+      "id": "class19",
+      "iri": "http://bioontoapp.edu/ontologies/core#SabanaTropical",
+      "baseIri": "http://bioontoapp.edu/ontologies/core",
+      "label": {
+        "es": "Sabana Tropical",
+        "IRI-based": "SabanaTropical"
+      },
+      "instances": 1,
+      "comment": {
+        "es": "Llanuras cálidas con pastos altos, árboles dispersos y muchísimos termiteros."
+      },
+      "individuals": [
+        {
+          "iri": "http://bioontoapp.edu/ontologies/oso_hormiguero#SabanaDelPantanal",
+          "baseIri": "http://bioontoapp.edu/ontologies/oso_hormiguero",
+          "labels": {
+            "es": "Sabana del Pantanal",
+            "IRI-based": "SabanaDelPantanal"
+          }
+        }
+      ],
+      "attributes": [
+        "external"
+      ],
+      "superClasses": [
+        "class2"
+      ]
+    },
+    {
+      "id": "class20",
+      "iri": "http://bioontoapp.edu/ontologies/core#BosqueTropical",
+      "baseIri": "http://bioontoapp.edu/ontologies/core",
+      "label": {
+        "es": "Bosque Tropical",
+        "IRI-based": "BosqueTropical"
+      },
+      "instances": 1,
+      "comment": {
+        "es": "Bosque lleno de árboles altos, lluvias frecuentes y gran variedad de animales."
+      },
+      "individuals": [
+        {
+          "iri": "http://bioontoapp.edu/ontologies/oso_hormiguero#BosqueTropicalMexicano",
+          "baseIri": "http://bioontoapp.edu/ontologies/oso_hormiguero",
+          "labels": {
+            "es": "Bosque Tropical de México",
+            "IRI-based": "BosqueTropicalMexicano"
+          }
+        }
+      ],
+      "attributes": [
+        "external"
+      ],
+      "superClasses": [
+        "class2"
+      ]
+    },
+    {
+      "id": "class21",
+      "iri": "http://bioontoapp.edu/ontologies/core#BosqueSeco",
+      "baseIri": "http://bioontoapp.edu/ontologies/core",
+      "label": {
+        "es": "Bosque Seco",
+        "IRI-based": "BosqueSeco"
+      },
+      "instances": 1,
+      "comment": {
+        "es": "Región cálida con estaciones secas prolongadas, matorrales y árboles resistentes."
+      },
+      "individuals": [
+        {
+          "iri": "http://bioontoapp.edu/ontologies/oso_hormiguero#BosqueSecoDelChaco",
+          "baseIri": "http://bioontoapp.edu/ontologies/oso_hormiguero",
+          "labels": {
+            "es": "Bosque Seco del Gran Chaco",
+            "IRI-based": "BosqueSecoDelChaco"
+          }
+        }
+      ],
+      "attributes": [
+        "external"
+      ],
+      "superClasses": [
+        "class2"
+      ]
+    },
+    {
+      "id": "class22",
+      "iri": "http://bioontoapp.edu/ontologies/core#SelvaBaja",
+      "baseIri": "http://bioontoapp.edu/ontologies/core",
+      "label": {
+        "es": "Selva Baja",
+        "IRI-based": "SelvaBaja"
+      },
+      "instances": 1,
+      "comment": {
+        "es": "Selva cálida y húmeda cerca de ríos y llanuras con abundante vegetación."
+      },
+      "individuals": [
+        {
+          "iri": "http://bioontoapp.edu/ontologies/oso_hormiguero#SelvaBajaCentroamericana",
+          "baseIri": "http://bioontoapp.edu/ontologies/oso_hormiguero",
+          "labels": {
+            "es": "Selva Baja Centroamericana",
+            "IRI-based": "SelvaBajaCentroamericana"
+          }
+        }
+      ],
+      "attributes": [
+        "external"
+      ],
+      "superClasses": [
+        "class2"
+      ]
+    },
+    {
+      "id": "class23",
+      "iri": "http://bioontoapp.edu/ontologies/core#SelvaAlta",
+      "baseIri": "http://bioontoapp.edu/ontologies/core",
+      "label": {
+        "es": "Selva Alta",
+        "IRI-based": "SelvaAlta"
+      },
+      "instances": 1,
+      "comment": {
+        "es": "Copas elevadas de bosques húmedos donde viven animales trepadores."
+      },
+      "individuals": [
+        {
+          "iri": "http://bioontoapp.edu/ontologies/oso_hormiguero#SelvaAltaAmazonica",
+          "baseIri": "http://bioontoapp.edu/ontologies/oso_hormiguero",
+          "labels": {
+            "es": "Copas de la Selva Amazónica",
+            "IRI-based": "SelvaAltaAmazonica"
+          }
+        }
+      ],
+      "attributes": [
+        "external"
+      ],
+      "superClasses": [
+        "class2"
+      ]
+    },
+    {
+      "id": "class24",
+      "iri": "http://bioontoapp.edu/ontologies/core#Humedal",
+      "baseIri": "http://bioontoapp.edu/ontologies/core",
+      "label": {
+        "es": "Humedal",
+        "IRI-based": "Humedal"
+      },
+      "instances": 1,
+      "comment": {
+        "es": "Terreno con agua dulce, ríos lentos y pantanos repletos de vida silvestre."
+      },
+      "individuals": [
+        {
+          "iri": "http://bioontoapp.edu/ontologies/oso_hormiguero#SabanaDelPantanal",
+          "baseIri": "http://bioontoapp.edu/ontologies/oso_hormiguero",
+          "labels": {
+            "es": "Sabana del Pantanal",
+            "IRI-based": "SabanaDelPantanal"
+          }
+        }
+      ],
+      "attributes": [
+        "external"
+      ],
+      "superClasses": [
+        "class2"
+      ]
+    },
+    {
+      "id": "class25",
+      "iri": "http://bioontoapp.edu/ontologies/core#ClaseBiologica",
+      "baseIri": "http://bioontoapp.edu/ontologies/core",
+      "label": {
+        "es": "Clase Biológica",
+        "IRI-based": "ClaseBiologica"
+      },
+      "instances": 1,
+      "comment": {
+        "es": "Gran grupo taxonómico como Mammalia (mamíferos), Aves, Reptilia o Amphibia."
+      },
+      "individuals": [
+        {
+          "iri": "http://bioontoapp.edu/ontologies/oso_hormiguero#ClaseMammalia",
+          "baseIri": "http://bioontoapp.edu/ontologies/oso_hormiguero",
+          "labels": {
+            "es": "Clase Mammalia",
+            "IRI-based": "ClaseMammalia"
+          }
+        }
+      ],
+      "attributes": [
+        "external"
+      ],
+      "superClasses": [
+        "class4"
+      ]
+    },
+    {
+      "id": "class26",
+      "iri": "http://bioontoapp.edu/ontologies/core#OrdenBiologico",
+      "baseIri": "http://bioontoapp.edu/ontologies/core",
+      "label": {
+        "es": "Orden Biológico",
+        "IRI-based": "OrdenBiologico"
+      },
+      "instances": 1,
+      "comment": {
+        "es": "Subdivisión dentro de una clase biológica, como Pilosa, Carnivora o Accipitriformes."
+      },
+      "individuals": [
+        {
+          "iri": "http://bioontoapp.edu/ontologies/oso_hormiguero#OrdenPilosa",
+          "baseIri": "http://bioontoapp.edu/ontologies/oso_hormiguero",
+          "labels": {
+            "es": "Orden Pilosa",
+            "IRI-based": "OrdenPilosa"
+          }
+        }
+      ],
+      "attributes": [
+        "external"
+      ],
+      "superClasses": [
+        "class4"
+      ]
+    },
+    {
+      "id": "class27",
+      "iri": "http://bioontoapp.edu/ontologies/core#FamiliaBiologica",
+      "baseIri": "http://bioontoapp.edu/ontologies/core",
+      "label": {
+        "es": "Familia Biológica",
+        "IRI-based": "FamiliaBiologica"
+      },
+      "instances": 2,
+      "comment": {
+        "es": "Grupo de especies emparentadas muy de cerca, como Myrmecophagidae o Felidae."
+      },
+      "individuals": [
+        {
+          "iri": "http://bioontoapp.edu/ontologies/oso_hormiguero#FamiliaMyrmecophagidae",
+          "baseIri": "http://bioontoapp.edu/ontologies/oso_hormiguero",
+          "labels": {
+            "es": "Familia Myrmecophagidae",
+            "IRI-based": "FamiliaMyrmecophagidae"
+          }
+        },
+        {
+          "iri": "http://bioontoapp.edu/ontologies/oso_hormiguero#FamiliaCyclopedidae",
+          "baseIri": "http://bioontoapp.edu/ontologies/oso_hormiguero",
+          "labels": {
+            "es": "Familia Cyclopedidae",
+            "IRI-based": "FamiliaCyclopedidae"
+          }
+        }
+      ],
+      "attributes": [
+        "external"
+      ],
+      "superClasses": [
+        "class4"
+      ]
+    },
+    {
+      "id": "class28",
+      "iri": "http://bioontoapp.edu/ontologies/core#TipoReproduccion",
+      "baseIri": "http://bioontoapp.edu/ontologies/core",
+      "label": {
+        "es": "Tipo de Reproducción",
+        "IRI-based": "TipoReproduccion"
+      },
+      "instances": 0,
+      "comment": {
+        "es": "Forma biológica en la que nacen y se desarrollan las crías de una especie."
+      },
+      "attributes": [
+        "external"
+      ],
+      "subClasses": [
+        "class29",
+        "class30",
+        "class31"
+      ],
+      "superClasses": [
+        "class6"
+      ]
+    },
+    {
+      "id": "class29",
+      "iri": "http://bioontoapp.edu/ontologies/core#Viviparo",
+      "baseIri": "http://bioontoapp.edu/ontologies/core",
+      "label": {
+        "es": "Vivíparo",
+        "IRI-based": "Viviparo"
+      },
+      "instances": 1,
+      "comment": {
+        "es": "La cría se desarrolla dentro del vientre de la madre y nace viva, como en la mayoría de los mamíferos."
+      },
+      "individuals": [
+        {
+          "iri": "http://bioontoapp.edu/ontologies/oso_hormiguero#ReproduccionViviparaPlacentaria",
+          "baseIri": "http://bioontoapp.edu/ontologies/oso_hormiguero",
+          "labels": {
+            "es": "Vivíparo (1 cría sobre el lomo)",
+            "IRI-based": "ReproduccionViviparaPlacentaria"
+          }
+        }
+      ],
+      "attributes": [
+        "external"
+      ],
+      "superClasses": [
+        "class28"
+      ]
+    },
+    {
+      "id": "class30",
+      "iri": "http://bioontoapp.edu/ontologies/core#Oviparo",
+      "baseIri": "http://bioontoapp.edu/ontologies/core",
+      "label": {
+        "es": "Ovíparo",
+        "IRI-based": "Oviparo"
+      },
+      "instances": 0,
+      "comment": {
+        "es": "La cría se desarrolla dentro de un huevo fuera del cuerpo de la madre, como aves, anfibios y muchos reptiles."
+      },
+      "attributes": [
+        "external"
+      ],
+      "superClasses": [
+        "class28"
+      ]
+    },
+    {
+      "id": "class31",
+      "iri": "http://bioontoapp.edu/ontologies/core#Ovoviviparo",
+      "baseIri": "http://bioontoapp.edu/ontologies/core",
+      "label": {
+        "es": "Ovovivíparo",
+        "IRI-based": "Ovoviviparo"
+      },
+      "instances": 0,
+      "comment": {
+        "es": "La cría crece dentro de un huevo que permanece protegido en el interior de la madre hasta nacer."
+      },
+      "attributes": [
+        "external"
+      ],
+      "superClasses": [
+        "class28"
+      ]
+    },
+    {
+      "id": "class32",
+      "iri": "http://bioontoapp.edu/ontologies/core#EspeciePrioritariaConservacion",
+      "baseIri": "http://bioontoapp.edu/ontologies/core",
+      "label": {
+        "es": "Especie Prioritaria de Conservación",
+        "IRI-based": "EspeciePrioritariaConservacion"
+      },
+      "instances": 0,
+      "comment": {
+        "es": "Clase inferida automáticamente: agrupa a todo animal cuyo estado de conservación es Vulnerable, En Peligro o En Peligro Crítico."
+      },
+      "attributes": [
+        "external"
+      ],
+      "superClasses": [
+        "class1"
+      ]
+    },
+    {
+      "id": "class33",
+      "iri": "http://bioontoapp.edu/ontologies/core#EspecialistaInsectivoro",
+      "baseIri": "http://bioontoapp.edu/ontologies/core",
+      "label": {
+        "es": "Especialista en Insectos Sociales",
+        "IRI-based": "EspecialistaInsectivoro"
+      },
+      "instances": 0,
+      "comment": {
+        "es": "Clase inferida automáticamente: todo animal que se alimenta de insectos sociales como hormigas o termitas."
+      },
+      "attributes": [
+        "external"
+      ],
+      "superClasses": [
+        "class1"
+      ]
+    },
+    {
+      "id": "class34",
+      "iri": "http://bioontoapp.edu/ontologies/core#DepredadorTope",
+      "baseIri": "http://bioontoapp.edu/ontologies/core",
+      "label": {
+        "es": "Depredador Activo",
+        "IRI-based": "DepredadorTope"
+      },
+      "instances": 0,
+      "comment": {
+        "es": "Clase inferida automáticamente: animal carnívoro que actúa como depredador dentro de su cadena alimenticia."
+      },
+      "attributes": [
+        "external"
+      ],
+      "superClasses": [
+        "class1"
+      ]
+    },
+    {
+      "id": "class35",
+      "iri": "http://bioontoapp.edu/ontologies/core#AnimalDeGranTamanio",
+      "baseIri": "http://bioontoapp.edu/ontologies/core",
+      "label": {
+        "es": "Animal de Gran Tamaño",
+        "IRI-based": "AnimalDeGranTamanio"
+      },
+      "instances": 0,
+      "comment": {
+        "es": "Clase inferida por restricción numérica: todo animal cuyo peso promedio es igual o mayor a 25 kilogramos."
+      },
+      "attributes": [
+        "external"
+      ],
+      "superClasses": [
+        "class1"
+      ]
+    },
+    {
+      "id": "class36",
+      "iri": "http://bioontoapp.edu/ontologies/core#AnimalLongevo",
+      "baseIri": "http://bioontoapp.edu/ontologies/core",
+      "label": {
+        "es": "Animal Longevo",
+        "IRI-based": "AnimalLongevo"
+      },
+      "instances": 0,
+      "comment": {
+        "es": "Clase inferida por restricción numérica: animales que viven 12 años o más en estado silvestre."
+      },
+      "attributes": [
+        "external"
+      ],
+      "superClasses": [
+        "class1"
+      ]
+    },
+    {
+      "id": "class37",
+      "iri": "http://bioontoapp.edu/ontologies/core#AnimalViviparo",
+      "baseIri": "http://bioontoapp.edu/ontologies/core",
+      "label": {
+        "es": "Animal Vivíparo",
+        "IRI-based": "AnimalViviparo"
+      },
+      "instances": 0,
+      "comment": {
+        "es": "Clase inferida automáticamente: todo animal cuya reproducción es de tipo vivíparo (nace del vientre materno)."
+      },
+      "attributes": [
+        "external"
+      ],
+      "superClasses": [
+        "class1"
+      ]
+    },
+    {
+      "id": "class38",
+      "iri": "http://bioontoapp.edu/ontologies/core#AnimalOviparo",
+      "baseIri": "http://bioontoapp.edu/ontologies/core",
+      "label": {
+        "es": "Animal Ovíparo",
+        "IRI-based": "AnimalOviparo"
+      },
+      "instances": 0,
+      "comment": {
+        "es": "Clase inferida automáticamente: todo animal cuya reproducción es de tipo ovíparo (nace de huevo)."
+      },
+      "attributes": [
+        "external"
+      ],
+      "superClasses": [
+        "class1"
+      ]
+    },
+    {
+      "id": "class39",
+      "iri": "http://bioontoapp.edu/ontologies/oso_hormiguero#Mamifero",
+      "baseIri": "http://bioontoapp.edu/ontologies/oso_hormiguero",
+      "label": {
+        "es": "Mamífero",
+        "IRI-based": "Mamifero"
+      },
+      "instances": 0,
+      "comment": {
+        "es": "Animal de sangre caliente que tiene pelaje y alimenta a sus crías con leche materna."
+      },
+      "subClasses": [
+        "class40"
+      ],
+      "superClasses": [
+        "class1"
+      ]
+    },
+    {
+      "id": "class40",
+      "iri": "http://bioontoapp.edu/ontologies/oso_hormiguero#Xenartro",
+      "baseIri": "http://bioontoapp.edu/ontologies/oso_hormiguero",
+      "label": {
+        "es": "Xenartro",
+        "IRI-based": "Xenartro"
+      },
+      "instances": 0,
+      "comment": {
+        "es": "Familia muy antigua de mamíferos americanos que incluye osos hormigueros, perezosos y armadillos."
+      },
+      "subClasses": [
+        "class41"
+      ],
+      "superClasses": [
+        "class39"
+      ]
+    },
+    {
+      "id": "class41",
+      "iri": "http://bioontoapp.edu/ontologies/oso_hormiguero#OsoHormiguero",
+      "baseIri": "http://bioontoapp.edu/ontologies/oso_hormiguero",
+      "label": {
+        "es": "Oso Hormiguero",
+        "IRI-based": "OsoHormiguero"
+      },
+      "instances": 0,
+      "comment": {
+        "es": "Mamífero sin dientes con hocico largo y lengua pegajosa, experto en comer miles de hormigas y termitas cada día."
+      },
+      "subClasses": [
+        "class42",
+        "class43",
+        "class44",
+        "class53",
+        "class55"
+      ],
+      "superClasses": [
+        "class11",
+        "class40"
+      ]
+    },
+    {
+      "id": "class42",
+      "iri": "http://bioontoapp.edu/ontologies/oso_hormiguero#OsoHormigueroGigante",
+      "baseIri": "http://bioontoapp.edu/ontologies/oso_hormiguero",
+      "label": {
+        "es": "Oso Hormiguero Gigante",
+        "IRI-based": "OsoHormigueroGigante"
+      },
+      "instances": 3,
+      "comment": {
+        "es": "También llamado Yurumí o Bandera. Es el oso hormiguero más grande del mundo y camina apoyado en sus nudillos para proteger sus garras."
+      },
+      "individuals": [
+        {
+          "iri": "http://bioontoapp.edu/ontologies/oso_hormiguero#YurumiDelPantanal",
+          "baseIri": "http://bioontoapp.edu/ontologies/oso_hormiguero",
+          "labels": {
+            "es": "Yurumí del Pantanal",
+            "IRI-based": "YurumiDelPantanal"
+          }
+        },
+        {
+          "iri": "http://bioontoapp.edu/ontologies/oso_hormiguero#OsoHormigueroDelChaco",
+          "baseIri": "http://bioontoapp.edu/ontologies/oso_hormiguero",
+          "labels": {
+            "es": "Oso Hormiguero del Gran Chaco",
+            "IRI-based": "OsoHormigueroDelChaco"
+          }
+        },
+        {
+          "iri": "http://bioontoapp.edu/ontologies/oso_hormiguero#OsoHormigueroCentroamericano",
+          "baseIri": "http://bioontoapp.edu/ontologies/oso_hormiguero",
+          "labels": {
+            "es": "Oso Caballo Centroamericano",
+            "IRI-based": "OsoHormigueroCentroamericano"
+          }
+        }
+      ],
+      "superClasses": [
+        "class41"
+      ]
+    },
+    {
+      "id": "class43",
+      "iri": "http://bioontoapp.edu/ontologies/oso_hormiguero#Tamandua",
+      "baseIri": "http://bioontoapp.edu/ontologies/oso_hormiguero",
+      "label": {
+        "es": "Tamandúa (Oso Melero)",
+        "IRI-based": "Tamandua"
+      },
+      "instances": 1,
+      "comment": {
+        "es": "Oso hormiguero de tamaño mediano que usa su cola prensil como una quinta mano para trepar árboles."
+      },
+      "individuals": [
+        {
+          "iri": "http://bioontoapp.edu/ontologies/oso_hormiguero#TamanduaNorteno",
+          "baseIri": "http://bioontoapp.edu/ontologies/oso_hormiguero",
+          "labels": {
+            "es": "Tamandúa Norteño (Brazo Fuerte)",
+            "IRI-based": "TamanduaNorteno"
+          }
+        }
+      ],
+      "superClasses": [
+        "class41"
+      ]
+    },
+    {
+      "id": "class44",
+      "iri": "http://bioontoapp.edu/ontologies/oso_hormiguero#OsoHormigueroEnano",
+      "baseIri": "http://bioontoapp.edu/ontologies/oso_hormiguero",
+      "label": {
+        "es": "Oso Hormiguero Enano",
+        "IRI-based": "OsoHormigueroEnano"
+      },
+      "instances": 1,
+      "comment": {
+        "es": "Conocido como Serafín del Platanar; cabe en la palma de una mano y vive casi toda su vida en las copas de los árboles."
+      },
+      "individuals": [
+        {
+          "iri": "http://bioontoapp.edu/ontologies/oso_hormiguero#SerafinDelPlatanar",
+          "baseIri": "http://bioontoapp.edu/ontologies/oso_hormiguero",
+          "labels": {
+            "es": "Serafín del Platanar (Oso Sedoso)",
+            "IRI-based": "SerafinDelPlatanar"
+          }
+        }
+      ],
+      "superClasses": [
+        "class41"
+      ]
+    },
+    {
+      "id": "class45",
+      "iri": "http://bioontoapp.edu/ontologies/oso_hormiguero#Hormiga",
+      "baseIri": "http://bioontoapp.edu/ontologies/oso_hormiguero",
+      "label": {
+        "es": "Hormiga",
+        "IRI-based": "Hormiga"
+      },
+      "instances": 2,
+      "comment": {
+        "es": "Insecto trabajador que vive en colonias subterráneas o en árboles y forma parte clave de la dieta del oso hormiguero."
+      },
+      "individuals": [
+        {
+          "iri": "http://bioontoapp.edu/ontologies/oso_hormiguero#HormigaCortadora",
+          "baseIri": "http://bioontoapp.edu/ontologies/oso_hormiguero",
+          "labels": {
+            "es": "Hormiga Cortadora (Arriera)",
+            "IRI-based": "HormigaCortadora"
+          }
+        },
+        {
+          "iri": "http://bioontoapp.edu/ontologies/oso_hormiguero#HormigaArborea",
+          "baseIri": "http://bioontoapp.edu/ontologies/oso_hormiguero",
+          "labels": {
+            "es": "Hormiga de los Árboles",
+            "IRI-based": "HormigaArborea"
+          }
+        }
+      ],
+      "superClasses": [
+        "class12"
+      ]
+    },
+    {
+      "id": "class46",
+      "iri": "http://bioontoapp.edu/ontologies/oso_hormiguero#Termita",
+      "baseIri": "http://bioontoapp.edu/ontologies/oso_hormiguero",
+      "label": {
+        "es": "Termita",
+        "IRI-based": "Termita"
+      },
+      "instances": 1,
+      "comment": {
+        "es": "Insecto constructor de grandes montículos de tierra duros como piedra que el oso hormiguero abre con sus garras."
+      },
+      "individuals": [
+        {
+          "iri": "http://bioontoapp.edu/ontologies/oso_hormiguero#TermitaDelCerrado",
+          "baseIri": "http://bioontoapp.edu/ontologies/oso_hormiguero",
+          "labels": {
+            "es": "Termita de Montículo",
+            "IRI-based": "TermitaDelCerrado"
+          }
+        }
+      ],
+      "superClasses": [
+        "class12"
+      ]
+    },
+    {
+      "id": "class47",
+      "iri": "http://bioontoapp.edu/ontologies/oso_hormiguero#LenguaPegajosa",
+      "baseIri": "http://bioontoapp.edu/ontologies/oso_hormiguero",
+      "label": {
+        "es": "Lengua Larga y Pegajosa",
+        "IRI-based": "LenguaPegajosa"
+      },
+      "instances": 1,
+      "comment": {
+        "es": "Lengua cubierta de saliva pegajosa que puede medir hasta 60 cm y moverse ¡150 veces por minuto!"
+      },
+      "individuals": [
+        {
+          "iri": "http://bioontoapp.edu/ontologies/oso_hormiguero#RasgoLengua60cm",
+          "baseIri": "http://bioontoapp.edu/ontologies/oso_hormiguero",
+          "labels": {
+            "es": "Lengua Pegajosa de 60 cm",
+            "IRI-based": "RasgoLengua60cm"
+          }
+        }
+      ],
+      "superClasses": [
+        "class6"
+      ]
+    },
+    {
+      "id": "class48",
+      "iri": "http://bioontoapp.edu/ontologies/oso_hormiguero#GarrasLargasCurvas",
+      "baseIri": "http://bioontoapp.edu/ontologies/oso_hormiguero",
+      "label": {
+        "es": "Garras Largas y Curvas",
+        "IRI-based": "GarrasLargasCurvas"
+      },
+      "instances": 1,
+      "comment": {
+        "es": "Uñas gigantes y muy fuertes que sirven para romper termiteros y defenderse de depredadores como el jaguar."
+      },
+      "individuals": [
+        {
+          "iri": "http://bioontoapp.edu/ontologies/oso_hormiguero#RasgoGarrasExcavadoras",
+          "baseIri": "http://bioontoapp.edu/ontologies/oso_hormiguero",
+          "labels": {
+            "es": "Garras Curvas de 10 cm",
+            "IRI-based": "RasgoGarrasExcavadoras"
+          }
+        }
+      ],
+      "superClasses": [
+        "class6"
+      ]
+    },
+    {
+      "id": "class49",
+      "iri": "http://bioontoapp.edu/ontologies/oso_hormiguero#HocicoAlargadoSinDientes",
+      "baseIri": "http://bioontoapp.edu/ontologies/oso_hormiguero",
+      "label": {
+        "es": "Hocico Tubular Sin Dientes",
+        "IRI-based": "HocicoAlargadoSinDientes"
+      },
+      "instances": 1,
+      "comment": {
+        "es": "Trompa larga y delgada sin ningún diente; tritura a los insectos en su estómago musculoso."
+      },
+      "individuals": [
+        {
+          "iri": "http://bioontoapp.edu/ontologies/oso_hormiguero#RasgoHocicoSinDientes",
+          "baseIri": "http://bioontoapp.edu/ontologies/oso_hormiguero",
+          "labels": {
+            "es": "Hocico Largo Sin Dientes",
+            "IRI-based": "RasgoHocicoSinDientes"
+          }
+        }
+      ],
+      "superClasses": [
+        "class6"
+      ]
+    },
+    {
+      "id": "class50",
+      "iri": "http://bioontoapp.edu/ontologies/oso_hormiguero#ColaPeludaEnAbanico",
+      "baseIri": "http://bioontoapp.edu/ontologies/oso_hormiguero",
+      "label": {
+        "es": "Cola en Abanico",
+        "IRI-based": "ColaPeludaEnAbanico"
+      },
+      "instances": 1,
+      "comment": {
+        "es": "Cola enorme y esponjosa que el oso hormiguero gigante usa como cobija para dormir y protegerse del sol o la lluvia."
+      },
+      "individuals": [
+        {
+          "iri": "http://bioontoapp.edu/ontologies/oso_hormiguero#RasgoColaAbanico",
+          "baseIri": "http://bioontoapp.edu/ontologies/oso_hormiguero",
+          "labels": {
+            "es": "Cola Cobija en Abanico",
+            "IRI-based": "RasgoColaAbanico"
+          }
+        }
+      ],
+      "superClasses": [
+        "class6"
+      ]
+    },
+    {
+      "id": "class51",
+      "iri": "http://bioontoapp.edu/ontologies/oso_hormiguero#ColaPrensil",
+      "baseIri": "http://bioontoapp.edu/ontologies/oso_hormiguero",
+      "label": {
+        "es": "Cola Prensil",
+        "IRI-based": "ColaPrensil"
+      },
+      "instances": 1,
+      "comment": {
+        "es": "Cola flexible que puede agarrarse firmemente de las ramas mientras el animal explora los árboles."
+      },
+      "individuals": [
+        {
+          "iri": "http://bioontoapp.edu/ontologies/oso_hormiguero#RasgoColaPrensil",
+          "baseIri": "http://bioontoapp.edu/ontologies/oso_hormiguero",
+          "labels": {
+            "es": "Cola Prensil Trepadora",
+            "IRI-based": "RasgoColaPrensil"
+          }
+        }
+      ],
+      "superClasses": [
+        "class6"
+      ]
+    },
+    {
+      "id": "class52",
+      "iri": "http://bioontoapp.edu/ontologies/oso_hormiguero#OlfatoSuperDesarrollado",
+      "baseIri": "http://bioontoapp.edu/ontologies/oso_hormiguero",
+      "label": {
+        "es": "Olfato 40x Más Fuerte",
+        "IRI-based": "OlfatoSuperDesarrollado"
+      },
+      "instances": 1,
+      "comment": {
+        "es": "Su sentido del olfato es 40 veces más poderoso que el de los humanos para detectar hormigueros bajo tierra."
+      },
+      "individuals": [
+        {
+          "iri": "http://bioontoapp.edu/ontologies/oso_hormiguero#RasgoSuperOlfato",
+          "baseIri": "http://bioontoapp.edu/ontologies/oso_hormiguero",
+          "labels": {
+            "es": "Súper Olfato (40x)",
+            "IRI-based": "RasgoSuperOlfato"
+          }
+        }
+      ],
+      "superClasses": [
+        "class6"
+      ]
+    },
+    {
+      "id": "class53",
+      "iri": "http://bioontoapp.edu/ontologies/oso_hormiguero#ControladorBiologicoNatural",
+      "baseIri": "http://bioontoapp.edu/ontologies/oso_hormiguero",
+      "label": {
+        "es": "Controlador Biológico Natural",
+        "IRI-based": "ControladorBiologicoNatural"
+      },
+      "instances": 0,
+      "comment": {
+        "es": "Clase inferida: todo oso hormiguero que consume insectos sociales ayuda a mantener en equilibrio el ecosistema comiendo hasta 30,000 insectos al día."
+      },
+      "superClasses": [
+        "class41"
+      ]
+    },
+    {
+      "id": "class54",
+      "iri": "http://bioontoapp.edu/ontologies/oso_hormiguero#DefensorConGarras",
+      "baseIri": "http://bioontoapp.edu/ontologies/oso_hormiguero",
+      "label": {
+        "es": "Defensor con Garras Poderosas",
+        "IRI-based": "DefensorConGarras"
+      },
+      "instances": 0,
+      "comment": {
+        "es": "Clase inferida: animal que posee garras largas y curvas capaces de excavar termiteros y defenderse poniéndose en dos patas."
+      },
+      "superClasses": [
+        "class1"
+      ]
+    },
+    {
+      "id": "class55",
+      "iri": "http://bioontoapp.edu/ontologies/oso_hormiguero#AcrobataArboricola",
+      "baseIri": "http://bioontoapp.edu/ontologies/oso_hormiguero",
+      "label": {
+        "es": "Acróbata de los Árboles",
+        "IRI-based": "AcrobataArboricola"
+      },
+      "instances": 0,
+      "comment": {
+        "es": "Clase inferida: oso hormiguero equipado con cola prensil para vivir y desplazarse por las ramas altas."
+      },
+      "superClasses": [
+        "class41"
+      ]
+    },
+    {
+      "id": "datatype57",
+      "iri": "http://www.w3.org/2001/XMLSchema#string",
+      "baseIri": "http://www.w3.org/2001/XMLSchema",
+      "label": {
+        "IRI-based": "string"
+      }
+    },
+    {
+      "id": "datatype58",
+      "iri": "http://www.w3.org/2001/XMLSchema#float",
+      "baseIri": "http://www.w3.org/2001/XMLSchema",
+      "label": {
+        "IRI-based": "float"
+      }
+    },
+    {
+      "id": "datatype59",
+      "iri": "http://www.w3.org/2001/XMLSchema#integer",
+      "baseIri": "http://www.w3.org/2001/XMLSchema",
+      "label": {
+        "IRI-based": "integer"
+      }
+    },
+    {
+      "id": "datatype60",
+      "iri": "http://www.w3.org/2001/XMLSchema#float",
+      "baseIri": "http://www.w3.org/2001/XMLSchema",
+      "label": {
+        "IRI-based": "float"
+      }
+    },
+    {
+      "id": "datatype61",
+      "iri": "http://www.w3.org/2001/XMLSchema#float",
+      "baseIri": "http://www.w3.org/2001/XMLSchema",
+      "label": {
+        "IRI-based": "float"
+      }
+    },
+    {
+      "id": "datatype62",
+      "iri": "http://www.w3.org/2001/XMLSchema#string",
+      "baseIri": "http://www.w3.org/2001/XMLSchema",
+      "label": {
+        "IRI-based": "string"
+      }
+    },
+    {
+      "id": "datatype63",
+      "iri": "http://www.w3.org/2001/XMLSchema#integer",
+      "baseIri": "http://www.w3.org/2001/XMLSchema",
+      "label": {
+        "IRI-based": "integer"
+      }
+    },
+    {
+      "id": "datatype64",
+      "iri": "http://www.w3.org/2001/XMLSchema#integer",
+      "baseIri": "http://www.w3.org/2001/XMLSchema",
+      "label": {
+        "IRI-based": "integer"
+      }
+    },
+    {
+      "id": "datatype65",
+      "iri": "http://www.w3.org/2001/XMLSchema#string",
+      "baseIri": "http://www.w3.org/2001/XMLSchema",
+      "label": {
+        "IRI-based": "string"
+      }
+    },
+    {
+      "id": "datatype66",
+      "iri": "http://www.w3.org/2001/XMLSchema#string",
+      "baseIri": "http://www.w3.org/2001/XMLSchema",
+      "label": {
+        "IRI-based": "string"
+      }
+    },
+    {
+      "id": "datatype67",
+      "iri": "http://www.w3.org/2001/XMLSchema#string",
+      "baseIri": "http://www.w3.org/2001/XMLSchema",
+      "label": {
+        "IRI-based": "string"
+      }
+    }
+  ],
+  "property": [
+    {
+      "id": "prop1",
+      "type": "rdfs:SubClassOf"
+    },
+    {
+      "id": "prop2",
+      "type": "rdfs:SubClassOf"
+    },
+    {
+      "id": "prop3",
+      "type": "rdfs:SubClassOf"
+    },
+    {
+      "id": "prop4",
+      "type": "rdfs:SubClassOf"
+    },
+    {
+      "id": "prop5",
+      "type": "rdfs:SubClassOf"
+    },
+    {
+      "id": "prop6",
+      "type": "rdfs:SubClassOf"
+    },
+    {
+      "id": "prop7",
+      "type": "rdfs:SubClassOf"
+    },
+    {
+      "id": "prop8",
+      "type": "rdfs:SubClassOf"
+    },
+    {
+      "id": "prop9",
+      "type": "rdfs:SubClassOf"
+    },
+    {
+      "id": "prop10",
+      "type": "rdfs:SubClassOf"
+    },
+    {
+      "id": "prop11",
+      "type": "rdfs:SubClassOf"
+    },
+    {
+      "id": "prop12",
+      "type": "rdfs:SubClassOf"
+    },
+    {
+      "id": "prop13",
+      "type": "rdfs:SubClassOf"
+    },
+    {
+      "id": "prop14",
+      "type": "rdfs:SubClassOf"
+    },
+    {
+      "id": "prop15",
+      "type": "rdfs:SubClassOf"
+    },
+    {
+      "id": "prop16",
+      "type": "rdfs:SubClassOf"
+    },
+    {
+      "id": "prop17",
+      "type": "rdfs:SubClassOf"
+    },
+    {
+      "id": "prop18",
+      "type": "rdfs:SubClassOf"
+    },
+    {
+      "id": "prop19",
+      "type": "rdfs:SubClassOf"
+    },
+    {
+      "id": "prop20",
+      "type": "rdfs:SubClassOf"
+    },
+    {
+      "id": "prop21",
+      "type": "rdfs:SubClassOf"
+    },
+    {
+      "id": "prop22",
+      "type": "rdfs:SubClassOf"
+    },
+    {
+      "id": "prop23",
+      "type": "rdfs:SubClassOf"
+    },
+    {
+      "id": "prop24",
+      "type": "rdfs:SubClassOf"
+    },
+    {
+      "id": "prop25",
+      "type": "rdfs:SubClassOf"
+    },
+    {
+      "id": "prop26",
+      "type": "rdfs:SubClassOf"
+    },
+    {
+      "id": "prop27",
+      "type": "rdfs:SubClassOf"
+    },
+    {
+      "id": "prop28",
+      "type": "rdfs:SubClassOf"
+    },
+    {
+      "id": "prop29",
+      "type": "rdfs:SubClassOf"
+    },
+    {
+      "id": "prop30",
+      "type": "rdfs:SubClassOf"
+    },
+    {
+      "id": "prop31",
+      "type": "rdfs:SubClassOf"
+    },
+    {
+      "id": "prop32",
+      "type": "rdfs:SubClassOf"
+    },
+    {
+      "id": "prop33",
+      "type": "rdfs:SubClassOf"
+    },
+    {
+      "id": "prop34",
+      "type": "rdfs:SubClassOf"
+    },
+    {
+      "id": "prop35",
+      "type": "rdfs:SubClassOf"
+    },
+    {
+      "id": "prop36",
+      "type": "rdfs:SubClassOf"
+    },
+    {
+      "id": "prop37",
+      "type": "rdfs:SubClassOf"
+    },
+    {
+      "id": "prop38",
+      "type": "rdfs:SubClassOf"
+    },
+    {
+      "id": "prop39",
+      "type": "rdfs:SubClassOf"
+    },
+    {
+      "id": "prop40",
+      "type": "rdfs:SubClassOf"
+    },
+    {
+      "id": "prop41",
+      "type": "rdfs:SubClassOf"
+    },
+    {
+      "id": "prop42",
+      "type": "rdfs:SubClassOf"
+    },
+    {
+      "id": "prop43",
+      "type": "rdfs:SubClassOf"
+    },
+    {
+      "id": "prop44",
+      "type": "rdfs:SubClassOf"
+    },
+    {
+      "id": "prop45",
+      "type": "rdfs:SubClassOf"
+    },
+    {
+      "id": "prop46",
+      "type": "rdfs:SubClassOf"
+    },
+    {
+      "id": "prop47",
+      "type": "rdfs:SubClassOf"
+    },
+    {
+      "id": "prop48",
+      "type": "rdfs:SubClassOf"
+    },
+    {
+      "id": "prop49",
+      "type": "rdfs:SubClassOf"
+    },
+    {
+      "id": "prop50",
+      "type": "rdfs:SubClassOf"
+    },
+    {
+      "id": "prop51",
+      "type": "owl:objectProperty"
+    },
+    {
+      "id": "prop52",
+      "type": "owl:objectProperty"
+    },
+    {
+      "id": "prop53",
+      "type": "owl:objectProperty"
+    },
+    {
+      "id": "prop54",
+      "type": "owl:objectProperty"
+    },
+    {
+      "id": "prop55",
+      "type": "owl:objectProperty"
+    },
+    {
+      "id": "prop56",
+      "type": "owl:objectProperty"
+    },
+    {
+      "id": "prop57",
+      "type": "owl:objectProperty"
+    },
+    {
+      "id": "prop58",
+      "type": "owl:objectProperty"
+    },
+    {
+      "id": "prop59",
+      "type": "owl:datatypeProperty"
+    },
+    {
+      "id": "prop60",
+      "type": "owl:datatypeProperty"
+    },
+    {
+      "id": "prop61",
+      "type": "owl:datatypeProperty"
+    },
+    {
+      "id": "prop62",
+      "type": "owl:datatypeProperty"
+    },
+    {
+      "id": "prop63",
+      "type": "owl:datatypeProperty"
+    },
+    {
+      "id": "prop64",
+      "type": "owl:datatypeProperty"
+    },
+    {
+      "id": "prop65",
+      "type": "owl:datatypeProperty"
+    },
+    {
+      "id": "prop66",
+      "type": "owl:datatypeProperty"
+    },
+    {
+      "id": "prop67",
+      "type": "owl:datatypeProperty"
+    },
+    {
+      "id": "prop68",
+      "type": "owl:datatypeProperty"
+    },
+    {
+      "id": "prop69",
+      "type": "owl:datatypeProperty"
+    },
+    {
+      "id": "prop70",
+      "type": "owl:disjointWith"
+    },
+    {
+      "id": "prop71",
+      "type": "owl:disjointWith"
+    },
+    {
+      "id": "prop72",
+      "type": "owl:disjointWith"
+    },
+    {
+      "id": "prop73",
+      "type": "owl:disjointWith"
+    },
+    {
+      "id": "prop74",
+      "type": "owl:disjointWith"
+    },
+    {
+      "id": "prop75",
+      "type": "owl:disjointWith"
+    },
+    {
+      "id": "prop76",
+      "type": "owl:disjointWith"
+    },
+    {
+      "id": "prop77",
+      "type": "owl:disjointWith"
+    },
+    {
+      "id": "prop78",
+      "type": "owl:disjointWith"
+    },
+    {
+      "id": "prop79",
+      "type": "owl:disjointWith"
+    },
+    {
+      "id": "prop80",
+      "type": "owl:disjointWith"
+    },
+    {
+      "id": "prop81",
+      "type": "owl:disjointWith"
+    },
+    {
+      "id": "prop82",
+      "type": "owl:disjointWith"
+    },
+    {
+      "id": "prop83",
+      "type": "owl:disjointWith"
+    },
+    {
+      "id": "prop84",
+      "type": "owl:disjointWith"
+    },
+    {
+      "id": "prop85",
+      "type": "owl:disjointWith"
+    },
+    {
+      "id": "prop86",
+      "type": "owl:disjointWith"
+    },
+    {
+      "id": "prop87",
+      "type": "owl:disjointWith"
+    }
+  ],
+  "propertyAttribute": [
+    {
+      "id": "prop1",
+      "domain": "class7",
+      "range": "class1"
+    },
+    {
+      "id": "prop2",
+      "domain": "class8",
+      "range": "class1"
+    },
+    {
+      "id": "prop3",
+      "domain": "class9",
+      "range": "class1"
+    },
+    {
+      "id": "prop4",
+      "domain": "class10",
+      "range": "class8"
+    },
+    {
+      "id": "prop5",
+      "domain": "class11",
+      "range": "class10"
+    },
+    {
+      "id": "prop6",
+      "domain": "class12",
+      "range": "class3"
+    },
+    {
+      "id": "prop7",
+      "domain": "class13",
+      "range": "class3"
+    },
+    {
+      "id": "prop8",
+      "domain": "class14",
+      "range": "class3"
+    },
+    {
+      "id": "prop9",
+      "domain": "class15",
+      "range": "class5"
+    },
+    {
+      "id": "prop10",
+      "domain": "class16",
+      "range": "class5"
+    },
+    {
+      "id": "prop11",
+      "domain": "class17",
+      "range": "class5"
+    },
+    {
+      "id": "prop12",
+      "domain": "class18",
+      "range": "class5"
+    },
+    {
+      "id": "prop13",
+      "domain": "class19",
+      "range": "class2"
+    },
+    {
+      "id": "prop14",
+      "domain": "class20",
+      "range": "class2"
+    },
+    {
+      "id": "prop15",
+      "domain": "class21",
+      "range": "class2"
+    },
+    {
+      "id": "prop16",
+      "domain": "class22",
+      "range": "class2"
+    },
+    {
+      "id": "prop17",
+      "domain": "class23",
+      "range": "class2"
+    },
+    {
+      "id": "prop18",
+      "domain": "class24",
+      "range": "class2"
+    },
+    {
+      "id": "prop19",
+      "domain": "class25",
+      "range": "class4"
+    },
+    {
+      "id": "prop20",
+      "domain": "class26",
+      "range": "class4"
+    },
+    {
+      "id": "prop21",
+      "domain": "class27",
+      "range": "class4"
+    },
+    {
+      "id": "prop22",
+      "domain": "class28",
+      "range": "class6"
+    },
+    {
+      "id": "prop23",
+      "domain": "class29",
+      "range": "class28"
+    },
+    {
+      "id": "prop24",
+      "domain": "class30",
+      "range": "class28"
+    },
+    {
+      "id": "prop25",
+      "domain": "class31",
+      "range": "class28"
+    },
+    {
+      "id": "prop26",
+      "domain": "class32",
+      "range": "class1"
+    },
+    {
+      "id": "prop27",
+      "domain": "class33",
+      "range": "class1"
+    },
+    {
+      "id": "prop28",
+      "domain": "class34",
+      "range": "class1"
+    },
+    {
+      "id": "prop29",
+      "domain": "class35",
+      "range": "class1"
+    },
+    {
+      "id": "prop30",
+      "domain": "class36",
+      "range": "class1"
+    },
+    {
+      "id": "prop31",
+      "domain": "class37",
+      "range": "class1"
+    },
+    {
+      "id": "prop32",
+      "domain": "class38",
+      "range": "class1"
+    },
+    {
+      "id": "prop33",
+      "domain": "class39",
+      "range": "class1"
+    },
+    {
+      "id": "prop34",
+      "domain": "class40",
+      "range": "class39"
+    },
+    {
+      "id": "prop35",
+      "domain": "class41",
+      "range": "class11"
+    },
+    {
+      "id": "prop36",
+      "domain": "class41",
+      "range": "class40"
+    },
+    {
+      "id": "prop37",
+      "domain": "class42",
+      "range": "class41"
+    },
+    {
+      "id": "prop38",
+      "domain": "class43",
+      "range": "class41"
+    },
+    {
+      "id": "prop39",
+      "domain": "class44",
+      "range": "class41"
+    },
+    {
+      "id": "prop40",
+      "domain": "class45",
+      "range": "class12"
+    },
+    {
+      "id": "prop41",
+      "domain": "class46",
+      "range": "class12"
+    },
+    {
+      "id": "prop42",
+      "domain": "class47",
+      "range": "class6"
+    },
+    {
+      "id": "prop43",
+      "domain": "class48",
+      "range": "class6"
+    },
+    {
+      "id": "prop44",
+      "domain": "class49",
+      "range": "class6"
+    },
+    {
+      "id": "prop45",
+      "domain": "class50",
+      "range": "class6"
+    },
+    {
+      "id": "prop46",
+      "domain": "class51",
+      "range": "class6"
+    },
+    {
+      "id": "prop47",
+      "domain": "class52",
+      "range": "class6"
+    },
+    {
+      "id": "prop48",
+      "domain": "class53",
+      "range": "class41"
+    },
+    {
+      "id": "prop49",
+      "domain": "class54",
+      "range": "class1"
+    },
+    {
+      "id": "prop50",
+      "domain": "class55",
+      "range": "class41"
+    },
+    {
+      "id": "prop51",
+      "iri": "http://bioontoapp.edu/ontologies/core#tieneHabitat",
+      "baseIri": "http://bioontoapp.edu/ontologies/core",
+      "label": {
+        "es": "vive en",
+        "IRI-based": "tieneHabitat"
+      },
+      "domain": "class1",
+      "range": "class2",
+      "attributes": [
+        "object",
+        "external"
+      ],
+      "comment": {
+        "es": "Relaciona un animal con el hábitat natural donde vive."
+      }
+    },
+    {
+      "id": "prop52",
+      "iri": "http://bioontoapp.edu/ontologies/core#seAlimentaDe",
+      "baseIri": "http://bioontoapp.edu/ontologies/core",
+      "label": {
+        "es": "se alimenta de",
+        "IRI-based": "seAlimentaDe"
+      },
+      "domain": "class1",
+      "range": "class3",
+      "attributes": [
+        "object",
+        "external"
+      ],
+      "comment": {
+        "es": "Indica qué alimentos o presas consume el animal."
+      }
+    },
+    {
+      "id": "prop53",
+      "iri": "http://bioontoapp.edu/ontologies/core#perteneceAClase",
+      "baseIri": "http://bioontoapp.edu/ontologies/core",
+      "label": {
+        "es": "pertenece a la taxonomía",
+        "IRI-based": "perteneceAClase"
+      },
+      "domain": "class1",
+      "range": "class4",
+      "attributes": [
+        "object",
+        "external"
+      ],
+      "comment": {
+        "es": "Conecta al animal con su grupo científico (clase, orden o familia)."
+      }
+    },
+    {
+      "id": "prop54",
+      "iri": "http://bioontoapp.edu/ontologies/core#esDepredadorDe",
+      "baseIri": "http://bioontoapp.edu/ontologies/core",
+      "label": {
+        "es": "es depredador de",
+        "IRI-based": "esDepredadorDe"
+      },
+      "domain": "class1",
+      "range": "thing56",
+      "attributes": [
+        "object",
+        "external"
+      ],
+      "comment": {
+        "es": "Señala qué organismo caza o controla en la cadena alimenticia."
+      },
+      "inverse": "prop55"
+    },
+    {
+      "id": "prop55",
+      "iri": "http://bioontoapp.edu/ontologies/core#esPresaDe",
+      "baseIri": "http://bioontoapp.edu/ontologies/core",
+      "label": {
+        "es": "es presa de",
+        "IRI-based": "esPresaDe"
+      },
+      "domain": "thing56",
+      "range": "class1",
+      "attributes": [
+        "object",
+        "external"
+      ],
+      "comment": {
+        "es": "Propiedad inversa automática que indica qué depredador se alimenta de este organismo."
+      },
+      "inverse": "prop54"
+    },
+    {
+      "id": "prop56",
+      "iri": "http://bioontoapp.edu/ontologies/core#tieneEstadoConservacion",
+      "baseIri": "http://bioontoapp.edu/ontologies/core",
+      "label": {
+        "es": "estado de conservación",
+        "IRI-based": "tieneEstadoConservacion"
+      },
+      "domain": "class1",
+      "range": "class5",
+      "attributes": [
+        "object",
+        "external"
+      ],
+      "comment": {
+        "es": "Indica el nivel de riesgo de extinción de la especie según la UICN."
+      }
+    },
+    {
+      "id": "prop57",
+      "iri": "http://bioontoapp.edu/ontologies/core#poseeCaracteristica",
+      "baseIri": "http://bioontoapp.edu/ontologies/core",
+      "label": {
+        "es": "tiene el rasgo",
+        "IRI-based": "poseeCaracteristica"
+      },
+      "domain": "class1",
+      "range": "class6",
+      "attributes": [
+        "object",
+        "external"
+      ],
+      "comment": {
+        "es": "Conecta a un animal con sus adaptaciones físicas o superpoderes biológicos."
+      }
+    },
+    {
+      "id": "prop58",
+      "iri": "http://bioontoapp.edu/ontologies/core#tieneTipoReproduccion",
+      "baseIri": "http://bioontoapp.edu/ontologies/core",
+      "label": {
+        "es": "tipo de reproducción",
+        "IRI-based": "tieneTipoReproduccion"
+      },
+      "domain": "class1",
+      "range": "class28",
+      "attributes": [
+        "object",
+        "external"
+      ],
+      "comment": {
+        "es": "Indica si el animal tiene reproducción vivípara, ovípara u ovovivípara."
+      }
+    },
+    {
+      "id": "prop59",
+      "iri": "http://bioontoapp.edu/ontologies/core#nombreCientifico",
+      "baseIri": "http://bioontoapp.edu/ontologies/core",
+      "label": {
+        "es": "Nombre científico",
+        "IRI-based": "nombreCientifico"
+      },
+      "domain": "class1",
+      "range": "datatype57",
+      "attributes": [
+        "datatype",
+        "external"
+      ],
+      "comment": {
+        "es": "Nombre universal en latín que usan los científicos de todo el mundo."
+      }
+    },
+    {
+      "id": "prop60",
+      "iri": "http://bioontoapp.edu/ontologies/core#pesoPromedioKg",
+      "baseIri": "http://bioontoapp.edu/ontologies/core",
+      "label": {
+        "es": "Peso promedio (kg)",
+        "IRI-based": "pesoPromedioKg"
+      },
+      "domain": "class1",
+      "range": "datatype58",
+      "attributes": [
+        "datatype",
+        "external"
+      ],
+      "comment": {
+        "es": "Cuánto pesa normalmente un ejemplar adulto en kilogramos."
+      }
+    },
+    {
+      "id": "prop61",
+      "iri": "http://bioontoapp.edu/ontologies/core#esperanzaVidaAnios",
+      "baseIri": "http://bioontoapp.edu/ontologies/core",
+      "label": {
+        "es": "Esperanza de vida (años)",
+        "IRI-based": "esperanzaVidaAnios"
+      },
+      "domain": "class1",
+      "range": "datatype59",
+      "attributes": [
+        "datatype",
+        "external"
+      ],
+      "comment": {
+        "es": "Años aproximados que vive este animal en estado silvestre."
+      }
+    },
+    {
+      "id": "prop62",
+      "iri": "http://bioontoapp.edu/ontologies/core#longitudCm",
+      "baseIri": "http://bioontoapp.edu/ontologies/core",
+      "label": {
+        "es": "Longitud (cm)",
+        "IRI-based": "longitudCm"
+      },
+      "domain": "class1",
+      "range": "datatype60",
+      "attributes": [
+        "datatype",
+        "external"
+      ],
+      "comment": {
+        "es": "Medida aproximada desde el hocico hasta la punta de la cola en centímetros."
+      }
+    },
+    {
+      "id": "prop63",
+      "iri": "http://bioontoapp.edu/ontologies/core#alturaPromedioCm",
+      "baseIri": "http://bioontoapp.edu/ontologies/core",
+      "label": {
+        "es": "Altura promedio (cm)",
+        "IRI-based": "alturaPromedioCm"
+      },
+      "domain": "class1",
+      "range": "datatype61",
+      "attributes": [
+        "datatype",
+        "external"
+      ],
+      "comment": {
+        "es": "Altura media del animal hasta el hombro o lomo expresada en centímetros."
+      }
+    },
+    {
+      "id": "prop64",
+      "iri": "http://bioontoapp.edu/ontologies/core#sexo",
+      "baseIri": "http://bioontoapp.edu/ontologies/core",
+      "label": {
+        "es": "Sexo",
+        "IRI-based": "sexo"
+      },
+      "domain": "class1",
+      "range": "datatype62",
+      "attributes": [
+        "datatype",
+        "external"
+      ],
+      "comment": {
+        "es": "Sexo biológico del ejemplar (Macho, Hembra) o indicación de especie (Macho y Hembra) y si presenta dimorfismo sexual."
+      }
+    },
+    {
+      "id": "prop65",
+      "iri": "http://bioontoapp.edu/ontologies/core#periodoGestacionDias",
+      "baseIri": "http://bioontoapp.edu/ontologies/core",
+      "label": {
+        "es": "Gestación / incubación (días)",
+        "IRI-based": "periodoGestacionDias"
+      },
+      "domain": "class1",
+      "range": "datatype63",
+      "attributes": [
+        "datatype",
+        "external"
+      ],
+      "comment": {
+        "es": "Duración aproximada en días desde la fecundación hasta el nacimiento o eclosión de las crías."
+      }
+    },
+    {
+      "id": "prop66",
+      "iri": "http://bioontoapp.edu/ontologies/core#criasPorCamada",
+      "baseIri": "http://bioontoapp.edu/ontologies/core",
+      "label": {
+        "es": "Crías por camada / puesta",
+        "IRI-based": "criasPorCamada"
+      },
+      "domain": "class1",
+      "range": "datatype64",
+      "attributes": [
+        "datatype",
+        "external"
+      ],
+      "comment": {
+        "es": "Cantidad promedio de crías o huevos que tiene la especie en cada ciclo reproductivo."
+      }
+    },
+    {
+      "id": "prop67",
+      "iri": "http://bioontoapp.edu/ontologies/core#datoCurioso",
+      "baseIri": "http://bioontoapp.edu/ontologies/core",
+      "label": {
+        "es": "Dato curioso",
+        "IRI-based": "datoCurioso"
+      },
+      "domain": "class1",
+      "range": "datatype65",
+      "attributes": [
+        "datatype",
+        "external"
+      ],
+      "comment": {
+        "es": "Un hecho sorprendente y divertido para aprender sobre este animal."
+      }
+    },
+    {
+      "id": "prop68",
+      "iri": "http://bioontoapp.edu/ontologies/core#regionGeografica",
+      "baseIri": "http://bioontoapp.edu/ontologies/core",
+      "label": {
+        "es": "Región geográfica",
+        "IRI-based": "regionGeografica"
+      },
+      "domain": "class1",
+      "range": "datatype66",
+      "attributes": [
+        "datatype",
+        "external"
+      ],
+      "comment": {
+        "es": "País o zona del mapa donde se puede encontrar a este ejemplar."
+      }
+    },
+    {
+      "id": "prop69",
+      "iri": "http://bioontoapp.edu/ontologies/core#emojiIcono",
+      "baseIri": "http://bioontoapp.edu/ontologies/core",
+      "label": {
+        "es": "Ícono visual",
+        "IRI-based": "emojiIcono"
+      },
+      "domain": "class1",
+      "range": "datatype67",
+      "attributes": [
+        "datatype",
+        "external"
+      ],
+      "comment": {
+        "es": "Emoji representativo del animal para la interfaz infantil."
+      }
+    },
+    {
+      "id": "prop70",
+      "domain": "class8",
+      "range": "class7"
+    },
+    {
+      "id": "prop71",
+      "domain": "class8",
+      "range": "class9"
+    },
+    {
+      "id": "prop72",
+      "domain": "class25",
+      "range": "class27"
+    },
+    {
+      "id": "prop73",
+      "domain": "class25",
+      "range": "class26"
+    },
+    {
+      "id": "prop74",
+      "domain": "class16",
+      "range": "class15"
+    },
+    {
+      "id": "prop75",
+      "domain": "class16",
+      "range": "class18"
+    },
+    {
+      "id": "prop76",
+      "domain": "class16",
+      "range": "class17"
+    },
+    {
+      "id": "prop77",
+      "domain": "class15",
+      "range": "class18"
+    },
+    {
+      "id": "prop78",
+      "domain": "class15",
+      "range": "class17"
+    },
+    {
+      "id": "prop79",
+      "domain": "class27",
+      "range": "class26"
+    },
+    {
+      "id": "prop80",
+      "domain": "class7",
+      "range": "class9"
+    },
+    {
+      "id": "prop81",
+      "domain": "class30",
+      "range": "class31"
+    },
+    {
+      "id": "prop82",
+      "domain": "class30",
+      "range": "class29"
+    },
+    {
+      "id": "prop83",
+      "domain": "class31",
+      "range": "class29"
+    },
+    {
+      "id": "prop84",
+      "domain": "class18",
+      "range": "class17"
+    },
+    {
+      "id": "prop85",
+      "domain": "class44",
+      "range": "class42"
+    },
+    {
+      "id": "prop86",
+      "domain": "class44",
+      "range": "class43"
+    },
+    {
+      "id": "prop87",
+      "domain": "class42",
+      "range": "class43"
+    }
+  ]
+}

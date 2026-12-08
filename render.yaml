@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: zootec
+    runtime: static
+    buildCommand: npm install && npm run build
+    staticPublishPath: ./dist
+    headers:
+      - path: /ontologies/*.owl
+        name: Content-Type
+        value: application/rdf+xml; charset=utf-8
+      - path: /ontologies/*.json
+        name: Content-Type
+        value: application/json; charset=utf-8
+      - path: /ontologies/*
+        name: Access-Control-Allow-Origin
+        value: "*"
+      - path: /ontologies/*
+        name: Cache-Control
+        value: no-cache
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html

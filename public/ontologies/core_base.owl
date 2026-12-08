@@ -1,0 +1,537 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rdf:RDF xmlns="http://bioontoapp.edu/ontologies/core#"
+     xml:base="http://bioontoapp.edu/ontologies/core"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     xmlns:dc="http://purl.org/dc/elements/1.1/">
+
+    <owl:Ontology rdf:about="http://bioontoapp.edu/ontologies/core">
+        <rdfs:label xml:lang="es">Ontología Base de Animales (Core)</rdfs:label>
+        <rdfs:comment xml:lang="es">Esquema base común (Upper/Core Ontology) para el proyecto didáctico ZooTec. Define superclases, propiedades de objeto, propiedades de datos y clases definidas para inferencia automática compartidas por todos los integrantes del grupo.</rdfs:comment>
+        <dc:creator>Equipo Ingeniería del Conocimiento</dc:creator>
+        <owl:versionInfo>1.1.0</owl:versionInfo>
+    </owl:Ontology>
+
+    <!-- ================================================================ -->
+    <!-- SUPERCLASES ESTANDARIZADAS (Upper/Core Hierarchy)                -->
+    <!-- ================================================================ -->
+
+    <owl:Class rdf:about="http://bioontoapp.edu/ontologies/core#Animal">
+        <rdfs:label xml:lang="es">Animal</rdfs:label>
+        <rdfs:comment xml:lang="es">Ser vivo del reino Animalia que se desplaza, se alimenta de otros seres vivos y habita en algún ecosistema del planeta.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://bioontoapp.edu/ontologies/core#Habitat">
+        <rdfs:label xml:lang="es">Hábitat</rdfs:label>
+        <rdfs:comment xml:lang="es">El hogar natural donde vive un animal y encuentra comida, agua y refugio.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://bioontoapp.edu/ontologies/core#Alimentacion">
+        <rdfs:label xml:lang="es">Alimentación</rdfs:label>
+        <rdfs:comment xml:lang="es">Tipo de comida o recurso natural que consumen los animales para tener energía.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://bioontoapp.edu/ontologies/core#Taxonomia">
+        <rdfs:label xml:lang="es">Taxonomía</rdfs:label>
+        <rdfs:comment xml:lang="es">Clasificación científica que agrupa a los animales en grandes familias según sus parentescos.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://bioontoapp.edu/ontologies/core#EstadoConservacion">
+        <rdfs:label xml:lang="es">Estado de Conservación</rdfs:label>
+        <rdfs:comment xml:lang="es">Semáforo de la naturaleza (UICN) que indica si una especie está a salvo o necesita protección urgente.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://bioontoapp.edu/ontologies/core#CaracteristicaFisica">
+        <rdfs:label xml:lang="es">Característica Física</rdfs:label>
+        <rdfs:comment xml:lang="es">Superpoder o rasgo especial del cuerpo de un animal que le ayuda a sobrevivir.</rdfs:comment>
+    </owl:Class>
+
+    <!-- ================================================================ -->
+    <!-- SUBCLASES DE DIETA (Disjuntas entre sí)                          -->
+    <!-- ================================================================ -->
+
+    <owl:Class rdf:about="http://bioontoapp.edu/ontologies/core#Herbivoro">
+        <rdfs:subClassOf rdf:resource="http://bioontoapp.edu/ontologies/core#Animal"/>
+        <owl:disjointWith rdf:resource="http://bioontoapp.edu/ontologies/core#Carnivoro"/>
+        <owl:disjointWith rdf:resource="http://bioontoapp.edu/ontologies/core#Omnivoro"/>
+        <rdfs:label xml:lang="es">Herbívoro</rdfs:label>
+        <rdfs:comment xml:lang="es">Animal que se alimenta principalmente de plantas, hojas, frutas o semillas.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://bioontoapp.edu/ontologies/core#Carnivoro">
+        <rdfs:subClassOf rdf:resource="http://bioontoapp.edu/ontologies/core#Animal"/>
+        <owl:disjointWith rdf:resource="http://bioontoapp.edu/ontologies/core#Herbivoro"/>
+        <owl:disjointWith rdf:resource="http://bioontoapp.edu/ontologies/core#Omnivoro"/>
+        <rdfs:label xml:lang="es">Carnívoro</rdfs:label>
+        <rdfs:comment xml:lang="es">Animal cuya dieta proviene de otros animales (incluidos insectos y pequeños vertebrados).</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://bioontoapp.edu/ontologies/core#Omnivoro">
+        <rdfs:subClassOf rdf:resource="http://bioontoapp.edu/ontologies/core#Animal"/>
+        <owl:disjointWith rdf:resource="http://bioontoapp.edu/ontologies/core#Herbivoro"/>
+        <owl:disjointWith rdf:resource="http://bioontoapp.edu/ontologies/core#Carnivoro"/>
+        <rdfs:label xml:lang="es">Omnívoro</rdfs:label>
+        <rdfs:comment xml:lang="es">Animal que puede comer tanto plantas y frutas como otros animales.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://bioontoapp.edu/ontologies/core#Insectivoro">
+        <rdfs:subClassOf rdf:resource="http://bioontoapp.edu/ontologies/core#Carnivoro"/>
+        <rdfs:label xml:lang="es">Insectívoro</rdfs:label>
+        <rdfs:comment xml:lang="es">Carnívoro especializado que se alimenta casi exclusivamente de insectos.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://bioontoapp.edu/ontologies/core#Mirmecofago">
+        <rdfs:subClassOf rdf:resource="http://bioontoapp.edu/ontologies/core#Insectivoro"/>
+        <rdfs:label xml:lang="es">Mirmecófago</rdfs:label>
+        <rdfs:comment xml:lang="es">¡Experto en hormigas y termitas! Es un animal insectívoro cuya comida favorita son los insectos sociales.</rdfs:comment>
+    </owl:Class>
+
+    <!-- ================================================================ -->
+    <!-- SUBCLASES DE ALIMENTACIÓN, HÁBITAT Y CONSERVACIÓN                -->
+    <!-- ================================================================ -->
+
+    <owl:Class rdf:about="http://bioontoapp.edu/ontologies/core#InsectoSocial">
+        <rdfs:subClassOf rdf:resource="http://bioontoapp.edu/ontologies/core#Alimentacion"/>
+        <rdfs:label xml:lang="es">Insecto Social</rdfs:label>
+        <rdfs:comment xml:lang="es">Pequeños insectos como hormigas y termitas que viven organizados en grandes colonias.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://bioontoapp.edu/ontologies/core#AlimentoVegetal">
+        <rdfs:subClassOf rdf:resource="http://bioontoapp.edu/ontologies/core#Alimentacion"/>
+        <rdfs:label xml:lang="es">Alimento Vegetal</rdfs:label>
+        <rdfs:comment xml:lang="es">Hojas, frutas, raíces, néctar o semillas que sirven de alimento.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://bioontoapp.edu/ontologies/core#PresaVertebrada">
+        <rdfs:subClassOf rdf:resource="http://bioontoapp.edu/ontologies/core#Alimentacion"/>
+        <rdfs:label xml:lang="es">Presa Vertebrada</rdfs:label>
+        <rdfs:comment xml:lang="es">Peces, aves, reptiles o mamíferos que forman parte de la cadena alimenticia.</rdfs:comment>
+    </owl:Class>
+
+    <!-- Estados de conservación (Disjuntos) -->
+    <owl:Class rdf:about="http://bioontoapp.edu/ontologies/core#EnPeligroCritico">
+        <rdfs:subClassOf rdf:resource="http://bioontoapp.edu/ontologies/core#EstadoConservacion"/>
+        <rdfs:label xml:lang="es">En Peligro Crítico</rdfs:label>
+        <rdfs:comment xml:lang="es">Alerta roja: quedan muy pocos ejemplares en la naturaleza y necesitan ayuda inmediata.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://bioontoapp.edu/ontologies/core#EnPeligro">
+        <rdfs:subClassOf rdf:resource="http://bioontoapp.edu/ontologies/core#EstadoConservacion"/>
+        <rdfs:label xml:lang="es">En Peligro</rdfs:label>
+        <rdfs:comment xml:lang="es">Alerta naranja: corre un riesgo muy alto de desaparecer si no cuidamos su hogar.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://bioontoapp.edu/ontologies/core#Vulnerable">
+        <rdfs:subClassOf rdf:resource="http://bioontoapp.edu/ontologies/core#EstadoConservacion"/>
+        <rdfs:label xml:lang="es">Vulnerable</rdfs:label>
+        <rdfs:comment xml:lang="es">Alerta amarilla: todavía hay poblaciones, pero su hábitat se está reduciendo y debemos protegerlo.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://bioontoapp.edu/ontologies/core#PreocupacionMenor">
+        <rdfs:subClassOf rdf:resource="http://bioontoapp.edu/ontologies/core#EstadoConservacion"/>
+        <rdfs:label xml:lang="es">Preocupación Menor</rdfs:label>
+        <rdfs:comment xml:lang="es">Semáforo verde: la especie tiene poblaciones saludables en la naturaleza.</rdfs:comment>
+    </owl:Class>
+
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://bioontoapp.edu/ontologies/core#EnPeligroCritico"/>
+            <rdf:Description rdf:about="http://bioontoapp.edu/ontologies/core#EnPeligro"/>
+            <rdf:Description rdf:about="http://bioontoapp.edu/ontologies/core#Vulnerable"/>
+            <rdf:Description rdf:about="http://bioontoapp.edu/ontologies/core#PreocupacionMenor"/>
+        </owl:members>
+    </rdf:Description>
+
+    <!-- Hábitats estándar -->
+    <owl:Class rdf:about="http://bioontoapp.edu/ontologies/core#SabanaTropical">
+        <rdfs:subClassOf rdf:resource="http://bioontoapp.edu/ontologies/core#Habitat"/>
+        <rdfs:label xml:lang="es">Sabana Tropical</rdfs:label>
+        <rdfs:comment xml:lang="es">Llanuras cálidas con pastos altos, árboles dispersos y muchísimos termiteros.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://bioontoapp.edu/ontologies/core#BosqueTropical">
+        <rdfs:subClassOf rdf:resource="http://bioontoapp.edu/ontologies/core#Habitat"/>
+        <rdfs:label xml:lang="es">Bosque Tropical</rdfs:label>
+        <rdfs:comment xml:lang="es">Bosque lleno de árboles altos, lluvias frecuentes y gran variedad de animales.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://bioontoapp.edu/ontologies/core#BosqueSeco">
+        <rdfs:subClassOf rdf:resource="http://bioontoapp.edu/ontologies/core#Habitat"/>
+        <rdfs:label xml:lang="es">Bosque Seco</rdfs:label>
+        <rdfs:comment xml:lang="es">Región cálida con estaciones secas prolongadas, matorrales y árboles resistentes.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://bioontoapp.edu/ontologies/core#SelvaBaja">
+        <rdfs:subClassOf rdf:resource="http://bioontoapp.edu/ontologies/core#Habitat"/>
+        <rdfs:label xml:lang="es">Selva Baja</rdfs:label>
+        <rdfs:comment xml:lang="es">Selva cálida y húmeda cerca de ríos y llanuras con abundante vegetación.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://bioontoapp.edu/ontologies/core#SelvaAlta">
+        <rdfs:subClassOf rdf:resource="http://bioontoapp.edu/ontologies/core#Habitat"/>
+        <rdfs:label xml:lang="es">Selva Alta</rdfs:label>
+        <rdfs:comment xml:lang="es">Copas elevadas de bosques húmedos donde viven animales trepadores.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://bioontoapp.edu/ontologies/core#Humedal">
+        <rdfs:subClassOf rdf:resource="http://bioontoapp.edu/ontologies/core#Habitat"/>
+        <rdfs:label xml:lang="es">Humedal</rdfs:label>
+        <rdfs:comment xml:lang="es">Terreno con agua dulce, ríos lentos y pantanos repletos de vida silvestre.</rdfs:comment>
+    </owl:Class>
+
+    <!-- Subclases estándar de Taxonomía (Disjuntas entre sí) -->
+    <owl:Class rdf:about="http://bioontoapp.edu/ontologies/core#ClaseBiologica">
+        <rdfs:subClassOf rdf:resource="http://bioontoapp.edu/ontologies/core#Taxonomia"/>
+        <rdfs:label xml:lang="es">Clase Biológica</rdfs:label>
+        <rdfs:comment xml:lang="es">Gran grupo taxonómico como Mammalia (mamíferos), Aves, Reptilia o Amphibia.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://bioontoapp.edu/ontologies/core#OrdenBiologico">
+        <rdfs:subClassOf rdf:resource="http://bioontoapp.edu/ontologies/core#Taxonomia"/>
+        <rdfs:label xml:lang="es">Orden Biológico</rdfs:label>
+        <rdfs:comment xml:lang="es">Subdivisión dentro de una clase biológica, como Pilosa, Carnivora o Accipitriformes.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://bioontoapp.edu/ontologies/core#FamiliaBiologica">
+        <rdfs:subClassOf rdf:resource="http://bioontoapp.edu/ontologies/core#Taxonomia"/>
+        <rdfs:label xml:lang="es">Familia Biológica</rdfs:label>
+        <rdfs:comment xml:lang="es">Grupo de especies emparentadas muy de cerca, como Myrmecophagidae o Felidae.</rdfs:comment>
+    </owl:Class>
+
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://bioontoapp.edu/ontologies/core#ClaseBiologica"/>
+            <rdf:Description rdf:about="http://bioontoapp.edu/ontologies/core#OrdenBiologico"/>
+            <rdf:Description rdf:about="http://bioontoapp.edu/ontologies/core#FamiliaBiologica"/>
+        </owl:members>
+    </rdf:Description>
+
+    <!-- Subclases estándar de Reproducción bajo CaracteristicaFisica (Disjuntas entre sí) -->
+    <owl:Class rdf:about="http://bioontoapp.edu/ontologies/core#TipoReproduccion">
+        <rdfs:subClassOf rdf:resource="http://bioontoapp.edu/ontologies/core#CaracteristicaFisica"/>
+        <rdfs:label xml:lang="es">Tipo de Reproducción</rdfs:label>
+        <rdfs:comment xml:lang="es">Forma biológica en la que nacen y se desarrollan las crías de una especie.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://bioontoapp.edu/ontologies/core#Viviparo">
+        <rdfs:subClassOf rdf:resource="http://bioontoapp.edu/ontologies/core#TipoReproduccion"/>
+        <rdfs:label xml:lang="es">Vivíparo</rdfs:label>
+        <rdfs:comment xml:lang="es">La cría se desarrolla dentro del vientre de la madre y nace viva, como en la mayoría de los mamíferos.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://bioontoapp.edu/ontologies/core#Oviparo">
+        <rdfs:subClassOf rdf:resource="http://bioontoapp.edu/ontologies/core#TipoReproduccion"/>
+        <rdfs:label xml:lang="es">Ovíparo</rdfs:label>
+        <rdfs:comment xml:lang="es">La cría se desarrolla dentro de un huevo fuera del cuerpo de la madre, como aves, anfibios y muchos reptiles.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://bioontoapp.edu/ontologies/core#Ovoviviparo">
+        <rdfs:subClassOf rdf:resource="http://bioontoapp.edu/ontologies/core#TipoReproduccion"/>
+        <rdfs:label xml:lang="es">Ovovivíparo</rdfs:label>
+        <rdfs:comment xml:lang="es">La cría crece dentro de un huevo que permanece protegido en el interior de la madre hasta nacer.</rdfs:comment>
+    </owl:Class>
+
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://bioontoapp.edu/ontologies/core#Viviparo"/>
+            <rdf:Description rdf:about="http://bioontoapp.edu/ontologies/core#Oviparo"/>
+            <rdf:Description rdf:about="http://bioontoapp.edu/ontologies/core#Ovoviviparo"/>
+        </owl:members>
+    </rdf:Description>
+
+    <!-- ================================================================ -->
+    <!-- PROPIEDADES DE OBJETO COMPARTIDAS (Object Properties)            -->
+    <!-- ================================================================ -->
+
+    <owl:ObjectProperty rdf:about="http://bioontoapp.edu/ontologies/core#tieneHabitat">
+        <rdfs:domain rdf:resource="http://bioontoapp.edu/ontologies/core#Animal"/>
+        <rdfs:range rdf:resource="http://bioontoapp.edu/ontologies/core#Habitat"/>
+        <rdfs:label xml:lang="es">vive en</rdfs:label>
+        <rdfs:comment xml:lang="es">Relaciona un animal con el hábitat natural donde vive.</rdfs:comment>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="http://bioontoapp.edu/ontologies/core#seAlimentaDe">
+        <rdfs:domain rdf:resource="http://bioontoapp.edu/ontologies/core#Animal"/>
+        <rdfs:range rdf:resource="http://bioontoapp.edu/ontologies/core#Alimentacion"/>
+        <rdfs:label xml:lang="es">se alimenta de</rdfs:label>
+        <rdfs:comment xml:lang="es">Indica qué alimentos o presas consume el animal.</rdfs:comment>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="http://bioontoapp.edu/ontologies/core#perteneceAClase">
+        <rdfs:domain rdf:resource="http://bioontoapp.edu/ontologies/core#Animal"/>
+        <rdfs:range rdf:resource="http://bioontoapp.edu/ontologies/core#Taxonomia"/>
+        <rdfs:label xml:lang="es">pertenece a la taxonomía</rdfs:label>
+        <rdfs:comment xml:lang="es">Conecta al animal con su grupo científico (clase, orden o familia).</rdfs:comment>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="http://bioontoapp.edu/ontologies/core#esDepredadorDe">
+        <rdfs:domain rdf:resource="http://bioontoapp.edu/ontologies/core#Animal"/>
+        <owl:inverseOf rdf:resource="http://bioontoapp.edu/ontologies/core#esPresaDe"/>
+        <rdfs:label xml:lang="es">es depredador de</rdfs:label>
+        <rdfs:comment xml:lang="es">Señala qué organismo caza o controla en la cadena alimenticia.</rdfs:comment>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="http://bioontoapp.edu/ontologies/core#esPresaDe">
+        <owl:inverseOf rdf:resource="http://bioontoapp.edu/ontologies/core#esDepredadorDe"/>
+        <rdfs:label xml:lang="es">es presa de</rdfs:label>
+        <rdfs:comment xml:lang="es">Propiedad inversa automática que indica qué depredador se alimenta de este organismo.</rdfs:comment>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="http://bioontoapp.edu/ontologies/core#tieneEstadoConservacion">
+        <rdfs:domain rdf:resource="http://bioontoapp.edu/ontologies/core#Animal"/>
+        <rdfs:range rdf:resource="http://bioontoapp.edu/ontologies/core#EstadoConservacion"/>
+        <rdfs:label xml:lang="es">estado de conservación</rdfs:label>
+        <rdfs:comment xml:lang="es">Indica el nivel de riesgo de extinción de la especie según la UICN.</rdfs:comment>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="http://bioontoapp.edu/ontologies/core#poseeCaracteristica">
+        <rdfs:domain rdf:resource="http://bioontoapp.edu/ontologies/core#Animal"/>
+        <rdfs:range rdf:resource="http://bioontoapp.edu/ontologies/core#CaracteristicaFisica"/>
+        <rdfs:label xml:lang="es">tiene el rasgo</rdfs:label>
+        <rdfs:comment xml:lang="es">Conecta a un animal con sus adaptaciones físicas o superpoderes biológicos.</rdfs:comment>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="http://bioontoapp.edu/ontologies/core#tieneTipoReproduccion">
+        <rdfs:domain rdf:resource="http://bioontoapp.edu/ontologies/core#Animal"/>
+        <rdfs:range rdf:resource="http://bioontoapp.edu/ontologies/core#TipoReproduccion"/>
+        <rdfs:label xml:lang="es">tipo de reproducción</rdfs:label>
+        <rdfs:comment xml:lang="es">Indica si el animal tiene reproducción vivípara, ovípara u ovovivípara.</rdfs:comment>
+    </owl:ObjectProperty>
+
+    <!-- ================================================================ -->
+    <!-- PROPIEDADES DE DATOS ESTANDARIZADAS (Data Properties - XSD)      -->
+    <!-- ================================================================ -->
+
+    <owl:DatatypeProperty rdf:about="http://bioontoapp.edu/ontologies/core#nombreCientifico">
+        <rdfs:domain rdf:resource="http://bioontoapp.edu/ontologies/core#Animal"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:label xml:lang="es">Nombre científico</rdfs:label>
+        <rdfs:comment xml:lang="es">Nombre universal en latín que usan los científicos de todo el mundo.</rdfs:comment>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="http://bioontoapp.edu/ontologies/core#pesoPromedioKg">
+        <rdfs:domain rdf:resource="http://bioontoapp.edu/ontologies/core#Animal"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+        <rdfs:label xml:lang="es">Peso promedio (kg)</rdfs:label>
+        <rdfs:comment xml:lang="es">Cuánto pesa normalmente un ejemplar adulto en kilogramos.</rdfs:comment>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="http://bioontoapp.edu/ontologies/core#esperanzaVidaAnios">
+        <rdfs:domain rdf:resource="http://bioontoapp.edu/ontologies/core#Animal"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+        <rdfs:label xml:lang="es">Esperanza de vida (años)</rdfs:label>
+        <rdfs:comment xml:lang="es">Años aproximados que vive este animal en estado silvestre.</rdfs:comment>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="http://bioontoapp.edu/ontologies/core#longitudCm">
+        <rdfs:domain rdf:resource="http://bioontoapp.edu/ontologies/core#Animal"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+        <rdfs:label xml:lang="es">Longitud (cm)</rdfs:label>
+        <rdfs:comment xml:lang="es">Medida aproximada desde el hocico hasta la punta de la cola en centímetros.</rdfs:comment>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="http://bioontoapp.edu/ontologies/core#alturaPromedioCm">
+        <rdfs:domain rdf:resource="http://bioontoapp.edu/ontologies/core#Animal"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+        <rdfs:label xml:lang="es">Altura promedio (cm)</rdfs:label>
+        <rdfs:comment xml:lang="es">Altura media del animal hasta el hombro o lomo expresada en centímetros.</rdfs:comment>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="http://bioontoapp.edu/ontologies/core#sexo">
+        <rdfs:domain rdf:resource="http://bioontoapp.edu/ontologies/core#Animal"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:label xml:lang="es">Sexo</rdfs:label>
+        <rdfs:comment xml:lang="es">Sexo biológico del ejemplar (Macho, Hembra) o indicación de especie (Macho y Hembra) y si presenta dimorfismo sexual.</rdfs:comment>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="http://bioontoapp.edu/ontologies/core#periodoGestacionDias">
+        <rdfs:domain rdf:resource="http://bioontoapp.edu/ontologies/core#Animal"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+        <rdfs:label xml:lang="es">Gestación / incubación (días)</rdfs:label>
+        <rdfs:comment xml:lang="es">Duración aproximada en días desde la fecundación hasta el nacimiento o eclosión de las crías.</rdfs:comment>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="http://bioontoapp.edu/ontologies/core#criasPorCamada">
+        <rdfs:domain rdf:resource="http://bioontoapp.edu/ontologies/core#Animal"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+        <rdfs:label xml:lang="es">Crías por camada / puesta</rdfs:label>
+        <rdfs:comment xml:lang="es">Cantidad promedio de crías o huevos que tiene la especie en cada ciclo reproductivo.</rdfs:comment>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="http://bioontoapp.edu/ontologies/core#datoCurioso">
+        <rdfs:domain rdf:resource="http://bioontoapp.edu/ontologies/core#Animal"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:label xml:lang="es">Dato curioso</rdfs:label>
+        <rdfs:comment xml:lang="es">Un hecho sorprendente y divertido para aprender sobre este animal.</rdfs:comment>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="http://bioontoapp.edu/ontologies/core#regionGeografica">
+        <rdfs:domain rdf:resource="http://bioontoapp.edu/ontologies/core#Animal"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:label xml:lang="es">Región geográfica</rdfs:label>
+        <rdfs:comment xml:lang="es">País o zona del mapa donde se puede encontrar a este ejemplar.</rdfs:comment>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="http://bioontoapp.edu/ontologies/core#emojiIcono">
+        <rdfs:domain rdf:resource="http://bioontoapp.edu/ontologies/core#Animal"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:label xml:lang="es">Ícono visual</rdfs:label>
+        <rdfs:comment xml:lang="es">Emoji representativo del animal para la interfaz infantil.</rdfs:comment>
+    </owl:DatatypeProperty>
+
+    <!-- ================================================================ -->
+    <!-- CLASES DEFINIDAS PARA INFERENCIA AUTOMÁTICA (owl:equivalentClass)-->
+    <!-- ================================================================ -->
+
+    <owl:Class rdf:about="http://bioontoapp.edu/ontologies/core#EspeciePrioritariaConservacion">
+        <rdfs:subClassOf rdf:resource="http://bioontoapp.edu/ontologies/core#Animal"/>
+        <rdfs:label xml:lang="es">Especie Prioritaria de Conservación</rdfs:label>
+        <rdfs:comment xml:lang="es">Clase inferida automáticamente: agrupa a todo animal cuyo estado de conservación es Vulnerable, En Peligro o En Peligro Crítico.</rdfs:comment>
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://bioontoapp.edu/ontologies/core#Animal"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://bioontoapp.edu/ontologies/core#tieneEstadoConservacion"/>
+                        <owl:someValuesFrom>
+                            <owl:Class>
+                                <owl:unionOf rdf:parseType="Collection">
+                                    <rdf:Description rdf:about="http://bioontoapp.edu/ontologies/core#Vulnerable"/>
+                                    <rdf:Description rdf:about="http://bioontoapp.edu/ontologies/core#EnPeligro"/>
+                                    <rdf:Description rdf:about="http://bioontoapp.edu/ontologies/core#EnPeligroCritico"/>
+                                </owl:unionOf>
+                            </owl:Class>
+                        </owl:someValuesFrom>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://bioontoapp.edu/ontologies/core#EspecialistaInsectivoro">
+        <rdfs:subClassOf rdf:resource="http://bioontoapp.edu/ontologies/core#Animal"/>
+        <rdfs:label xml:lang="es">Especialista en Insectos Sociales</rdfs:label>
+        <rdfs:comment xml:lang="es">Clase inferida automáticamente: todo animal que se alimenta de insectos sociales como hormigas o termitas.</rdfs:comment>
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://bioontoapp.edu/ontologies/core#Animal"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://bioontoapp.edu/ontologies/core#seAlimentaDe"/>
+                        <owl:someValuesFrom rdf:resource="http://bioontoapp.edu/ontologies/core#InsectoSocial"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://bioontoapp.edu/ontologies/core#DepredadorTope">
+        <rdfs:subClassOf rdf:resource="http://bioontoapp.edu/ontologies/core#Animal"/>
+        <rdfs:label xml:lang="es">Depredador Activo</rdfs:label>
+        <rdfs:comment xml:lang="es">Clase inferida automáticamente: animal carnívoro que actúa como depredador dentro de su cadena alimenticia.</rdfs:comment>
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://bioontoapp.edu/ontologies/core#Carnivoro"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://bioontoapp.edu/ontologies/core#esDepredadorDe"/>
+                        <owl:someValuesFrom rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://bioontoapp.edu/ontologies/core#AnimalDeGranTamanio">
+        <rdfs:subClassOf rdf:resource="http://bioontoapp.edu/ontologies/core#Animal"/>
+        <rdfs:label xml:lang="es">Animal de Gran Tamaño</rdfs:label>
+        <rdfs:comment xml:lang="es">Clase inferida por restricción numérica: todo animal cuyo peso promedio es igual o mayor a 25 kilogramos.</rdfs:comment>
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://bioontoapp.edu/ontologies/core#Animal"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://bioontoapp.edu/ontologies/core#pesoPromedioKg"/>
+                        <owl:someValuesFrom>
+                            <rdfs:Datatype>
+                                <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+                                <owl:withRestrictions rdf:parseType="Collection">
+                                    <rdf:Description>
+                                        <xsd:minInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#float">25.0</xsd:minInclusive>
+                                    </rdf:Description>
+                                </owl:withRestrictions>
+                            </rdfs:Datatype>
+                        </owl:someValuesFrom>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://bioontoapp.edu/ontologies/core#AnimalLongevo">
+        <rdfs:subClassOf rdf:resource="http://bioontoapp.edu/ontologies/core#Animal"/>
+        <rdfs:label xml:lang="es">Animal Longevo</rdfs:label>
+        <rdfs:comment xml:lang="es">Clase inferida por restricción numérica: animales que viven 12 años o más en estado silvestre.</rdfs:comment>
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://bioontoapp.edu/ontologies/core#Animal"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://bioontoapp.edu/ontologies/core#esperanzaVidaAnios"/>
+                        <owl:someValuesFrom>
+                            <rdfs:Datatype>
+                                <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+                                <owl:withRestrictions rdf:parseType="Collection">
+                                    <rdf:Description>
+                                        <xsd:minInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">12</xsd:minInclusive>
+                                    </rdf:Description>
+                                </owl:withRestrictions>
+                            </rdfs:Datatype>
+                        </owl:someValuesFrom>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://bioontoapp.edu/ontologies/core#AnimalViviparo">
+        <rdfs:subClassOf rdf:resource="http://bioontoapp.edu/ontologies/core#Animal"/>
+        <rdfs:label xml:lang="es">Animal Vivíparo</rdfs:label>
+        <rdfs:comment xml:lang="es">Clase inferida automáticamente: todo animal cuya reproducción es de tipo vivíparo (nace del vientre materno).</rdfs:comment>
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://bioontoapp.edu/ontologies/core#Animal"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://bioontoapp.edu/ontologies/core#tieneTipoReproduccion"/>
+                        <owl:someValuesFrom rdf:resource="http://bioontoapp.edu/ontologies/core#Viviparo"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://bioontoapp.edu/ontologies/core#AnimalOviparo">
+        <rdfs:subClassOf rdf:resource="http://bioontoapp.edu/ontologies/core#Animal"/>
+        <rdfs:label xml:lang="es">Animal Ovíparo</rdfs:label>
+        <rdfs:comment xml:lang="es">Clase inferida automáticamente: todo animal cuya reproducción es de tipo ovíparo (nace de huevo).</rdfs:comment>
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://bioontoapp.edu/ontologies/core#Animal"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://bioontoapp.edu/ontologies/core#tieneTipoReproduccion"/>
+                        <owl:someValuesFrom rdf:resource="http://bioontoapp.edu/ontologies/core#Oviparo"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+    </owl:Class>
+
+</rdf:RDF>

@@ -1,0 +1,17 @@
+{
+  "name": "ZooTec — Explorador Animal Semántico",
+  "short_name": "ZooTec",
+  "description": "Aplicación didáctica de Ingeniería del Conocimiento y ontologías OWL sobre animales.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f4fbf5",
+  "theme_color": "#16a34a",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

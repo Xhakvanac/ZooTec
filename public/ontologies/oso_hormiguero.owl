@@ -1,0 +1,473 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rdf:RDF xmlns="http://bioontoapp.edu/ontologies/oso_hormiguero#"
+     xml:base="http://bioontoapp.edu/ontologies/oso_hormiguero"
+     xmlns:core="http://bioontoapp.edu/ontologies/core#"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     xmlns:dc="http://purl.org/dc/elements/1.1/">
+
+    <owl:Ontology rdf:about="http://bioontoapp.edu/ontologies/oso_hormiguero">
+        <owl:imports rdf:resource="http://bioontoapp.edu/ontologies/core"/>
+        <rdfs:label xml:lang="es">Ontología del Oso Hormiguero</rdfs:label>
+        <rdfs:comment xml:lang="es">Ontología base de la familia Myrmecophagidae (osos hormigueros): incluye al Oso Hormiguero Gigante (Yurumí), al Tamandúa y al Serafín del Platanar, con sus hábitats, superpoderes físicos, dieta de insectos sociales e inferencias lógicas.</rdfs:comment>
+        <dc:creator>Integrante Base (Oso Hormiguero)</dc:creator>
+        <owl:versionInfo>1.0.0</owl:versionInfo>
+    </owl:Ontology>
+
+    <!-- ================================================================ -->
+    <!-- JERARQUÍA DE CLASES DEL OSO HORMIGUERO                           -->
+    <!-- ================================================================ -->
+
+    <owl:Class rdf:about="http://bioontoapp.edu/ontologies/oso_hormiguero#Mamifero">
+        <rdfs:subClassOf rdf:resource="http://bioontoapp.edu/ontologies/core#Animal"/>
+        <rdfs:label xml:lang="es">Mamífero</rdfs:label>
+        <rdfs:comment xml:lang="es">Animal de sangre caliente que tiene pelaje y alimenta a sus crías con leche materna.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://bioontoapp.edu/ontologies/oso_hormiguero#Xenartro">
+        <rdfs:subClassOf rdf:resource="http://bioontoapp.edu/ontologies/oso_hormiguero#Mamifero"/>
+        <rdfs:label xml:lang="es">Xenartro</rdfs:label>
+        <rdfs:comment xml:lang="es">Familia muy antigua de mamíferos americanos que incluye osos hormigueros, perezosos y armadillos.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://bioontoapp.edu/ontologies/oso_hormiguero#OsoHormiguero">
+        <rdfs:subClassOf rdf:resource="http://bioontoapp.edu/ontologies/oso_hormiguero#Xenartro"/>
+        <rdfs:subClassOf rdf:resource="http://bioontoapp.edu/ontologies/core#Mirmecofago"/>
+        <!-- Restricción universal (owl:allValuesFrom): solo comen insectos sociales -->
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://bioontoapp.edu/ontologies/core#seAlimentaDe"/>
+                <owl:allValuesFrom rdf:resource="http://bioontoapp.edu/ontologies/core#InsectoSocial"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <!-- Restricción existencial (owl:someValuesFrom): poseen hocico sin dientes -->
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://bioontoapp.edu/ontologies/core#poseeCaracteristica"/>
+                <owl:someValuesFrom rdf:resource="http://bioontoapp.edu/ontologies/oso_hormiguero#HocicoAlargadoSinDientes"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:label xml:lang="es">Oso Hormiguero</rdfs:label>
+        <rdfs:comment xml:lang="es">Mamífero sin dientes con hocico largo y lengua pegajosa, experto en comer miles de hormigas y termitas cada día.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://bioontoapp.edu/ontologies/oso_hormiguero#OsoHormigueroGigante">
+        <rdfs:subClassOf rdf:resource="http://bioontoapp.edu/ontologies/oso_hormiguero#OsoHormiguero"/>
+        <rdfs:label xml:lang="es">Oso Hormiguero Gigante</rdfs:label>
+        <rdfs:comment xml:lang="es">También llamado Yurumí o Bandera. Es el oso hormiguero más grande del mundo y camina apoyado en sus nudillos para proteger sus garras.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://bioontoapp.edu/ontologies/oso_hormiguero#Tamandua">
+        <rdfs:subClassOf rdf:resource="http://bioontoapp.edu/ontologies/oso_hormiguero#OsoHormiguero"/>
+        <rdfs:label xml:lang="es">Tamandúa (Oso Melero)</rdfs:label>
+        <rdfs:comment xml:lang="es">Oso hormiguero de tamaño mediano que usa su cola prensil como una quinta mano para trepar árboles.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://bioontoapp.edu/ontologies/oso_hormiguero#OsoHormigueroEnano">
+        <rdfs:subClassOf rdf:resource="http://bioontoapp.edu/ontologies/oso_hormiguero#OsoHormiguero"/>
+        <rdfs:label xml:lang="es">Oso Hormiguero Enano</rdfs:label>
+        <rdfs:comment xml:lang="es">Conocido como Serafín del Platanar; cabe en la palma de una mano y vive casi toda su vida en las copas de los árboles.</rdfs:comment>
+    </owl:Class>
+
+    <!-- Axioma de disjunción entre especies de osos hormigueros -->
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://bioontoapp.edu/ontologies/oso_hormiguero#OsoHormigueroGigante"/>
+            <rdf:Description rdf:about="http://bioontoapp.edu/ontologies/oso_hormiguero#Tamandua"/>
+            <rdf:Description rdf:about="http://bioontoapp.edu/ontologies/oso_hormiguero#OsoHormigueroEnano"/>
+        </owl:members>
+    </rdf:Description>
+
+    <!-- Subclases específicas de Alimentación -->
+    <owl:Class rdf:about="http://bioontoapp.edu/ontologies/oso_hormiguero#Hormiga">
+        <rdfs:subClassOf rdf:resource="http://bioontoapp.edu/ontologies/core#InsectoSocial"/>
+        <rdfs:label xml:lang="es">Hormiga</rdfs:label>
+        <rdfs:comment xml:lang="es">Insecto trabajador que vive en colonias subterráneas o en árboles y forma parte clave de la dieta del oso hormiguero.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://bioontoapp.edu/ontologies/oso_hormiguero#Termita">
+        <rdfs:subClassOf rdf:resource="http://bioontoapp.edu/ontologies/core#InsectoSocial"/>
+        <rdfs:label xml:lang="es">Termita</rdfs:label>
+        <rdfs:comment xml:lang="es">Insecto constructor de grandes montículos de tierra duros como piedra que el oso hormiguero abre con sus garras.</rdfs:comment>
+    </owl:Class>
+
+    <!-- Subclases de Características Físicas -->
+    <owl:Class rdf:about="http://bioontoapp.edu/ontologies/oso_hormiguero#LenguaPegajosa">
+        <rdfs:subClassOf rdf:resource="http://bioontoapp.edu/ontologies/core#CaracteristicaFisica"/>
+        <rdfs:label xml:lang="es">Lengua Larga y Pegajosa</rdfs:label>
+        <rdfs:comment xml:lang="es">Lengua cubierta de saliva pegajosa que puede medir hasta 60 cm y moverse ¡150 veces por minuto!</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://bioontoapp.edu/ontologies/oso_hormiguero#GarrasLargasCurvas">
+        <rdfs:subClassOf rdf:resource="http://bioontoapp.edu/ontologies/core#CaracteristicaFisica"/>
+        <rdfs:label xml:lang="es">Garras Largas y Curvas</rdfs:label>
+        <rdfs:comment xml:lang="es">Uñas gigantes y muy fuertes que sirven para romper termiteros y defenderse de depredadores como el jaguar.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://bioontoapp.edu/ontologies/oso_hormiguero#HocicoAlargadoSinDientes">
+        <rdfs:subClassOf rdf:resource="http://bioontoapp.edu/ontologies/core#CaracteristicaFisica"/>
+        <rdfs:label xml:lang="es">Hocico Tubular Sin Dientes</rdfs:label>
+        <rdfs:comment xml:lang="es">Trompa larga y delgada sin ningún diente; tritura a los insectos en su estómago musculoso.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://bioontoapp.edu/ontologies/oso_hormiguero#ColaPeludaEnAbanico">
+        <rdfs:subClassOf rdf:resource="http://bioontoapp.edu/ontologies/core#CaracteristicaFisica"/>
+        <rdfs:label xml:lang="es">Cola en Abanico</rdfs:label>
+        <rdfs:comment xml:lang="es">Cola enorme y esponjosa que el oso hormiguero gigante usa como cobija para dormir y protegerse del sol o la lluvia.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://bioontoapp.edu/ontologies/oso_hormiguero#ColaPrensil">
+        <rdfs:subClassOf rdf:resource="http://bioontoapp.edu/ontologies/core#CaracteristicaFisica"/>
+        <rdfs:label xml:lang="es">Cola Prensil</rdfs:label>
+        <rdfs:comment xml:lang="es">Cola flexible que puede agarrarse firmemente de las ramas mientras el animal explora los árboles.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://bioontoapp.edu/ontologies/oso_hormiguero#OlfatoSuperDesarrollado">
+        <rdfs:subClassOf rdf:resource="http://bioontoapp.edu/ontologies/core#CaracteristicaFisica"/>
+        <rdfs:label xml:lang="es">Olfato 40x Más Fuerte</rdfs:label>
+        <rdfs:comment xml:lang="es">Su sentido del olfato es 40 veces más poderoso que el de los humanos para detectar hormigueros bajo tierra.</rdfs:comment>
+    </owl:Class>
+
+    <!-- ================================================================ -->
+    <!-- CLASES DEFINIDAS PROPIAS (owl:equivalentClass para Inferencia)   -->
+    <!-- ================================================================ -->
+
+    <owl:Class rdf:about="http://bioontoapp.edu/ontologies/oso_hormiguero#ControladorBiologicoNatural">
+        <rdfs:subClassOf rdf:resource="http://bioontoapp.edu/ontologies/oso_hormiguero#OsoHormiguero"/>
+        <rdfs:label xml:lang="es">Controlador Biológico Natural</rdfs:label>
+        <rdfs:comment xml:lang="es">Clase inferida: todo oso hormiguero que consume insectos sociales ayuda a mantener en equilibrio el ecosistema comiendo hasta 30,000 insectos al día.</rdfs:comment>
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://bioontoapp.edu/ontologies/oso_hormiguero#OsoHormiguero"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://bioontoapp.edu/ontologies/core#seAlimentaDe"/>
+                        <owl:someValuesFrom rdf:resource="http://bioontoapp.edu/ontologies/core#InsectoSocial"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://bioontoapp.edu/ontologies/oso_hormiguero#DefensorConGarras">
+        <rdfs:subClassOf rdf:resource="http://bioontoapp.edu/ontologies/core#Animal"/>
+        <rdfs:label xml:lang="es">Defensor con Garras Poderosas</rdfs:label>
+        <rdfs:comment xml:lang="es">Clase inferida: animal que posee garras largas y curvas capaces de excavar termiteros y defenderse poniéndose en dos patas.</rdfs:comment>
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://bioontoapp.edu/ontologies/core#Animal"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://bioontoapp.edu/ontologies/core#poseeCaracteristica"/>
+                        <owl:someValuesFrom rdf:resource="http://bioontoapp.edu/ontologies/oso_hormiguero#GarrasLargasCurvas"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://bioontoapp.edu/ontologies/oso_hormiguero#AcrobataArboricola">
+        <rdfs:subClassOf rdf:resource="http://bioontoapp.edu/ontologies/oso_hormiguero#OsoHormiguero"/>
+        <rdfs:label xml:lang="es">Acróbata de los Árboles</rdfs:label>
+        <rdfs:comment xml:lang="es">Clase inferida: oso hormiguero equipado con cola prensil para vivir y desplazarse por las ramas altas.</rdfs:comment>
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://bioontoapp.edu/ontologies/oso_hormiguero#OsoHormiguero"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://bioontoapp.edu/ontologies/core#poseeCaracteristica"/>
+                        <owl:someValuesFrom rdf:resource="http://bioontoapp.edu/ontologies/oso_hormiguero#ColaPrensil"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+    </owl:Class>
+
+    <!-- ================================================================ -->
+    <!-- INDIVIDUOS DE APOYO (Hábitats, Dieta, Taxonomía, Conservación)   -->
+    <!-- ================================================================ -->
+
+    <owl:NamedIndividual rdf:about="http://bioontoapp.edu/ontologies/oso_hormiguero#SabanaDelPantanal">
+        <rdf:type rdf:resource="http://bioontoapp.edu/ontologies/core#SabanaTropical"/>
+        <rdf:type rdf:resource="http://bioontoapp.edu/ontologies/core#Humedal"/>
+        <rdfs:label xml:lang="es">Sabana del Pantanal</rdfs:label>
+        <rdfs:comment xml:lang="es">Gran humedal y sabana de Sudamérica lleno de pastizales y enormes termiteros.</rdfs:comment>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://bioontoapp.edu/ontologies/oso_hormiguero#BosqueSecoDelChaco">
+        <rdf:type rdf:resource="http://bioontoapp.edu/ontologies/core#BosqueSeco"/>
+        <rdfs:label xml:lang="es">Bosque Seco del Gran Chaco</rdfs:label>
+        <rdfs:comment xml:lang="es">Extensa región de bosques cálidos y sabanas secas entre Paraguay, Bolivia y Argentina.</rdfs:comment>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://bioontoapp.edu/ontologies/oso_hormiguero#SelvaBajaCentroamericana">
+        <rdf:type rdf:resource="http://bioontoapp.edu/ontologies/core#SelvaBaja"/>
+        <rdfs:label xml:lang="es">Selva Baja Centroamericana</rdfs:label>
+        <rdfs:comment xml:lang="es">Selvas tropicales húmedas de Honduras, Nicaragua, Costa Rica y Panamá.</rdfs:comment>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://bioontoapp.edu/ontologies/oso_hormiguero#BosqueTropicalMexicano">
+        <rdf:type rdf:resource="http://bioontoapp.edu/ontologies/core#BosqueTropical"/>
+        <rdfs:label xml:lang="es">Bosque Tropical de México</rdfs:label>
+        <rdfs:comment xml:lang="es">Bosques cálidos del sureste mexicano con árboles frondosos ideales para trepar.</rdfs:comment>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://bioontoapp.edu/ontologies/oso_hormiguero#SelvaAltaAmazonica">
+        <rdf:type rdf:resource="http://bioontoapp.edu/ontologies/core#SelvaAlta"/>
+        <rdfs:label xml:lang="es">Copas de la Selva Amazónica</rdfs:label>
+        <rdfs:comment xml:lang="es">Dosel verde a gran altura entre ramas cubiertas de flores y lianas.</rdfs:comment>
+    </owl:NamedIndividual>
+
+    <!-- Alimentos / Presas -->
+    <owl:NamedIndividual rdf:about="http://bioontoapp.edu/ontologies/oso_hormiguero#TermitaDelCerrado">
+        <rdf:type rdf:resource="http://bioontoapp.edu/ontologies/oso_hormiguero#Termita"/>
+        <rdfs:label xml:lang="es">Termita de Montículo</rdfs:label>
+        <rdfs:comment xml:lang="es">Termitas que construyen torres de barro en la sabana; son el platillo favorito del Yurumí.</rdfs:comment>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://bioontoapp.edu/ontologies/oso_hormiguero#HormigaCortadora">
+        <rdf:type rdf:resource="http://bioontoapp.edu/ontologies/oso_hormiguero#Hormiga"/>
+        <rdfs:label xml:lang="es">Hormiga Cortadora (Arriera)</rdfs:label>
+        <rdfs:comment xml:lang="es">Hormigas que cargan trozos de hojas a sus nidos subterráneos y forman colonias gigantes.</rdfs:comment>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://bioontoapp.edu/ontologies/oso_hormiguero#HormigaArborea">
+        <rdf:type rdf:resource="http://bioontoapp.edu/ontologies/oso_hormiguero#Hormiga"/>
+        <rdfs:label xml:lang="es">Hormiga de los Árboles</rdfs:label>
+        <rdfs:comment xml:lang="es">Pequeñas hormigas que construyen sus nidos entre ramas y troncos huecos.</rdfs:comment>
+    </owl:NamedIndividual>
+
+    <!-- Taxonomía -->
+    <owl:NamedIndividual rdf:about="http://bioontoapp.edu/ontologies/oso_hormiguero#ClaseMammalia">
+        <rdf:type rdf:resource="http://bioontoapp.edu/ontologies/core#ClaseBiologica"/>
+        <rdfs:label xml:lang="es">Clase Mammalia</rdfs:label>
+        <rdfs:comment xml:lang="es">Clase biológica que agrupa a todos los mamíferos de sangre caliente con pelaje y glándulas mamarias.</rdfs:comment>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://bioontoapp.edu/ontologies/oso_hormiguero#OrdenPilosa">
+        <rdf:type rdf:resource="http://bioontoapp.edu/ontologies/core#OrdenBiologico"/>
+        <rdfs:label xml:lang="es">Orden Pilosa</rdfs:label>
+        <rdfs:comment xml:lang="es">Orden americano que reúne a los osos hormigueros y los perezosos.</rdfs:comment>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://bioontoapp.edu/ontologies/oso_hormiguero#FamiliaMyrmecophagidae">
+        <rdf:type rdf:resource="http://bioontoapp.edu/ontologies/core#FamiliaBiologica"/>
+        <rdfs:label xml:lang="es">Familia Myrmecophagidae</rdfs:label>
+        <rdfs:comment xml:lang="es">Grupo taxonómico del orden Pilosa que reúne a los osos hormigueros gigantes y tamandúas.</rdfs:comment>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://bioontoapp.edu/ontologies/oso_hormiguero#FamiliaCyclopedidae">
+        <rdf:type rdf:resource="http://bioontoapp.edu/ontologies/core#FamiliaBiologica"/>
+        <rdfs:label xml:lang="es">Familia Cyclopedidae</rdfs:label>
+        <rdfs:comment xml:lang="es">Familia exclusiva del diminuto y nocturno oso hormiguero enano o sedoso.</rdfs:comment>
+    </owl:NamedIndividual>
+
+    <!-- Tipo de Reproducción -->
+    <owl:NamedIndividual rdf:about="http://bioontoapp.edu/ontologies/oso_hormiguero#ReproduccionViviparaPlacentaria">
+        <rdf:type rdf:resource="http://bioontoapp.edu/ontologies/core#Viviparo"/>
+        <rdfs:label xml:lang="es">Vivíparo (1 cría sobre el lomo)</rdfs:label>
+        <rdfs:comment xml:lang="es">La madre gesta una sola cría en su vientre y al nacer la carga sobre su espalda durante varios meses.</rdfs:comment>
+    </owl:NamedIndividual>
+
+    <!-- Estados de Conservación -->
+    <owl:NamedIndividual rdf:about="http://bioontoapp.edu/ontologies/oso_hormiguero#EstadoVulnerableUICN">
+        <rdf:type rdf:resource="http://bioontoapp.edu/ontologies/core#Vulnerable"/>
+        <rdfs:label xml:lang="es">Vulnerable (UICN)</rdfs:label>
+        <rdfs:comment xml:lang="es">Necesita corredores ecológicos seguros para evitar atropellamientos e incendios forestales.</rdfs:comment>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://bioontoapp.edu/ontologies/oso_hormiguero#EstadoEnPeligroRegional">
+        <rdf:type rdf:resource="http://bioontoapp.edu/ontologies/core#EnPeligro"/>
+        <rdfs:label xml:lang="es">En Peligro Regional</rdfs:label>
+        <rdfs:comment xml:lang="es">En Centroamérica sus poblaciones son muy escasas y están estrictamente protegidas.</rdfs:comment>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://bioontoapp.edu/ontologies/oso_hormiguero#EstadoPreocupacionMenor">
+        <rdf:type rdf:resource="http://bioontoapp.edu/ontologies/core#PreocupacionMenor"/>
+        <rdfs:label xml:lang="es">Preocupación Menor (UICN)</rdfs:label>
+        <rdfs:comment xml:lang="es">Sus poblaciones se mantienen estables en bosques conservados.</rdfs:comment>
+    </owl:NamedIndividual>
+
+    <!-- Características Físicas concretas -->
+    <owl:NamedIndividual rdf:about="http://bioontoapp.edu/ontologies/oso_hormiguero#RasgoLengua60cm">
+        <rdf:type rdf:resource="http://bioontoapp.edu/ontologies/oso_hormiguero#LenguaPegajosa"/>
+        <rdfs:label xml:lang="es">Lengua Pegajosa de 60 cm</rdfs:label>
+        <rdfs:comment xml:lang="es">Se estira como un fideo larguísimo dentro de los termiteros y atrapa cientos de insectos de una sola pasada.</rdfs:comment>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://bioontoapp.edu/ontologies/oso_hormiguero#RasgoGarrasExcavadoras">
+        <rdf:type rdf:resource="http://bioontoapp.edu/ontologies/oso_hormiguero#GarrasLargasCurvas"/>
+        <rdfs:label xml:lang="es">Garras Curvas de 10 cm</rdfs:label>
+        <rdfs:comment xml:lang="es">Tan fuertes que abren montículos duros como concreto; camina sobre sus nudillos para mantenerlas afiladas.</rdfs:comment>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://bioontoapp.edu/ontologies/oso_hormiguero#RasgoHocicoSinDientes">
+        <rdf:type rdf:resource="http://bioontoapp.edu/ontologies/oso_hormiguero#HocicoAlargadoSinDientes"/>
+        <rdfs:label xml:lang="es">Hocico Largo Sin Dientes</rdfs:label>
+        <rdfs:comment xml:lang="es">No mastica con dientes: traga piedritas diminutas que ayudan a su estómago a moler a los insectos.</rdfs:comment>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://bioontoapp.edu/ontologies/oso_hormiguero#RasgoColaAbanico">
+        <rdf:type rdf:resource="http://bioontoapp.edu/ontologies/oso_hormiguero#ColaPeludaEnAbanico"/>
+        <rdfs:label xml:lang="es">Cola Cobija en Abanico</rdfs:label>
+        <rdfs:comment xml:lang="es">Cuando duerme se enrolla y se tapa con su cola peluda como si fuera una manta gigante.</rdfs:comment>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://bioontoapp.edu/ontologies/oso_hormiguero#RasgoColaPrensil">
+        <rdf:type rdf:resource="http://bioontoapp.edu/ontologies/oso_hormiguero#ColaPrensil"/>
+        <rdfs:label xml:lang="es">Cola Prensil Trepadora</rdfs:label>
+        <rdfs:comment xml:lang="es">Se sujeta de las ramas altas como una cuerda segura para buscar hormigueros en los árboles.</rdfs:comment>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://bioontoapp.edu/ontologies/oso_hormiguero#RasgoSuperOlfato">
+        <rdf:type rdf:resource="http://bioontoapp.edu/ontologies/oso_hormiguero#OlfatoSuperDesarrollado"/>
+        <rdfs:label xml:lang="es">Súper Olfato (40x)</rdfs:label>
+        <rdfs:comment xml:lang="es">Aunque tiene vista corta, su nariz detecta comida y peligros desde muy lejos.</rdfs:comment>
+    </owl:NamedIndividual>
+
+    <!-- ================================================================ -->
+    <!-- INDIVIDUOS CONCRETOS DE OSOS HORMIGUEROS (ABox)                  -->
+    <!-- ================================================================ -->
+
+    <owl:NamedIndividual rdf:about="http://bioontoapp.edu/ontologies/oso_hormiguero#YurumiDelPantanal">
+        <rdf:type rdf:resource="http://bioontoapp.edu/ontologies/oso_hormiguero#OsoHormigueroGigante"/>
+        <rdfs:label xml:lang="es">Yurumí del Pantanal</rdfs:label>
+        <rdfs:comment xml:lang="es">El gigante amigable de las sabanas sudamericanas. Recorre kilómetros cada día buscando termiteros sin destruirlos por completo para que siempre haya comida.</rdfs:comment>
+        <core:nombreCientifico rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Myrmecophaga tridactyla tridactyla</core:nombreCientifico>
+        <core:pesoPromedioKg rdf:datatype="http://www.w3.org/2001/XMLSchema#float">39.5</core:pesoPromedioKg>
+        <core:alturaPromedioCm rdf:datatype="http://www.w3.org/2001/XMLSchema#float">65.0</core:alturaPromedioCm>
+        <core:esperanzaVidaAnios rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">16</core:esperanzaVidaAnios>
+        <core:longitudCm rdf:datatype="http://www.w3.org/2001/XMLSchema#float">210.0</core:longitudCm>
+        <core:sexo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Macho (especie sin dimorfismo marcado)</core:sexo>
+        <core:periodoGestacionDias rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">190</core:periodoGestacionDias>
+        <core:criasPorCamada rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</core:criasPorCamada>
+        <core:regionGeografica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Pantanal (Brasil, Bolivia y Paraguay)</core:regionGeografica>
+        <core:emojiIcono rdf:datatype="http://www.w3.org/2001/XMLSchema#string">🐜</core:emojiIcono>
+        <core:datoCurioso rdf:datatype="http://www.w3.org/2001/XMLSchema#string">¡Puede comer hasta 30,000 hormigas y termitas en un solo día, pero solo pasa 1 minuto en cada nido para no acabar con la colonia!</core:datoCurioso>
+        <core:tieneHabitat rdf:resource="http://bioontoapp.edu/ontologies/oso_hormiguero#SabanaDelPantanal"/>
+        <core:seAlimentaDe rdf:resource="http://bioontoapp.edu/ontologies/oso_hormiguero#TermitaDelCerrado"/>
+        <core:seAlimentaDe rdf:resource="http://bioontoapp.edu/ontologies/oso_hormiguero#HormigaCortadora"/>
+        <core:esDepredadorDe rdf:resource="http://bioontoapp.edu/ontologies/oso_hormiguero#HormigaCortadora"/>
+        <core:esDepredadorDe rdf:resource="http://bioontoapp.edu/ontologies/oso_hormiguero#TermitaDelCerrado"/>
+        <core:perteneceAClase rdf:resource="http://bioontoapp.edu/ontologies/oso_hormiguero#ClaseMammalia"/>
+        <core:perteneceAClase rdf:resource="http://bioontoapp.edu/ontologies/oso_hormiguero#OrdenPilosa"/>
+        <core:perteneceAClase rdf:resource="http://bioontoapp.edu/ontologies/oso_hormiguero#FamiliaMyrmecophagidae"/>
+        <core:tieneTipoReproduccion rdf:resource="http://bioontoapp.edu/ontologies/oso_hormiguero#ReproduccionViviparaPlacentaria"/>
+        <core:tieneEstadoConservacion rdf:resource="http://bioontoapp.edu/ontologies/oso_hormiguero#EstadoVulnerableUICN"/>
+        <core:poseeCaracteristica rdf:resource="http://bioontoapp.edu/ontologies/oso_hormiguero#RasgoLengua60cm"/>
+        <core:poseeCaracteristica rdf:resource="http://bioontoapp.edu/ontologies/oso_hormiguero#RasgoGarrasExcavadoras"/>
+        <core:poseeCaracteristica rdf:resource="http://bioontoapp.edu/ontologies/oso_hormiguero#RasgoHocicoSinDientes"/>
+        <core:poseeCaracteristica rdf:resource="http://bioontoapp.edu/ontologies/oso_hormiguero#RasgoColaAbanico"/>
+        <core:poseeCaracteristica rdf:resource="http://bioontoapp.edu/ontologies/oso_hormiguero#RasgoSuperOlfato"/>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://bioontoapp.edu/ontologies/oso_hormiguero#OsoHormigueroDelChaco">
+        <rdf:type rdf:resource="http://bioontoapp.edu/ontologies/oso_hormiguero#OsoHormigueroGigante"/>
+        <rdfs:label xml:lang="es">Oso Hormiguero del Gran Chaco</rdfs:label>
+        <rdfs:comment xml:lang="es">Ejemplar adaptado a los bosques secos y cálidos del Chaco; suele salir más al atardecer para evitar el calor fuerte del mediodía.</rdfs:comment>
+        <core:nombreCientifico rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Myrmecophaga tridactyla</core:nombreCientifico>
+        <core:pesoPromedioKg rdf:datatype="http://www.w3.org/2001/XMLSchema#float">34.0</core:pesoPromedioKg>
+        <core:alturaPromedioCm rdf:datatype="http://www.w3.org/2001/XMLSchema#float">60.0</core:alturaPromedioCm>
+        <core:esperanzaVidaAnios rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">14</core:esperanzaVidaAnios>
+        <core:longitudCm rdf:datatype="http://www.w3.org/2001/XMLSchema#float">195.0</core:longitudCm>
+        <core:sexo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Hembra</core:sexo>
+        <core:periodoGestacionDias rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">185</core:periodoGestacionDias>
+        <core:criasPorCamada rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</core:criasPorCamada>
+        <core:regionGeografica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Gran Chaco (Argentina y Paraguay)</core:regionGeografica>
+        <core:emojiIcono rdf:datatype="http://www.w3.org/2001/XMLSchema#string">🌿</core:emojiIcono>
+        <core:datoCurioso rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Su temperatura corporal es de las más bajas entre los mamíferos (32.7 °C), lo que le ayuda a ahorrar energía.</core:datoCurioso>
+        <core:tieneHabitat rdf:resource="http://bioontoapp.edu/ontologies/oso_hormiguero#BosqueSecoDelChaco"/>
+        <core:seAlimentaDe rdf:resource="http://bioontoapp.edu/ontologies/oso_hormiguero#TermitaDelCerrado"/>
+        <core:esDepredadorDe rdf:resource="http://bioontoapp.edu/ontologies/oso_hormiguero#TermitaDelCerrado"/>
+        <core:perteneceAClase rdf:resource="http://bioontoapp.edu/ontologies/oso_hormiguero#FamiliaMyrmecophagidae"/>
+        <core:tieneTipoReproduccion rdf:resource="http://bioontoapp.edu/ontologies/oso_hormiguero#ReproduccionViviparaPlacentaria"/>
+        <core:tieneEstadoConservacion rdf:resource="http://bioontoapp.edu/ontologies/oso_hormiguero#EstadoVulnerableUICN"/>
+        <core:poseeCaracteristica rdf:resource="http://bioontoapp.edu/ontologies/oso_hormiguero#RasgoGarrasExcavadoras"/>
+        <core:poseeCaracteristica rdf:resource="http://bioontoapp.edu/ontologies/oso_hormiguero#RasgoHocicoSinDientes"/>
+        <core:poseeCaracteristica rdf:resource="http://bioontoapp.edu/ontologies/oso_hormiguero#RasgoSuperOlfato"/>
+        <core:poseeCaracteristica rdf:resource="http://bioontoapp.edu/ontologies/oso_hormiguero#RasgoColaAbanico"/>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://bioontoapp.edu/ontologies/oso_hormiguero#OsoHormigueroCentroamericano">
+        <rdf:type rdf:resource="http://bioontoapp.edu/ontologies/oso_hormiguero#OsoHormigueroGigante"/>
+        <rdfs:label xml:lang="es">Oso Caballo Centroamericano</rdfs:label>
+        <rdfs:comment xml:lang="es">Subespecie de las selvas bajas de Centroamérica. Sus crías viajan montadas sobre la espalda de su mamá durante varios meses, ¡y sus rayas se alinean para camuflarse!</rdfs:comment>
+        <core:nombreCientifico rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Myrmecophaga tridactyla centralis</core:nombreCientifico>
+        <core:pesoPromedioKg rdf:datatype="http://www.w3.org/2001/XMLSchema#float">31.5</core:pesoPromedioKg>
+        <core:alturaPromedioCm rdf:datatype="http://www.w3.org/2001/XMLSchema#float">58.0</core:alturaPromedioCm>
+        <core:esperanzaVidaAnios rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">15</core:esperanzaVidaAnios>
+        <core:longitudCm rdf:datatype="http://www.w3.org/2001/XMLSchema#float">188.0</core:longitudCm>
+        <core:sexo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Hembra (madre con cría en el lomo)</core:sexo>
+        <core:periodoGestacionDias rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">190</core:periodoGestacionDias>
+        <core:criasPorCamada rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</core:criasPorCamada>
+        <core:regionGeografica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Selvas de Centroamérica y Colombia</core:regionGeografica>
+        <core:emojiIcono rdf:datatype="http://www.w3.org/2001/XMLSchema#string">🌴</core:emojiIcono>
+        <core:datoCurioso rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Aunque no lo parezca, es un gran nadador y usa su hocico largo como si fuera un esnórquel al cruzar ríos.</core:datoCurioso>
+        <core:tieneHabitat rdf:resource="http://bioontoapp.edu/ontologies/oso_hormiguero#SelvaBajaCentroamericana"/>
+        <core:seAlimentaDe rdf:resource="http://bioontoapp.edu/ontologies/oso_hormiguero#HormigaCortadora"/>
+        <core:esDepredadorDe rdf:resource="http://bioontoapp.edu/ontologies/oso_hormiguero#HormigaCortadora"/>
+        <core:perteneceAClase rdf:resource="http://bioontoapp.edu/ontologies/oso_hormiguero#FamiliaMyrmecophagidae"/>
+        <core:tieneTipoReproduccion rdf:resource="http://bioontoapp.edu/ontologies/oso_hormiguero#ReproduccionViviparaPlacentaria"/>
+        <core:tieneEstadoConservacion rdf:resource="http://bioontoapp.edu/ontologies/oso_hormiguero#EstadoEnPeligroRegional"/>
+        <core:poseeCaracteristica rdf:resource="http://bioontoapp.edu/ontologies/oso_hormiguero#RasgoLengua60cm"/>
+        <core:poseeCaracteristica rdf:resource="http://bioontoapp.edu/ontologies/oso_hormiguero#RasgoGarrasExcavadoras"/>
+        <core:poseeCaracteristica rdf:resource="http://bioontoapp.edu/ontologies/oso_hormiguero#RasgoHocicoSinDientes"/>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://bioontoapp.edu/ontologies/oso_hormiguero#TamanduaNorteno">
+        <rdf:type rdf:resource="http://bioontoapp.edu/ontologies/oso_hormiguero#Tamandua"/>
+        <rdfs:label xml:lang="es">Tamandúa Norteño (Brazo Fuerte)</rdfs:label>
+        <rdfs:comment xml:lang="es">Parece que lleva puesto un chaleco negro. Sube y baja de los árboles con agilidad buscando hormigas y termitas entre las ramas.</rdfs:comment>
+        <core:nombreCientifico rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tamandua mexicana</core:nombreCientifico>
+        <core:pesoPromedioKg rdf:datatype="http://www.w3.org/2001/XMLSchema#float">5.2</core:pesoPromedioKg>
+        <core:alturaPromedioCm rdf:datatype="http://www.w3.org/2001/XMLSchema#float">32.0</core:alturaPromedioCm>
+        <core:esperanzaVidaAnios rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">9</core:esperanzaVidaAnios>
+        <core:longitudCm rdf:datatype="http://www.w3.org/2001/XMLSchema#float">115.0</core:longitudCm>
+        <core:sexo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Macho y Hembra (especie)</core:sexo>
+        <core:periodoGestacionDias rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">150</core:periodoGestacionDias>
+        <core:criasPorCamada rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</core:criasPorCamada>
+        <core:regionGeografica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Sureste de México y Centroamérica</core:regionGeografica>
+        <core:emojiIcono rdf:datatype="http://www.w3.org/2001/XMLSchema#string">🌳</core:emojiIcono>
+        <core:datoCurioso rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Cuando se asusta se para en sus patas traseras, abre los brazos en pose de "abrazo" y libera un olor fuerte parecido al del zorrillo.</core:datoCurioso>
+        <core:tieneHabitat rdf:resource="http://bioontoapp.edu/ontologies/oso_hormiguero#BosqueTropicalMexicano"/>
+        <core:seAlimentaDe rdf:resource="http://bioontoapp.edu/ontologies/oso_hormiguero#HormigaArborea"/>
+        <core:seAlimentaDe rdf:resource="http://bioontoapp.edu/ontologies/oso_hormiguero#TermitaDelCerrado"/>
+        <core:esDepredadorDe rdf:resource="http://bioontoapp.edu/ontologies/oso_hormiguero#HormigaArborea"/>
+        <core:perteneceAClase rdf:resource="http://bioontoapp.edu/ontologies/oso_hormiguero#FamiliaMyrmecophagidae"/>
+        <core:tieneTipoReproduccion rdf:resource="http://bioontoapp.edu/ontologies/oso_hormiguero#ReproduccionViviparaPlacentaria"/>
+        <core:tieneEstadoConservacion rdf:resource="http://bioontoapp.edu/ontologies/oso_hormiguero#EstadoPreocupacionMenor"/>
+        <core:poseeCaracteristica rdf:resource="http://bioontoapp.edu/ontologies/oso_hormiguero#RasgoColaPrensil"/>
+        <core:poseeCaracteristica rdf:resource="http://bioontoapp.edu/ontologies/oso_hormiguero#RasgoGarrasExcavadoras"/>
+        <core:poseeCaracteristica rdf:resource="http://bioontoapp.edu/ontologies/oso_hormiguero#RasgoHocicoSinDientes"/>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://bioontoapp.edu/ontologies/oso_hormiguero#SerafinDelPlatanar">
+        <rdf:type rdf:resource="http://bioontoapp.edu/ontologies/oso_hormiguero#OsoHormigueroEnano"/>
+        <rdfs:label xml:lang="es">Serafín del Platanar (Oso Sedoso)</rdfs:label>
+        <rdfs:comment xml:lang="es">El más pequeñito y esponjoso de los osos hormigueros. Es nocturno y su pelaje dorado se camufla con las fibras de los árboles de ceiba.</rdfs:comment>
+        <core:nombreCientifico rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Cyclopes didactylus</core:nombreCientifico>
+        <core:pesoPromedioKg rdf:datatype="http://www.w3.org/2001/XMLSchema#float">0.4</core:pesoPromedioKg>
+        <core:alturaPromedioCm rdf:datatype="http://www.w3.org/2001/XMLSchema#float">14.0</core:alturaPromedioCm>
+        <core:esperanzaVidaAnios rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">6</core:esperanzaVidaAnios>
+        <core:longitudCm rdf:datatype="http://www.w3.org/2001/XMLSchema#float">42.0</core:longitudCm>
+        <core:sexo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Macho y Hembra (especie)</core:sexo>
+        <core:periodoGestacionDias rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">135</core:periodoGestacionDias>
+        <core:criasPorCamada rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</core:criasPorCamada>
+        <core:regionGeografica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Amazonía y selvas húmedas tropicales</core:regionGeografica>
+        <core:emojiIcono rdf:datatype="http://www.w3.org/2001/XMLSchema#string">✨</core:emojiIcono>
+        <core:datoCurioso rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Pesa menos que una botella de agua de medio litro y casi nunca baja al suelo en toda su vida.</core:datoCurioso>
+        <core:tieneHabitat rdf:resource="http://bioontoapp.edu/ontologies/oso_hormiguero#SelvaAltaAmazonica"/>
+        <core:seAlimentaDe rdf:resource="http://bioontoapp.edu/ontologies/oso_hormiguero#HormigaArborea"/>
+        <core:esDepredadorDe rdf:resource="http://bioontoapp.edu/ontologies/oso_hormiguero#HormigaArborea"/>
+        <core:perteneceAClase rdf:resource="http://bioontoapp.edu/ontologies/oso_hormiguero#FamiliaCyclopedidae"/>
+        <core:tieneTipoReproduccion rdf:resource="http://bioontoapp.edu/ontologies/oso_hormiguero#ReproduccionViviparaPlacentaria"/>
+        <core:tieneEstadoConservacion rdf:resource="http://bioontoapp.edu/ontologies/oso_hormiguero#EstadoPreocupacionMenor"/>
+        <core:poseeCaracteristica rdf:resource="http://bioontoapp.edu/ontologies/oso_hormiguero#RasgoColaPrensil"/>
+        <core:poseeCaracteristica rdf:resource="http://bioontoapp.edu/ontologies/oso_hormiguero#RasgoHocicoSinDientes"/>
+    </owl:NamedIndividual>
+
+</rdf:RDF>

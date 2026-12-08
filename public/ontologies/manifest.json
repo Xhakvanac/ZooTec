@@ -1,0 +1,15 @@
+{
+  "core": "/ontologies/core_base.owl",
+  "members": [
+    {
+      "id": "oso_hormiguero",
+      "file": "/ontologies/oso_hormiguero.owl",
+      "animalName": "Oso Hormiguero",
+      "author": "Integrante Base",
+      "role": "Ontología Plantilla",
+      "accentColor": "#16a34a",
+      "image": "/images/oso_hormiguero.jpg",
+      "emoji": "🐜"
+    }
+  ]
+}
