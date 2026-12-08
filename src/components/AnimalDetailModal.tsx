@@ -77,6 +77,22 @@ export const AnimalDetailModal: React.FC<Props> = ({ animal, store, scientificMo
           </div>
         )}
 
+        {/* Main Organism Classification Breadcrumb */}
+        <div
+          style={{
+            marginTop: 10,
+            padding: '7px 10px',
+            background: '#ecfdf5',
+            border: '1.5px solid #bbf7d0',
+            borderRadius: 12,
+            fontSize: '0.75rem',
+            fontWeight: 800,
+            color: '#166534',
+          }}
+        >
+          🧬 Clasificación de Organismo: {animal.organismPath.join(' › ')}
+        </div>
+
         {/* Description */}
         {animal.comment && (
           <p style={{ fontSize: '0.9rem', lineHeight: 1.5, color: '#244032', margin: '12px 0' }}>
@@ -184,8 +200,11 @@ export const AnimalDetailModal: React.FC<Props> = ({ animal, store, scientificMo
           )}
         </div>
 
-        {/* Reproduction Card */}
-        {(animal.reproduction || animal.gestationDays !== undefined || animal.offspringCount !== undefined) && (
+        {/* Reproduction & Offspring Card */}
+        {(animal.reproduction ||
+          animal.gestationDays !== undefined ||
+          animal.offspringCount !== undefined ||
+          animal.offspringCare) && (
           <div
             style={{
               background: '#f0f9ff',
@@ -195,22 +214,41 @@ export const AnimalDetailModal: React.FC<Props> = ({ animal, store, scientificMo
               marginBottom: 14,
             }}
           >
-            <strong style={{ fontSize: '0.86rem', color: '#0369a1', display: 'block', marginBottom: 4 }}>
-              🐣 Reproducción y Crianza
+            <strong style={{ fontSize: '0.88rem', color: '#0369a1', display: 'block', marginBottom: 6 }}>
+              🐣 Reproducción y Crías
             </strong>
+            <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginBottom: 7 }}>
+              {animal.offspringCount !== undefined && (
+                <span className="badge badge-green" style={{ fontSize: '0.78rem', padding: '5px 10px' }}>
+                  👶 Número de crías: {animal.offspringCount} por {animal.reproduction?.classUris.some((c) => c.endsWith('#Oviparo')) ? 'puesta' : 'camada'}
+                </span>
+              )}
+              {animal.gestationDays !== undefined && (
+                <span className="badge badge-sky" style={{ fontSize: '0.78rem', padding: '5px 10px' }}>
+                  📅 Gestación/incubación: {animal.gestationDays} días
+                </span>
+              )}
+            </div>
             {animal.reproduction && (
-              <div style={{ fontSize: '0.82rem', color: '#0c4a6e', marginBottom: 6 }}>
+              <div style={{ fontSize: '0.81rem', color: '#0c4a6e', marginBottom: 5 }}>
                 <strong>{animal.reproduction.label}:</strong> {animal.reproduction.comment}
               </div>
             )}
-            <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-              {animal.gestationDays !== undefined && (
-                <span className="badge badge-sky">📅 Gestación/incubación: {animal.gestationDays} días</span>
-              )}
-              {animal.offspringCount !== undefined && (
-                <span className="badge badge-green">👶 Crías por camada: {animal.offspringCount}</span>
-              )}
-            </div>
+            {animal.offspringCare && (
+              <div
+                style={{
+                  background: '#ffffff',
+                  border: '1.5px solid #bae6fd',
+                  borderRadius: 11,
+                  padding: '8px 10px',
+                  fontSize: '0.8rem',
+                  color: '#0c4a6e',
+                  lineHeight: 1.38,
+                }}
+              >
+                <strong>💛 Cuidado de las crías:</strong> {animal.offspringCare}
+              </div>
+            )}
           </div>
         )}
 

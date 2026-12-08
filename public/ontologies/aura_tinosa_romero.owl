@@ -1,0 +1,408 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rdf:RDF xmlns="http://bioontoapp.edu/ontologies/aura_tinosa#"
+     xml:base="http://bioontoapp.edu/ontologies/aura_tinosa"
+     xmlns:core="http://bioontoapp.edu/ontologies/core#"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     xmlns:dc="http://purl.org/dc/elements/1.1/">
+
+    <owl:Ontology rdf:about="http://bioontoapp.edu/ontologies/aura_tinosa">
+        <owl:imports rdf:resource="http://bioontoapp.edu/ontologies/core"/>
+        <rdfs:label xml:lang="es">Ontología del Aura Tiñosa (Cathartes aura)</rdfs:label>
+        <rdfs:comment xml:lang="es">Representación biológica del aura tiñosa o zopilote aura (Cathartes aura) alineada a core_base.owl (ZooTec). Integra taxonomía (CMS), morfología, dieta carroñera, hábitats, reproducción ovípara, rasgos físicos, conservación (UICN) e inferencias automáticas basadas en Animal Diversity Web, Cornell Lab y Audubon.</rdfs:comment>
+        <dc:creator>Luz Fátima Romero Flores</dc:creator>
+        <owl:versionInfo>2.0.0</owl:versionInfo>
+    </owl:Ontology>
+
+    <!-- ================================================================ -->
+    <!-- JERARQUÍA DE CLASES DEL AURA TIÑOSA (Organismo > Vertebrado > Ave)-->
+    <!-- ================================================================ -->
+
+    <owl:Class rdf:about="http://bioontoapp.edu/ontologies/aura_tinosa#AveCarroniera">
+        <rdfs:subClassOf rdf:resource="http://bioontoapp.edu/ontologies/core#Ave"/>
+        <rdfs:subClassOf rdf:resource="http://bioontoapp.edu/ontologies/core#Carnivoro"/>
+        <rdfs:label xml:lang="es">Ave Carroñera</rdfs:label>
+        <rdfs:comment xml:lang="es">Ave especializada en alimentarse de carroña, cumpliendo el papel vital de limpiar la naturaleza y evitar enfermedades.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://bioontoapp.edu/ontologies/aura_tinosa#CathartesAura">
+        <rdfs:subClassOf rdf:resource="http://bioontoapp.edu/ontologies/aura_tinosa#AveCarroniera"/>
+        <!-- Restricciones existenciales (owl:someValuesFrom) -->
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://bioontoapp.edu/ontologies/core#seAlimentaDe"/>
+                <owl:someValuesFrom rdf:resource="http://bioontoapp.edu/ontologies/aura_tinosa#Carronia"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://bioontoapp.edu/ontologies/core#tieneHabitat"/>
+                <owl:someValuesFrom rdf:resource="http://bioontoapp.edu/ontologies/core#Habitat"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://bioontoapp.edu/ontologies/core#tieneTipoReproduccion"/>
+                <owl:someValuesFrom rdf:resource="http://bioontoapp.edu/ontologies/core#Oviparo"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:label xml:lang="es">Aura Tiñosa (Cathartes aura)</rdfs:label>
+        <rdfs:comment xml:lang="es">También llamada zopilote aura o buitre pavo. Tiene plumaje oscuro, cabeza roja sin plumas y un olfato extraordinario para encontrar alimento desde las alturas.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://bioontoapp.edu/ontologies/aura_tinosa#AuraTinosaSeptentrional">
+        <rdfs:subClassOf rdf:resource="http://bioontoapp.edu/ontologies/aura_tinosa#CathartesAura"/>
+        <rdfs:label xml:lang="es">Aura Tiñosa Septentrional</rdfs:label>
+        <rdfs:comment xml:lang="es">Subespecie de Norteamérica y México que planea grandes distancias aprovechando las corrientes de aire caliente.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://bioontoapp.edu/ontologies/aura_tinosa#AuraTinosaMeridional">
+        <rdfs:subClassOf rdf:resource="http://bioontoapp.edu/ontologies/aura_tinosa#CathartesAura"/>
+        <rdfs:label xml:lang="es">Aura Tiñosa Tropical</rdfs:label>
+        <rdfs:comment xml:lang="es">Subespecie residente de zonas cálidas de Centroamérica y Sudamérica con plumaje muy oscuro y cabeza rojo brillante.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://bioontoapp.edu/ontologies/aura_tinosa#AuraTinosaAndina">
+        <rdfs:subClassOf rdf:resource="http://bioontoapp.edu/ontologies/aura_tinosa#CathartesAura"/>
+        <rdfs:label xml:lang="es">Aura Tiñosa Andina</rdfs:label>
+        <rdfs:comment xml:lang="es">Subespecie más grande y robusta que recorre montañas, acantilados y costas del Pacífico sudamericano.</rdfs:comment>
+    </owl:Class>
+
+    <!-- Disjunción obligatoria propia entre subespecies -->
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://bioontoapp.edu/ontologies/aura_tinosa#AuraTinosaSeptentrional"/>
+            <rdf:Description rdf:about="http://bioontoapp.edu/ontologies/aura_tinosa#AuraTinosaMeridional"/>
+            <rdf:Description rdf:about="http://bioontoapp.edu/ontologies/aura_tinosa#AuraTinosaAndina"/>
+        </owl:members>
+    </rdf:Description>
+
+    <!-- ================================================================ -->
+    <!-- SUBCLASES DE ALIMENTACIÓN, HÁBITAT Y CARACTERÍSTICAS FÍSICAS     -->
+    <!-- ================================================================ -->
+
+    <owl:Class rdf:about="http://bioontoapp.edu/ontologies/aura_tinosa#Carronia">
+        <rdfs:subClassOf rdf:resource="http://bioontoapp.edu/ontologies/core#Alimentacion"/>
+        <owl:disjointWith rdf:resource="http://bioontoapp.edu/ontologies/aura_tinosa#FrutoEnDescomposicion"/>
+        <rdfs:label xml:lang="es">Carroña</rdfs:label>
+        <rdfs:comment xml:lang="es">Restos de animales muertos que el aura tiñosa recicla de forma natural, ayudando a mantener limpios los ecosistemas.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://bioontoapp.edu/ontologies/aura_tinosa#PresaOcasional">
+        <rdfs:subClassOf rdf:resource="http://bioontoapp.edu/ontologies/core#PresaVertebrada"/>
+        <rdfs:label xml:lang="es">Presa Ocasional</rdfs:label>
+        <rdfs:comment xml:lang="es">Pequeños reptiles o insectos que puede consumir rara vez si no encuentra carroña disponible.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://bioontoapp.edu/ontologies/aura_tinosa#FrutoEnDescomposicion">
+        <rdfs:subClassOf rdf:resource="http://bioontoapp.edu/ontologies/core#AlimentoVegetal"/>
+        <owl:disjointWith rdf:resource="http://bioontoapp.edu/ontologies/aura_tinosa#Carronia"/>
+        <rdfs:label xml:lang="es">Fruto en Descomposición</rdfs:label>
+        <rdfs:comment xml:lang="es">Frutas maduras o vegetales blandos registrados ocasionalmente en su dieta (ADW).</rdfs:comment>
+    </owl:Class>
+
+    <!-- Hábitats específicos conectados a core:Habitat -->
+    <owl:Class rdf:about="http://bioontoapp.edu/ontologies/aura_tinosa#PastizalAbierto">
+        <rdfs:subClassOf rdf:resource="http://bioontoapp.edu/ontologies/core#Habitat"/>
+        <rdfs:label xml:lang="es">Pastizal y Ambiente Abierto</rdfs:label>
+        <rdfs:comment xml:lang="es">Terrenos despejados con pastos y corrientes térmicas ideales para planear sin gastar energía.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://bioontoapp.edu/ontologies/aura_tinosa#MatorralDesierto">
+        <rdfs:subClassOf rdf:resource="http://bioontoapp.edu/ontologies/core#Habitat"/>
+        <rdfs:label xml:lang="es">Matorral y Desierto</rdfs:label>
+        <rdfs:comment xml:lang="es">Zonas secas y cálidas con arbustos bajos y cañones donde anida en grietas de rocas.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://bioontoapp.edu/ontologies/aura_tinosa#ZonaMontana">
+        <rdfs:subClassOf rdf:resource="http://bioontoapp.edu/ontologies/core#Habitat"/>
+        <rdfs:label xml:lang="es">Montaña y Acantilados</rdfs:label>
+        <rdfs:comment xml:lang="es">Laderas y riscos elevados donde el aura tiñosa aprovecha el viento para volar en círculos.</rdfs:comment>
+    </owl:Class>
+
+    <!-- Características físicas conectadas a core:CaracteristicaFisica -->
+    <owl:Class rdf:about="http://bioontoapp.edu/ontologies/aura_tinosa#CabezaDesnudaRoja">
+        <rdfs:subClassOf rdf:resource="http://bioontoapp.edu/ontologies/core#CaracteristicaFisica"/>
+        <rdfs:label xml:lang="es">Cabeza Roja Sin Plumas</rdfs:label>
+        <rdfs:comment xml:lang="es">Al no tener plumas en la cabeza ni en el cuello, se mantiene muy limpia al alimentarse y regula mejor su temperatura.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://bioontoapp.edu/ontologies/aura_tinosa#AlasLargasPlaneadoras">
+        <rdfs:subClassOf rdf:resource="http://bioontoapp.edu/ontologies/core#CaracteristicaFisica"/>
+        <rdfs:label xml:lang="es">Alas Gigantes para Planear</rdfs:label>
+        <rdfs:comment xml:lang="es">Sus alas extendidas miden hasta 183 cm y forman una letra "V" en el cielo para volar horas casi sin aletear.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://bioontoapp.edu/ontologies/aura_tinosa#OlfatoAgudoDeCarronia">
+        <rdfs:subClassOf rdf:resource="http://bioontoapp.edu/ontologies/core#CaracteristicaFisica"/>
+        <rdfs:label xml:lang="es">Súper Olfato Aéreo</rdfs:label>
+        <rdfs:comment xml:lang="es">Es una de las pocas aves con un olfato extraordinario: detecta gases de carroña fresca incluso bajo árboles frondosos.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://bioontoapp.edu/ontologies/aura_tinosa#DefensaPorRegurgitacion">
+        <rdfs:subClassOf rdf:resource="http://bioontoapp.edu/ontologies/core#CaracteristicaFisica"/>
+        <rdfs:label xml:lang="es">Defensa Especial y Estómago Fuerte</rdfs:label>
+        <rdfs:comment xml:lang="es">Sus jugos gástricos destruyen bacterias peligrosas y, si un depredador la acorrala, puede ahuyentarlo regurgitando comida.</rdfs:comment>
+    </owl:Class>
+
+    <!-- Propiedad de datos adicional específica de aves -->
+    <owl:DatatypeProperty rdf:about="http://bioontoapp.edu/ontologies/aura_tinosa#envergaduraPromedioCm">
+        <rdfs:domain rdf:resource="http://bioontoapp.edu/ontologies/core#Ave"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+        <rdfs:label xml:lang="es">Envergadura de alas (cm)</rdfs:label>
+        <rdfs:comment xml:lang="es">Distancia de punta a punta con las alas completamente abiertas (170 a 183 cm según ADW).</rdfs:comment>
+    </owl:DatatypeProperty>
+
+    <!-- ================================================================ -->
+    <!-- CLASES DEFINIDAS PROPIAS (owl:equivalentClass para Inferencia)   -->
+    <!-- ================================================================ -->
+
+    <owl:Class rdf:about="http://bioontoapp.edu/ontologies/aura_tinosa#LimpiadorNaturalDelEcosistema">
+        <rdfs:subClassOf rdf:resource="http://bioontoapp.edu/ontologies/aura_tinosa#AveCarroniera"/>
+        <rdfs:label xml:lang="es">Limpiador Natural del Ecosistema</rdfs:label>
+        <rdfs:comment xml:lang="es">Clase inferida automáticamente: toda ave carroñera que se alimenta de carroña recicla materia orgánica y protege la salud ambiental.</rdfs:comment>
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://bioontoapp.edu/ontologies/aura_tinosa#AveCarroniera"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://bioontoapp.edu/ontologies/core#seAlimentaDe"/>
+                        <owl:someValuesFrom rdf:resource="http://bioontoapp.edu/ontologies/aura_tinosa#Carronia"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://bioontoapp.edu/ontologies/aura_tinosa#MaestroDelVueloPlaneado">
+        <rdfs:subClassOf rdf:resource="http://bioontoapp.edu/ontologies/aura_tinosa#CathartesAura"/>
+        <rdfs:label xml:lang="es">Maestro del Vuelo Planeado</rdfs:label>
+        <rdfs:comment xml:lang="es">Clase inferida automáticamente: aura tiñosa equipada con alas largas planeadoras para recorrer el cielo sin cansarse.</rdfs:comment>
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://bioontoapp.edu/ontologies/aura_tinosa#CathartesAura"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://bioontoapp.edu/ontologies/core#poseeCaracteristica"/>
+                        <owl:someValuesFrom rdf:resource="http://bioontoapp.edu/ontologies/aura_tinosa#AlasLargasPlaneadoras"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://bioontoapp.edu/ontologies/aura_tinosa#RastreadorOlfativoAereo">
+        <rdfs:subClassOf rdf:resource="http://bioontoapp.edu/ontologies/aura_tinosa#CathartesAura"/>
+        <rdfs:label xml:lang="es">Rastreador Olfativo Aéreo</rdfs:label>
+        <rdfs:comment xml:lang="es">Clase inferida automáticamente: ave que localiza alimento desde el cielo usando su extraordinario sentido del olfato.</rdfs:comment>
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://bioontoapp.edu/ontologies/aura_tinosa#CathartesAura"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://bioontoapp.edu/ontologies/core#poseeCaracteristica"/>
+                        <owl:someValuesFrom rdf:resource="http://bioontoapp.edu/ontologies/aura_tinosa#OlfatoAgudoDeCarronia"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+    </owl:Class>
+
+    <!-- ================================================================ -->
+    <!-- INDIVIDUOS DE APOYO (Hábitats, Alimentos, Taxonomía, Rasgos)     -->
+    <!-- ================================================================ -->
+
+    <owl:NamedIndividual rdf:about="http://bioontoapp.edu/ontologies/aura_tinosa#PastizalesYBosquesNorteamerica">
+        <rdf:type rdf:resource="http://bioontoapp.edu/ontologies/aura_tinosa#PastizalAbierto"/>
+        <rdf:type rdf:resource="http://bioontoapp.edu/ontologies/core#BosqueSeco"/>
+        <rdfs:label xml:lang="es">Pastizales y Bosques Abiertos</rdfs:label>
+        <rdfs:comment xml:lang="es">Bosques, pastizales, matorrales y campos abiertos de Norteamérica y México (documentado en ADW).</rdfs:comment>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://bioontoapp.edu/ontologies/aura_tinosa#SabanasYBosquesNeotropicales">
+        <rdf:type rdf:resource="http://bioontoapp.edu/ontologies/core#SabanaTropical"/>
+        <rdf:type rdf:resource="http://bioontoapp.edu/ontologies/core#BosqueTropical"/>
+        <rdfs:label xml:lang="es">Sabanas y Bosques Tropicales</rdfs:label>
+        <rdfs:comment xml:lang="es">Regiones cálidas de Centroamérica y Sudamérica con áreas abiertas donde abundan corrientes térmicas.</rdfs:comment>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://bioontoapp.edu/ontologies/aura_tinosa#AcantiladosYMontanasAndinas">
+        <rdf:type rdf:resource="http://bioontoapp.edu/ontologies/aura_tinosa#ZonaMontana"/>
+        <rdf:type rdf:resource="http://bioontoapp.edu/ontologies/aura_tinosa#MatorralDesierto"/>
+        <rdfs:label xml:lang="es">Montañas y Acantilados Andinos</rdfs:label>
+        <rdfs:comment xml:lang="es">Laderas montañosas, matorrales y zonas costeras rocosas ideales para anidar en grietas.</rdfs:comment>
+    </owl:NamedIndividual>
+
+    <!-- Alimentos -->
+    <owl:NamedIndividual rdf:about="http://bioontoapp.edu/ontologies/aura_tinosa#CarroniaSilvestre">
+        <rdf:type rdf:resource="http://bioontoapp.edu/ontologies/aura_tinosa#Carronia"/>
+        <rdfs:label xml:lang="es">Carroña Silvestre</rdfs:label>
+        <rdfs:comment xml:lang="es">Alimento principal del aura tiñosa: restos animales que ayuda a biodegradar en el ecosistema (ADW).</rdfs:comment>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://bioontoapp.edu/ontologies/aura_tinosa#InsectosYReptilesOcasionales">
+        <rdf:type rdf:resource="http://bioontoapp.edu/ontologies/aura_tinosa#PresaOcasional"/>
+        <rdfs:label xml:lang="es">Insectos y Pequeños Reptiles (ocasional)</rdfs:label>
+        <rdfs:comment xml:lang="es">Presas pequeñas registradas ocasionalmente en la dieta del aura tiñosa (ADW).</rdfs:comment>
+    </owl:NamedIndividual>
+
+    <!-- Taxonomía tipada (v1.1.0 - CMS) -->
+    <owl:NamedIndividual rdf:about="http://bioontoapp.edu/ontologies/aura_tinosa#ClaseAves">
+        <rdf:type rdf:resource="http://bioontoapp.edu/ontologies/core#ClaseBiologica"/>
+        <rdfs:label xml:lang="es">Clase Aves</rdfs:label>
+        <rdfs:comment xml:lang="es">Clase biológica que agrupa a todas las aves vertebradas con plumas.</rdfs:comment>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://bioontoapp.edu/ontologies/aura_tinosa#OrdenCathartiformes">
+        <rdf:type rdf:resource="http://bioontoapp.edu/ontologies/core#OrdenBiologico"/>
+        <rdfs:label xml:lang="es">Orden Cathartiformes</rdfs:label>
+        <rdfs:comment xml:lang="es">Orden adoptado según la ficha institucional CMS (algunas fuentes antiguas lo ubicaban en Falconiformes o Accipitriformes).</rdfs:comment>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://bioontoapp.edu/ontologies/aura_tinosa#FamiliaCathartidae">
+        <rdf:type rdf:resource="http://bioontoapp.edu/ontologies/core#FamiliaBiologica"/>
+        <rdfs:label xml:lang="es">Familia Cathartidae (Buitres del Nuevo Mundo)</rdfs:label>
+        <rdfs:comment xml:lang="es">Familia americana de buitres y cóndores que incluye al aura tiñosa y al zopilote negro (Coragyps atratus).</rdfs:comment>
+    </owl:NamedIndividual>
+
+    <!-- Reproducción -->
+    <owl:NamedIndividual rdf:about="http://bioontoapp.edu/ontologies/aura_tinosa#ReproduccionOviparaMonogama">
+        <rdf:type rdf:resource="http://bioontoapp.edu/ontologies/core#Oviparo"/>
+        <rdfs:label xml:lang="es">Ovíparo Monógamo (1 a 3 huevos)</rdfs:label>
+        <rdfs:comment xml:lang="es">Ponen en promedio 2 huevos manchados en troncos huecos o grietas de acantilados; ambos padres incuban de 30 a 40 días y cuidan a los polluelos hasta los 80 días (ADW y Audubon).</rdfs:comment>
+    </owl:NamedIndividual>
+
+    <!-- Estado de Conservación -->
+    <owl:NamedIndividual rdf:about="http://bioontoapp.edu/ontologies/aura_tinosa#EstadoPreocupacionMenorCMS">
+        <rdf:type rdf:resource="http://bioontoapp.edu/ontologies/core#PreocupacionMenor"/>
+        <rdfs:label xml:lang="es">Preocupación Menor (UICN / CMS)</rdfs:label>
+        <rdfs:comment xml:lang="es">Clasificada como Least Concern (Preocupación Menor) en la evaluación IUCN reportada por CMS, aunque sufre mortalidad por colisiones humanas.</rdfs:comment>
+    </owl:NamedIndividual>
+
+    <!-- Características Físicas concretas -->
+    <owl:NamedIndividual rdf:about="http://bioontoapp.edu/ontologies/aura_tinosa#RasgoCabezaRojaDesnuda">
+        <rdf:type rdf:resource="http://bioontoapp.edu/ontologies/aura_tinosa#CabezaDesnudaRoja"/>
+        <rdfs:label xml:lang="es">Cabeza y Cuello Rojos Sin Plumas</rdfs:label>
+        <rdfs:comment xml:lang="es">Piel de tono rosa a rojo brillante sin plumas que mantiene la higiene al comer y ayuda a disipar el calor.</rdfs:comment>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://bioontoapp.edu/ontologies/aura_tinosa#RasgoAlasEnVPlaneadoras">
+        <rdf:type rdf:resource="http://bioontoapp.edu/ontologies/aura_tinosa#AlasLargasPlaneadoras"/>
+        <rdfs:label xml:lang="es">Alas en "V" de 180 cm</rdfs:label>
+        <rdfs:comment xml:lang="es">Plumaje pardo negruzco y baja carga alar: se balancea suavemente en las corrientes térmicas sin batir las alas.</rdfs:comment>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://bioontoapp.edu/ontologies/aura_tinosa#RasgoOlfatoAereo">
+        <rdf:type rdf:resource="http://bioontoapp.edu/ontologies/aura_tinosa#OlfatoAgudoDeCarronia"/>
+        <rdfs:label xml:lang="es">Olfato Súper Desarrollado</rdfs:label>
+        <rdfs:comment xml:lang="es">Su bulbo olfativo gigante detecta carroña fresca oculta bajo los árboles; incluso los zopilotes negros la siguen para hallar comida.</rdfs:comment>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://bioontoapp.edu/ontologies/aura_tinosa#RasgoDefensaRegurgitacion">
+        <rdf:type rdf:resource="http://bioontoapp.edu/ontologies/aura_tinosa#DefensaPorRegurgitacion"/>
+        <rdfs:label xml:lang="es">Defensa por Regurgitación</rdfs:label>
+        <rdfs:comment xml:lang="es">Frente a depredadores como el búho cornudo o mapaches, se defiende regurgitando comida ácida para espantarlos y aligerar su vuelo.</rdfs:comment>
+    </owl:NamedIndividual>
+
+    <!-- ================================================================ -->
+    <!-- INDIVIDUOS CONCRETOS DE AURA TIÑOSA (ABox - 3 Ejemplares)        -->
+    <!-- ================================================================ -->
+
+    <owl:NamedIndividual rdf:about="http://bioontoapp.edu/ontologies/aura_tinosa#AuraTinosaDeNorteamerica">
+        <rdf:type rdf:resource="http://bioontoapp.edu/ontologies/aura_tinosa#AuraTinosaSeptentrional"/>
+        <rdfs:label xml:lang="es">Aura Tiñosa de Norteamérica</rdfs:label>
+        <rdfs:comment xml:lang="es">Famosa planeadora de bosques, pastizales y zonas abiertas. Se reproduce entre marzo y junio en troncos huecos y acantilados, y ambos padres cuidan a sus crías (fuentes: ADW, Cornell Lab y Audubon).</rdfs:comment>
+        <core:nombreCientifico rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Cathartes aura septentrionalis</core:nombreCientifico>
+        <core:pesoPromedioKg rdf:datatype="http://www.w3.org/2001/XMLSchema#float">1.6</core:pesoPromedioKg>
+        <core:alturaPromedioCm rdf:datatype="http://www.w3.org/2001/XMLSchema#float">68.0</core:alturaPromedioCm>
+        <core:longitudCm rdf:datatype="http://www.w3.org/2001/XMLSchema#float">74.0</core:longitudCm>
+        <envergaduraPromedioCm rdf:datatype="http://www.w3.org/2001/XMLSchema#float">176.0</envergaduraPromedioCm>
+        <core:esperanzaVidaAnios rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">16</core:esperanzaVidaAnios>
+        <core:sexo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Macho y Hembra (sexos iguales)</core:sexo>
+        <core:periodoGestacionDias rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">35</core:periodoGestacionDias>
+        <core:criasPorCamada rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</core:criasPorCamada>
+        <core:cuidadosCrias rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Pone de 1 a 3 huevos (promedio 2); ambos padres incuban durante 30-40 días y alimentan a los polluelos hasta los 80 días (ADW y Audubon).</core:cuidadosCrias>
+        <core:regionGeografica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Norteamérica y México</core:regionGeografica>
+        <core:emojiIcono rdf:datatype="http://www.w3.org/2001/XMLSchema#string">🦅</core:emojiIcono>
+        <core:datoCurioso rdf:datatype="http://www.w3.org/2001/XMLSchema#string">¡Es el "equipo de limpieza" del bosque! Su estómago es tan fuerte que elimina bacterias peligrosas y sus alas en forma de "V" le permiten planear kilómetros sin moverlas.</core:datoCurioso>
+        <core:tieneHabitat rdf:resource="http://bioontoapp.edu/ontologies/aura_tinosa#PastizalesYBosquesNorteamerica"/>
+        <core:seAlimentaDe rdf:resource="http://bioontoapp.edu/ontologies/aura_tinosa#CarroniaSilvestre"/>
+        <core:seAlimentaDe rdf:resource="http://bioontoapp.edu/ontologies/aura_tinosa#InsectosYReptilesOcasionales"/>
+        <core:esDepredadorDe rdf:resource="http://bioontoapp.edu/ontologies/aura_tinosa#InsectosYReptilesOcasionales"/>
+        <core:perteneceAClase rdf:resource="http://bioontoapp.edu/ontologies/aura_tinosa#ClaseAves"/>
+        <core:perteneceAClase rdf:resource="http://bioontoapp.edu/ontologies/aura_tinosa#OrdenCathartiformes"/>
+        <core:perteneceAClase rdf:resource="http://bioontoapp.edu/ontologies/aura_tinosa#FamiliaCathartidae"/>
+        <core:tieneTipoReproduccion rdf:resource="http://bioontoapp.edu/ontologies/aura_tinosa#ReproduccionOviparaMonogama"/>
+        <core:tieneEstadoConservacion rdf:resource="http://bioontoapp.edu/ontologies/aura_tinosa#EstadoPreocupacionMenorCMS"/>
+        <core:poseeCaracteristica rdf:resource="http://bioontoapp.edu/ontologies/aura_tinosa#RasgoCabezaRojaDesnuda"/>
+        <core:poseeCaracteristica rdf:resource="http://bioontoapp.edu/ontologies/aura_tinosa#RasgoAlasEnVPlaneadoras"/>
+        <core:poseeCaracteristica rdf:resource="http://bioontoapp.edu/ontologies/aura_tinosa#RasgoOlfatoAereo"/>
+        <core:poseeCaracteristica rdf:resource="http://bioontoapp.edu/ontologies/aura_tinosa#RasgoDefensaRegurgitacion"/>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://bioontoapp.edu/ontologies/aura_tinosa#AuraTinosaTropicalEjemplar">
+        <rdf:type rdf:resource="http://bioontoapp.edu/ontologies/aura_tinosa#AuraTinosaMeridional"/>
+        <rdfs:label xml:lang="es">Aura Tiñosa Tropical</rdfs:label>
+        <rdfs:comment xml:lang="es">Habita sabanas, selvas y campos de Centroamérica y Sudamérica. Los zopilotes negros (Coragyps atratus) suelen seguirla en el cielo porque ella encuentra primero la comida gracias a su gran olfato.</rdfs:comment>
+        <core:nombreCientifico rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Cathartes aura ruficollis</core:nombreCientifico>
+        <core:pesoPromedioKg rdf:datatype="http://www.w3.org/2001/XMLSchema#float">1.4</core:pesoPromedioKg>
+        <core:alturaPromedioCm rdf:datatype="http://www.w3.org/2001/XMLSchema#float">64.0</core:alturaPromedioCm>
+        <core:longitudCm rdf:datatype="http://www.w3.org/2001/XMLSchema#float">68.0</core:longitudCm>
+        <envergaduraPromedioCm rdf:datatype="http://www.w3.org/2001/XMLSchema#float">172.0</envergaduraPromedioCm>
+        <core:esperanzaVidaAnios rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">15</core:esperanzaVidaAnios>
+        <core:sexo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Hembra (incuba junto al macho)</core:sexo>
+        <core:periodoGestacionDias rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">38</core:periodoGestacionDias>
+        <core:criasPorCamada rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</core:criasPorCamada>
+        <core:cuidadosCrias rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Los padres son monógamos y cuidan juntos a sus 2 polluelos en huecos de árboles hasta que aprenden a planear.</core:cuidadosCrias>
+        <core:regionGeografica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Centroamérica y Sudamérica tropical</core:regionGeografica>
+        <core:emojiIcono rdf:datatype="http://www.w3.org/2001/XMLSchema#string">🌿</core:emojiIcono>
+        <core:datoCurioso rdf:datatype="http://www.w3.org/2001/XMLSchema#string">No construye nidos de ramas: pone sus huevos blanquecinos con manchas pardas y lavanda directo en huecos de árboles o cuevas seguras.</core:datoCurioso>
+        <core:tieneHabitat rdf:resource="http://bioontoapp.edu/ontologies/aura_tinosa#SabanasYBosquesNeotropicales"/>
+        <core:seAlimentaDe rdf:resource="http://bioontoapp.edu/ontologies/aura_tinosa#CarroniaSilvestre"/>
+        <core:perteneceAClase rdf:resource="http://bioontoapp.edu/ontologies/aura_tinosa#ClaseAves"/>
+        <core:perteneceAClase rdf:resource="http://bioontoapp.edu/ontologies/aura_tinosa#OrdenCathartiformes"/>
+        <core:perteneceAClase rdf:resource="http://bioontoapp.edu/ontologies/aura_tinosa#FamiliaCathartidae"/>
+        <core:tieneTipoReproduccion rdf:resource="http://bioontoapp.edu/ontologies/aura_tinosa#ReproduccionOviparaMonogama"/>
+        <core:tieneEstadoConservacion rdf:resource="http://bioontoapp.edu/ontologies/aura_tinosa#EstadoPreocupacionMenorCMS"/>
+        <core:poseeCaracteristica rdf:resource="http://bioontoapp.edu/ontologies/aura_tinosa#RasgoCabezaRojaDesnuda"/>
+        <core:poseeCaracteristica rdf:resource="http://bioontoapp.edu/ontologies/aura_tinosa#RasgoAlasEnVPlaneadoras"/>
+        <core:poseeCaracteristica rdf:resource="http://bioontoapp.edu/ontologies/aura_tinosa#RasgoOlfatoAereo"/>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://bioontoapp.edu/ontologies/aura_tinosa#AuraTinosaAndinaEjemplar">
+        <rdf:type rdf:resource="http://bioontoapp.edu/ontologies/aura_tinosa#AuraTinosaAndina"/>
+        <rdfs:label xml:lang="es">Aura Tiñosa Andina</rdfs:label>
+        <rdfs:comment xml:lang="es">Ejemplar de gran envergadura (hasta 183 cm) que patrulla montañas, desiertos y acantilados aprovechando los vientos ascendentes.</rdfs:comment>
+        <core:nombreCientifico rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Cathartes aura jota</core:nombreCientifico>
+        <core:pesoPromedioKg rdf:datatype="http://www.w3.org/2001/XMLSchema#float">1.95</core:pesoPromedioKg>
+        <core:alturaPromedioCm rdf:datatype="http://www.w3.org/2001/XMLSchema#float">72.0</core:alturaPromedioCm>
+        <core:longitudCm rdf:datatype="http://www.w3.org/2001/XMLSchema#float">80.0</core:longitudCm>
+        <envergaduraPromedioCm rdf:datatype="http://www.w3.org/2001/XMLSchema#float">183.0</envergaduraPromedioCm>
+        <core:esperanzaVidaAnios rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">17</core:esperanzaVidaAnios>
+        <core:sexo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Macho (alimenta a los polluelos por 75 días)</core:sexo>
+        <core:periodoGestacionDias rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">36</core:periodoGestacionDias>
+        <core:criasPorCamada rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</core:criasPorCamada>
+        <core:cuidadosCrias rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Anidan en grietas de acantilados donde incuban 2 huevos y alimentan a las crías durante 70 a 80 días.</core:cuidadosCrias>
+        <core:regionGeografica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Cordillera de los Andes y costa del Pacífico</core:regionGeografica>
+        <core:emojiIcono rdf:datatype="http://www.w3.org/2001/XMLSchema#string">🏔️</core:emojiIcono>
+        <core:datoCurioso rdf:datatype="http://www.w3.org/2001/XMLSchema#string">No tiene cuerdas vocales para cantar como otras aves; en su lugar, solo emite suaves siseos y gruñidos bajos cuando defiende su comida.</core:datoCurioso>
+        <core:tieneHabitat rdf:resource="http://bioontoapp.edu/ontologies/aura_tinosa#AcantiladosYMontanasAndinas"/>
+        <core:seAlimentaDe rdf:resource="http://bioontoapp.edu/ontologies/aura_tinosa#CarroniaSilvestre"/>
+        <core:seAlimentaDe rdf:resource="http://bioontoapp.edu/ontologies/aura_tinosa#InsectosYReptilesOcasionales"/>
+        <core:esDepredadorDe rdf:resource="http://bioontoapp.edu/ontologies/aura_tinosa#InsectosYReptilesOcasionales"/>
+        <core:perteneceAClase rdf:resource="http://bioontoapp.edu/ontologies/aura_tinosa#ClaseAves"/>
+        <core:perteneceAClase rdf:resource="http://bioontoapp.edu/ontologies/aura_tinosa#OrdenCathartiformes"/>
+        <core:perteneceAClase rdf:resource="http://bioontoapp.edu/ontologies/aura_tinosa#FamiliaCathartidae"/>
+        <core:tieneTipoReproduccion rdf:resource="http://bioontoapp.edu/ontologies/aura_tinosa#ReproduccionOviparaMonogama"/>
+        <core:tieneEstadoConservacion rdf:resource="http://bioontoapp.edu/ontologies/aura_tinosa#EstadoPreocupacionMenorCMS"/>
+        <core:poseeCaracteristica rdf:resource="http://bioontoapp.edu/ontologies/aura_tinosa#RasgoCabezaRojaDesnuda"/>
+        <core:poseeCaracteristica rdf:resource="http://bioontoapp.edu/ontologies/aura_tinosa#RasgoAlasEnVPlaneadoras"/>
+        <core:poseeCaracteristica rdf:resource="http://bioontoapp.edu/ontologies/aura_tinosa#RasgoOlfatoAereo"/>
+        <core:poseeCaracteristica rdf:resource="http://bioontoapp.edu/ontologies/aura_tinosa#RasgoDefensaRegurgitacion"/>
+    </owl:NamedIndividual>
+
+</rdf:RDF>

@@ -13,6 +13,7 @@ interface StoredUserOntology {
   author: string;
   accentColor: string;
   imageUrl?: string;
+  individualImages?: Record<string, string>;
   emoji?: string;
   rawText: string;
 }
@@ -27,6 +28,7 @@ interface ManifestFile {
     role: string;
     accentColor: string;
     image?: string;
+    individualImages?: Record<string, string>;
     emoji: string;
   }>;
 }
@@ -119,7 +121,13 @@ export async function loadKnowledgeBase(): Promise<KnowledgeBaseState> {
     if (!res.ok) continue;
     const rawText = await res.text();
     const parsed = parseOntology(rawText, m.id);
-    store.addParsedOntology(parsed, m.author || parsed.creator || 'Integrante', m.emoji || '🐾', m.image);
+    store.addParsedOntology(
+      parsed,
+      m.author || parsed.creator || 'Integrante',
+      m.emoji || '🐾',
+      m.image,
+      m.individualImages
+    );
     parsedEntries.push({
       parsed,
       meta: {
@@ -132,6 +140,7 @@ export async function loadKnowledgeBase(): Promise<KnowledgeBaseState> {
         role: m.role || 'Integrante',
         accentColor: m.accentColor || '#16a34a',
         imageUrl: m.image,
+        individualImages: m.individualImages,
         emoji: m.emoji || '🐾',
         isCore: false,
         isUserImported: false,
@@ -147,7 +156,13 @@ export async function loadKnowledgeBase(): Promise<KnowledgeBaseState> {
     const u = userEntries[i];
     try {
       const parsed = parseOntology(u.rawText, u.id);
-      store.addParsedOntology(parsed, u.author || parsed.creator || 'Integrante', u.emoji || '🐾', u.imageUrl);
+      store.addParsedOntology(
+        parsed,
+        u.author || parsed.creator || 'Integrante',
+        u.emoji || '🐾',
+        u.imageUrl,
+        u.individualImages
+      );
       parsedEntries.push({
         parsed,
         meta: {
@@ -160,6 +175,7 @@ export async function loadKnowledgeBase(): Promise<KnowledgeBaseState> {
           role: 'Importado en la app',
           accentColor: u.accentColor || PALETTE[(i + 1) % PALETTE.length],
           imageUrl: u.imageUrl,
+          individualImages: u.individualImages,
           emoji: u.emoji || '🐾',
           isCore: false,
           isUserImported: true,

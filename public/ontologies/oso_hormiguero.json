@@ -47,7 +47,7 @@
   ],
   "class": [
     {
-      "id": "thing56",
+      "id": "thing63",
       "type": "owl:Thing"
     },
     {
@@ -271,32 +271,32 @@
       "type": "owl:Class"
     },
     {
-      "id": "datatype57",
-      "type": "rdfs:Datatype"
+      "id": "class56",
+      "type": "owl:Class"
     },
     {
-      "id": "datatype58",
-      "type": "rdfs:Datatype"
+      "id": "class57",
+      "type": "owl:Class"
     },
     {
-      "id": "datatype59",
-      "type": "rdfs:Datatype"
+      "id": "class58",
+      "type": "owl:Class"
     },
     {
-      "id": "datatype60",
-      "type": "rdfs:Datatype"
+      "id": "class59",
+      "type": "owl:Class"
     },
     {
-      "id": "datatype61",
-      "type": "rdfs:Datatype"
+      "id": "class60",
+      "type": "owl:Class"
     },
     {
-      "id": "datatype62",
-      "type": "rdfs:Datatype"
+      "id": "class61",
+      "type": "owl:Class"
     },
     {
-      "id": "datatype63",
-      "type": "rdfs:Datatype"
+      "id": "class62",
+      "type": "owl:Class"
     },
     {
       "id": "datatype64",
@@ -313,11 +313,47 @@
     {
       "id": "datatype67",
       "type": "rdfs:Datatype"
+    },
+    {
+      "id": "datatype68",
+      "type": "rdfs:Datatype"
+    },
+    {
+      "id": "datatype69",
+      "type": "rdfs:Datatype"
+    },
+    {
+      "id": "datatype70",
+      "type": "rdfs:Datatype"
+    },
+    {
+      "id": "datatype71",
+      "type": "rdfs:Datatype"
+    },
+    {
+      "id": "datatype72",
+      "type": "rdfs:Datatype"
+    },
+    {
+      "id": "datatype73",
+      "type": "rdfs:Datatype"
+    },
+    {
+      "id": "datatype74",
+      "type": "rdfs:Datatype"
+    },
+    {
+      "id": "datatype75",
+      "type": "rdfs:Datatype"
+    },
+    {
+      "id": "datatype76",
+      "type": "rdfs:Datatype"
     }
   ],
   "classAttribute": [
     {
-      "id": "thing56",
+      "id": "thing63",
       "iri": "http://www.w3.org/2002/07/owl#Thing",
       "baseIri": "http://www.w3.org/2002/07/owl",
       "label": {
@@ -327,6 +363,25 @@
     },
     {
       "id": "class1",
+      "iri": "http://bioontoapp.edu/ontologies/core#Organismo",
+      "baseIri": "http://bioontoapp.edu/ontologies/core",
+      "label": {
+        "es": "Organismo",
+        "IRI-based": "Organismo"
+      },
+      "instances": 0,
+      "comment": {
+        "es": "Clasificación principal de todo ser vivo representado en la ontología."
+      },
+      "attributes": [
+        "external"
+      ],
+      "subClasses": [
+        "class2"
+      ]
+    },
+    {
+      "id": "class2",
       "iri": "http://bioontoapp.edu/ontologies/core#Animal",
       "baseIri": "http://bioontoapp.edu/ontologies/core",
       "label": {
@@ -335,28 +390,175 @@
       },
       "instances": 0,
       "comment": {
-        "es": "Ser vivo del reino Animalia que se desplaza, se alimenta de otros seres vivos y habita en algún ecosistema del planeta."
+        "es": "Organismo del reino Animalia que se desplaza, se alimenta de otros seres vivos y habita en algún ecosistema del planeta."
       },
       "attributes": [
         "external"
       ],
       "subClasses": [
-        "class7",
-        "class8",
-        "class9",
-        "class32",
-        "class33",
-        "class34",
-        "class35",
-        "class36",
-        "class37",
-        "class38",
-        "class39",
-        "class54"
+        "class3",
+        "class4",
+        "class15",
+        "class16",
+        "class17",
+        "class40",
+        "class41",
+        "class42",
+        "class43",
+        "class44",
+        "class45",
+        "class46",
+        "class61"
+      ],
+      "superClasses": [
+        "class1"
       ]
     },
     {
-      "id": "class2",
+      "id": "class3",
+      "iri": "http://bioontoapp.edu/ontologies/core#Vertebrado",
+      "baseIri": "http://bioontoapp.edu/ontologies/core",
+      "label": {
+        "es": "Vertebrado",
+        "IRI-based": "Vertebrado"
+      },
+      "instances": 0,
+      "comment": {
+        "es": "Animal que posee columna vertebral y esqueleto interno."
+      },
+      "attributes": [
+        "external"
+      ],
+      "subClasses": [
+        "class5",
+        "class6",
+        "class7",
+        "class8",
+        "class9"
+      ],
+      "superClasses": [
+        "class2"
+      ]
+    },
+    {
+      "id": "class4",
+      "iri": "http://bioontoapp.edu/ontologies/core#Invertebrado",
+      "baseIri": "http://bioontoapp.edu/ontologies/core",
+      "label": {
+        "es": "Invertebrado",
+        "IRI-based": "Invertebrado"
+      },
+      "instances": 0,
+      "comment": {
+        "es": "Animal que no posee columna vertebral, como insectos, arácnidos, moluscos o corales."
+      },
+      "attributes": [
+        "external"
+      ],
+      "superClasses": [
+        "class2"
+      ]
+    },
+    {
+      "id": "class5",
+      "iri": "http://bioontoapp.edu/ontologies/core#Mamifero",
+      "baseIri": "http://bioontoapp.edu/ontologies/core",
+      "label": {
+        "es": "Mamífero",
+        "IRI-based": "Mamifero"
+      },
+      "instances": 0,
+      "comment": {
+        "es": "Vertebrado de sangre caliente con pelaje que alimenta a sus crías con leche materna."
+      },
+      "attributes": [
+        "external"
+      ],
+      "subClasses": [
+        "class47"
+      ],
+      "superClasses": [
+        "class3"
+      ]
+    },
+    {
+      "id": "class6",
+      "iri": "http://bioontoapp.edu/ontologies/core#Ave",
+      "baseIri": "http://bioontoapp.edu/ontologies/core",
+      "label": {
+        "es": "Ave",
+        "IRI-based": "Ave"
+      },
+      "instances": 0,
+      "comment": {
+        "es": "Vertebrado con plumas, alas y pico que nace de huevos."
+      },
+      "attributes": [
+        "external"
+      ],
+      "superClasses": [
+        "class3"
+      ]
+    },
+    {
+      "id": "class7",
+      "iri": "http://bioontoapp.edu/ontologies/core#Anfibio",
+      "baseIri": "http://bioontoapp.edu/ontologies/core",
+      "label": {
+        "es": "Anfibio",
+        "IRI-based": "Anfibio"
+      },
+      "instances": 0,
+      "comment": {
+        "es": "Vertebrado de piel húmeda que suele iniciar su vida en el agua y transformarse por metamorfosis."
+      },
+      "attributes": [
+        "external"
+      ],
+      "superClasses": [
+        "class3"
+      ]
+    },
+    {
+      "id": "class8",
+      "iri": "http://bioontoapp.edu/ontologies/core#Reptil",
+      "baseIri": "http://bioontoapp.edu/ontologies/core",
+      "label": {
+        "es": "Reptil",
+        "IRI-based": "Reptil"
+      },
+      "instances": 0,
+      "comment": {
+        "es": "Vertebrado cubierto de escamas o caparazón que regula su temperatura con el sol."
+      },
+      "attributes": [
+        "external"
+      ],
+      "superClasses": [
+        "class3"
+      ]
+    },
+    {
+      "id": "class9",
+      "iri": "http://bioontoapp.edu/ontologies/core#Pez",
+      "baseIri": "http://bioontoapp.edu/ontologies/core",
+      "label": {
+        "es": "Pez",
+        "IRI-based": "Pez"
+      },
+      "instances": 0,
+      "comment": {
+        "es": "Vertebrado acuático con aletas que respira bajo el agua mediante branquias."
+      },
+      "attributes": [
+        "external"
+      ],
+      "superClasses": [
+        "class3"
+      ]
+    },
+    {
+      "id": "class10",
       "iri": "http://bioontoapp.edu/ontologies/core#Habitat",
       "baseIri": "http://bioontoapp.edu/ontologies/core",
       "label": {
@@ -371,16 +573,16 @@
         "external"
       ],
       "subClasses": [
-        "class19",
-        "class20",
-        "class21",
-        "class22",
-        "class23",
-        "class24"
+        "class27",
+        "class28",
+        "class29",
+        "class30",
+        "class31",
+        "class32"
       ]
     },
     {
-      "id": "class3",
+      "id": "class11",
       "iri": "http://bioontoapp.edu/ontologies/core#Alimentacion",
       "baseIri": "http://bioontoapp.edu/ontologies/core",
       "label": {
@@ -395,13 +597,13 @@
         "external"
       ],
       "subClasses": [
-        "class12",
-        "class13",
-        "class14"
+        "class20",
+        "class21",
+        "class22"
       ]
     },
     {
-      "id": "class4",
+      "id": "class12",
       "iri": "http://bioontoapp.edu/ontologies/core#Taxonomia",
       "baseIri": "http://bioontoapp.edu/ontologies/core",
       "label": {
@@ -416,13 +618,13 @@
         "external"
       ],
       "subClasses": [
-        "class25",
-        "class26",
-        "class27"
+        "class33",
+        "class34",
+        "class35"
       ]
     },
     {
-      "id": "class5",
+      "id": "class13",
       "iri": "http://bioontoapp.edu/ontologies/core#EstadoConservacion",
       "baseIri": "http://bioontoapp.edu/ontologies/core",
       "label": {
@@ -437,14 +639,14 @@
         "external"
       ],
       "subClasses": [
-        "class15",
-        "class16",
-        "class17",
-        "class18"
+        "class23",
+        "class24",
+        "class25",
+        "class26"
       ]
     },
     {
-      "id": "class6",
+      "id": "class14",
       "iri": "http://bioontoapp.edu/ontologies/core#CaracteristicaFisica",
       "baseIri": "http://bioontoapp.edu/ontologies/core",
       "label": {
@@ -459,17 +661,17 @@
         "external"
       ],
       "subClasses": [
-        "class28",
-        "class47",
-        "class48",
-        "class49",
-        "class50",
-        "class51",
-        "class52"
+        "class36",
+        "class54",
+        "class55",
+        "class56",
+        "class57",
+        "class58",
+        "class59"
       ]
     },
     {
-      "id": "class7",
+      "id": "class15",
       "iri": "http://bioontoapp.edu/ontologies/core#Herbivoro",
       "baseIri": "http://bioontoapp.edu/ontologies/core",
       "label": {
@@ -484,11 +686,11 @@
         "external"
       ],
       "superClasses": [
-        "class1"
+        "class2"
       ]
     },
     {
-      "id": "class8",
+      "id": "class16",
       "iri": "http://bioontoapp.edu/ontologies/core#Carnivoro",
       "baseIri": "http://bioontoapp.edu/ontologies/core",
       "label": {
@@ -503,14 +705,14 @@
         "external"
       ],
       "subClasses": [
-        "class10"
+        "class18"
       ],
       "superClasses": [
-        "class1"
+        "class2"
       ]
     },
     {
-      "id": "class9",
+      "id": "class17",
       "iri": "http://bioontoapp.edu/ontologies/core#Omnivoro",
       "baseIri": "http://bioontoapp.edu/ontologies/core",
       "label": {
@@ -525,11 +727,11 @@
         "external"
       ],
       "superClasses": [
-        "class1"
+        "class2"
       ]
     },
     {
-      "id": "class10",
+      "id": "class18",
       "iri": "http://bioontoapp.edu/ontologies/core#Insectivoro",
       "baseIri": "http://bioontoapp.edu/ontologies/core",
       "label": {
@@ -544,14 +746,14 @@
         "external"
       ],
       "subClasses": [
-        "class11"
+        "class19"
       ],
       "superClasses": [
-        "class8"
+        "class16"
       ]
     },
     {
-      "id": "class11",
+      "id": "class19",
       "iri": "http://bioontoapp.edu/ontologies/core#Mirmecofago",
       "baseIri": "http://bioontoapp.edu/ontologies/core",
       "label": {
@@ -566,14 +768,14 @@
         "external"
       ],
       "subClasses": [
-        "class41"
+        "class48"
       ],
       "superClasses": [
-        "class10"
+        "class18"
       ]
     },
     {
-      "id": "class12",
+      "id": "class20",
       "iri": "http://bioontoapp.edu/ontologies/core#InsectoSocial",
       "baseIri": "http://bioontoapp.edu/ontologies/core",
       "label": {
@@ -588,15 +790,15 @@
         "external"
       ],
       "subClasses": [
-        "class45",
-        "class46"
+        "class52",
+        "class53"
       ],
       "superClasses": [
-        "class3"
+        "class11"
       ]
     },
     {
-      "id": "class13",
+      "id": "class21",
       "iri": "http://bioontoapp.edu/ontologies/core#AlimentoVegetal",
       "baseIri": "http://bioontoapp.edu/ontologies/core",
       "label": {
@@ -611,11 +813,11 @@
         "external"
       ],
       "superClasses": [
-        "class3"
+        "class11"
       ]
     },
     {
-      "id": "class14",
+      "id": "class22",
       "iri": "http://bioontoapp.edu/ontologies/core#PresaVertebrada",
       "baseIri": "http://bioontoapp.edu/ontologies/core",
       "label": {
@@ -630,11 +832,11 @@
         "external"
       ],
       "superClasses": [
-        "class3"
+        "class11"
       ]
     },
     {
-      "id": "class15",
+      "id": "class23",
       "iri": "http://bioontoapp.edu/ontologies/core#EnPeligroCritico",
       "baseIri": "http://bioontoapp.edu/ontologies/core",
       "label": {
@@ -649,11 +851,11 @@
         "external"
       ],
       "superClasses": [
-        "class5"
+        "class13"
       ]
     },
     {
-      "id": "class16",
+      "id": "class24",
       "iri": "http://bioontoapp.edu/ontologies/core#EnPeligro",
       "baseIri": "http://bioontoapp.edu/ontologies/core",
       "label": {
@@ -678,11 +880,11 @@
         "external"
       ],
       "superClasses": [
-        "class5"
+        "class13"
       ]
     },
     {
-      "id": "class17",
+      "id": "class25",
       "iri": "http://bioontoapp.edu/ontologies/core#Vulnerable",
       "baseIri": "http://bioontoapp.edu/ontologies/core",
       "label": {
@@ -707,11 +909,11 @@
         "external"
       ],
       "superClasses": [
-        "class5"
+        "class13"
       ]
     },
     {
-      "id": "class18",
+      "id": "class26",
       "iri": "http://bioontoapp.edu/ontologies/core#PreocupacionMenor",
       "baseIri": "http://bioontoapp.edu/ontologies/core",
       "label": {
@@ -736,11 +938,11 @@
         "external"
       ],
       "superClasses": [
-        "class5"
+        "class13"
       ]
     },
     {
-      "id": "class19",
+      "id": "class27",
       "iri": "http://bioontoapp.edu/ontologies/core#SabanaTropical",
       "baseIri": "http://bioontoapp.edu/ontologies/core",
       "label": {
@@ -765,11 +967,11 @@
         "external"
       ],
       "superClasses": [
-        "class2"
+        "class10"
       ]
     },
     {
-      "id": "class20",
+      "id": "class28",
       "iri": "http://bioontoapp.edu/ontologies/core#BosqueTropical",
       "baseIri": "http://bioontoapp.edu/ontologies/core",
       "label": {
@@ -794,11 +996,11 @@
         "external"
       ],
       "superClasses": [
-        "class2"
+        "class10"
       ]
     },
     {
-      "id": "class21",
+      "id": "class29",
       "iri": "http://bioontoapp.edu/ontologies/core#BosqueSeco",
       "baseIri": "http://bioontoapp.edu/ontologies/core",
       "label": {
@@ -823,11 +1025,11 @@
         "external"
       ],
       "superClasses": [
-        "class2"
+        "class10"
       ]
     },
     {
-      "id": "class22",
+      "id": "class30",
       "iri": "http://bioontoapp.edu/ontologies/core#SelvaBaja",
       "baseIri": "http://bioontoapp.edu/ontologies/core",
       "label": {
@@ -852,11 +1054,11 @@
         "external"
       ],
       "superClasses": [
-        "class2"
+        "class10"
       ]
     },
     {
-      "id": "class23",
+      "id": "class31",
       "iri": "http://bioontoapp.edu/ontologies/core#SelvaAlta",
       "baseIri": "http://bioontoapp.edu/ontologies/core",
       "label": {
@@ -881,11 +1083,11 @@
         "external"
       ],
       "superClasses": [
-        "class2"
+        "class10"
       ]
     },
     {
-      "id": "class24",
+      "id": "class32",
       "iri": "http://bioontoapp.edu/ontologies/core#Humedal",
       "baseIri": "http://bioontoapp.edu/ontologies/core",
       "label": {
@@ -910,11 +1112,11 @@
         "external"
       ],
       "superClasses": [
-        "class2"
+        "class10"
       ]
     },
     {
-      "id": "class25",
+      "id": "class33",
       "iri": "http://bioontoapp.edu/ontologies/core#ClaseBiologica",
       "baseIri": "http://bioontoapp.edu/ontologies/core",
       "label": {
@@ -939,11 +1141,11 @@
         "external"
       ],
       "superClasses": [
-        "class4"
+        "class12"
       ]
     },
     {
-      "id": "class26",
+      "id": "class34",
       "iri": "http://bioontoapp.edu/ontologies/core#OrdenBiologico",
       "baseIri": "http://bioontoapp.edu/ontologies/core",
       "label": {
@@ -968,11 +1170,11 @@
         "external"
       ],
       "superClasses": [
-        "class4"
+        "class12"
       ]
     },
     {
-      "id": "class27",
+      "id": "class35",
       "iri": "http://bioontoapp.edu/ontologies/core#FamiliaBiologica",
       "baseIri": "http://bioontoapp.edu/ontologies/core",
       "label": {
@@ -1005,11 +1207,11 @@
         "external"
       ],
       "superClasses": [
-        "class4"
+        "class12"
       ]
     },
     {
-      "id": "class28",
+      "id": "class36",
       "iri": "http://bioontoapp.edu/ontologies/core#TipoReproduccion",
       "baseIri": "http://bioontoapp.edu/ontologies/core",
       "label": {
@@ -1024,16 +1226,16 @@
         "external"
       ],
       "subClasses": [
-        "class29",
-        "class30",
-        "class31"
+        "class37",
+        "class38",
+        "class39"
       ],
       "superClasses": [
-        "class6"
+        "class14"
       ]
     },
     {
-      "id": "class29",
+      "id": "class37",
       "iri": "http://bioontoapp.edu/ontologies/core#Viviparo",
       "baseIri": "http://bioontoapp.edu/ontologies/core",
       "label": {
@@ -1058,11 +1260,11 @@
         "external"
       ],
       "superClasses": [
-        "class28"
+        "class36"
       ]
     },
     {
-      "id": "class30",
+      "id": "class38",
       "iri": "http://bioontoapp.edu/ontologies/core#Oviparo",
       "baseIri": "http://bioontoapp.edu/ontologies/core",
       "label": {
@@ -1077,11 +1279,11 @@
         "external"
       ],
       "superClasses": [
-        "class28"
+        "class36"
       ]
     },
     {
-      "id": "class31",
+      "id": "class39",
       "iri": "http://bioontoapp.edu/ontologies/core#Ovoviviparo",
       "baseIri": "http://bioontoapp.edu/ontologies/core",
       "label": {
@@ -1096,11 +1298,11 @@
         "external"
       ],
       "superClasses": [
-        "class28"
+        "class36"
       ]
     },
     {
-      "id": "class32",
+      "id": "class40",
       "iri": "http://bioontoapp.edu/ontologies/core#EspeciePrioritariaConservacion",
       "baseIri": "http://bioontoapp.edu/ontologies/core",
       "label": {
@@ -1115,11 +1317,11 @@
         "external"
       ],
       "superClasses": [
-        "class1"
+        "class2"
       ]
     },
     {
-      "id": "class33",
+      "id": "class41",
       "iri": "http://bioontoapp.edu/ontologies/core#EspecialistaInsectivoro",
       "baseIri": "http://bioontoapp.edu/ontologies/core",
       "label": {
@@ -1134,11 +1336,11 @@
         "external"
       ],
       "superClasses": [
-        "class1"
+        "class2"
       ]
     },
     {
-      "id": "class34",
+      "id": "class42",
       "iri": "http://bioontoapp.edu/ontologies/core#DepredadorTope",
       "baseIri": "http://bioontoapp.edu/ontologies/core",
       "label": {
@@ -1153,11 +1355,11 @@
         "external"
       ],
       "superClasses": [
-        "class1"
+        "class2"
       ]
     },
     {
-      "id": "class35",
+      "id": "class43",
       "iri": "http://bioontoapp.edu/ontologies/core#AnimalDeGranTamanio",
       "baseIri": "http://bioontoapp.edu/ontologies/core",
       "label": {
@@ -1172,11 +1374,11 @@
         "external"
       ],
       "superClasses": [
-        "class1"
+        "class2"
       ]
     },
     {
-      "id": "class36",
+      "id": "class44",
       "iri": "http://bioontoapp.edu/ontologies/core#AnimalLongevo",
       "baseIri": "http://bioontoapp.edu/ontologies/core",
       "label": {
@@ -1191,11 +1393,11 @@
         "external"
       ],
       "superClasses": [
-        "class1"
+        "class2"
       ]
     },
     {
-      "id": "class37",
+      "id": "class45",
       "iri": "http://bioontoapp.edu/ontologies/core#AnimalViviparo",
       "baseIri": "http://bioontoapp.edu/ontologies/core",
       "label": {
@@ -1210,11 +1412,11 @@
         "external"
       ],
       "superClasses": [
-        "class1"
+        "class2"
       ]
     },
     {
-      "id": "class38",
+      "id": "class46",
       "iri": "http://bioontoapp.edu/ontologies/core#AnimalOviparo",
       "baseIri": "http://bioontoapp.edu/ontologies/core",
       "label": {
@@ -1229,30 +1431,11 @@
         "external"
       ],
       "superClasses": [
-        "class1"
+        "class2"
       ]
     },
     {
-      "id": "class39",
-      "iri": "http://bioontoapp.edu/ontologies/oso_hormiguero#Mamifero",
-      "baseIri": "http://bioontoapp.edu/ontologies/oso_hormiguero",
-      "label": {
-        "es": "Mamífero",
-        "IRI-based": "Mamifero"
-      },
-      "instances": 0,
-      "comment": {
-        "es": "Animal de sangre caliente que tiene pelaje y alimenta a sus crías con leche materna."
-      },
-      "subClasses": [
-        "class40"
-      ],
-      "superClasses": [
-        "class1"
-      ]
-    },
-    {
-      "id": "class40",
+      "id": "class47",
       "iri": "http://bioontoapp.edu/ontologies/oso_hormiguero#Xenartro",
       "baseIri": "http://bioontoapp.edu/ontologies/oso_hormiguero",
       "label": {
@@ -1264,14 +1447,14 @@
         "es": "Familia muy antigua de mamíferos americanos que incluye osos hormigueros, perezosos y armadillos."
       },
       "subClasses": [
-        "class41"
+        "class48"
       ],
       "superClasses": [
-        "class39"
+        "class5"
       ]
     },
     {
-      "id": "class41",
+      "id": "class48",
       "iri": "http://bioontoapp.edu/ontologies/oso_hormiguero#OsoHormiguero",
       "baseIri": "http://bioontoapp.edu/ontologies/oso_hormiguero",
       "label": {
@@ -1283,19 +1466,19 @@
         "es": "Mamífero sin dientes con hocico largo y lengua pegajosa, experto en comer miles de hormigas y termitas cada día."
       },
       "subClasses": [
-        "class42",
-        "class43",
-        "class44",
-        "class53",
-        "class55"
+        "class49",
+        "class50",
+        "class51",
+        "class60",
+        "class62"
       ],
       "superClasses": [
-        "class11",
-        "class40"
+        "class47",
+        "class19"
       ]
     },
     {
-      "id": "class42",
+      "id": "class49",
       "iri": "http://bioontoapp.edu/ontologies/oso_hormiguero#OsoHormigueroGigante",
       "baseIri": "http://bioontoapp.edu/ontologies/oso_hormiguero",
       "label": {
@@ -1333,11 +1516,11 @@
         }
       ],
       "superClasses": [
-        "class41"
+        "class48"
       ]
     },
     {
-      "id": "class43",
+      "id": "class50",
       "iri": "http://bioontoapp.edu/ontologies/oso_hormiguero#Tamandua",
       "baseIri": "http://bioontoapp.edu/ontologies/oso_hormiguero",
       "label": {
@@ -1359,11 +1542,11 @@
         }
       ],
       "superClasses": [
-        "class41"
+        "class48"
       ]
     },
     {
-      "id": "class44",
+      "id": "class51",
       "iri": "http://bioontoapp.edu/ontologies/oso_hormiguero#OsoHormigueroEnano",
       "baseIri": "http://bioontoapp.edu/ontologies/oso_hormiguero",
       "label": {
@@ -1385,11 +1568,11 @@
         }
       ],
       "superClasses": [
-        "class41"
+        "class48"
       ]
     },
     {
-      "id": "class45",
+      "id": "class52",
       "iri": "http://bioontoapp.edu/ontologies/oso_hormiguero#Hormiga",
       "baseIri": "http://bioontoapp.edu/ontologies/oso_hormiguero",
       "label": {
@@ -1419,11 +1602,11 @@
         }
       ],
       "superClasses": [
-        "class12"
+        "class20"
       ]
     },
     {
-      "id": "class46",
+      "id": "class53",
       "iri": "http://bioontoapp.edu/ontologies/oso_hormiguero#Termita",
       "baseIri": "http://bioontoapp.edu/ontologies/oso_hormiguero",
       "label": {
@@ -1445,11 +1628,11 @@
         }
       ],
       "superClasses": [
-        "class12"
+        "class20"
       ]
     },
     {
-      "id": "class47",
+      "id": "class54",
       "iri": "http://bioontoapp.edu/ontologies/oso_hormiguero#LenguaPegajosa",
       "baseIri": "http://bioontoapp.edu/ontologies/oso_hormiguero",
       "label": {
@@ -1471,11 +1654,11 @@
         }
       ],
       "superClasses": [
-        "class6"
+        "class14"
       ]
     },
     {
-      "id": "class48",
+      "id": "class55",
       "iri": "http://bioontoapp.edu/ontologies/oso_hormiguero#GarrasLargasCurvas",
       "baseIri": "http://bioontoapp.edu/ontologies/oso_hormiguero",
       "label": {
@@ -1497,11 +1680,11 @@
         }
       ],
       "superClasses": [
-        "class6"
+        "class14"
       ]
     },
     {
-      "id": "class49",
+      "id": "class56",
       "iri": "http://bioontoapp.edu/ontologies/oso_hormiguero#HocicoAlargadoSinDientes",
       "baseIri": "http://bioontoapp.edu/ontologies/oso_hormiguero",
       "label": {
@@ -1523,11 +1706,11 @@
         }
       ],
       "superClasses": [
-        "class6"
+        "class14"
       ]
     },
     {
-      "id": "class50",
+      "id": "class57",
       "iri": "http://bioontoapp.edu/ontologies/oso_hormiguero#ColaPeludaEnAbanico",
       "baseIri": "http://bioontoapp.edu/ontologies/oso_hormiguero",
       "label": {
@@ -1549,11 +1732,11 @@
         }
       ],
       "superClasses": [
-        "class6"
+        "class14"
       ]
     },
     {
-      "id": "class51",
+      "id": "class58",
       "iri": "http://bioontoapp.edu/ontologies/oso_hormiguero#ColaPrensil",
       "baseIri": "http://bioontoapp.edu/ontologies/oso_hormiguero",
       "label": {
@@ -1575,11 +1758,11 @@
         }
       ],
       "superClasses": [
-        "class6"
+        "class14"
       ]
     },
     {
-      "id": "class52",
+      "id": "class59",
       "iri": "http://bioontoapp.edu/ontologies/oso_hormiguero#OlfatoSuperDesarrollado",
       "baseIri": "http://bioontoapp.edu/ontologies/oso_hormiguero",
       "label": {
@@ -1601,11 +1784,11 @@
         }
       ],
       "superClasses": [
-        "class6"
+        "class14"
       ]
     },
     {
-      "id": "class53",
+      "id": "class60",
       "iri": "http://bioontoapp.edu/ontologies/oso_hormiguero#ControladorBiologicoNatural",
       "baseIri": "http://bioontoapp.edu/ontologies/oso_hormiguero",
       "label": {
@@ -1617,11 +1800,11 @@
         "es": "Clase inferida: todo oso hormiguero que consume insectos sociales ayuda a mantener en equilibrio el ecosistema comiendo hasta 30,000 insectos al día."
       },
       "superClasses": [
-        "class41"
+        "class48"
       ]
     },
     {
-      "id": "class54",
+      "id": "class61",
       "iri": "http://bioontoapp.edu/ontologies/oso_hormiguero#DefensorConGarras",
       "baseIri": "http://bioontoapp.edu/ontologies/oso_hormiguero",
       "label": {
@@ -1633,11 +1816,11 @@
         "es": "Clase inferida: animal que posee garras largas y curvas capaces de excavar termiteros y defenderse poniéndose en dos patas."
       },
       "superClasses": [
-        "class1"
+        "class2"
       ]
     },
     {
-      "id": "class55",
+      "id": "class62",
       "iri": "http://bioontoapp.edu/ontologies/oso_hormiguero#AcrobataArboricola",
       "baseIri": "http://bioontoapp.edu/ontologies/oso_hormiguero",
       "label": {
@@ -1649,83 +1832,51 @@
         "es": "Clase inferida: oso hormiguero equipado con cola prensil para vivir y desplazarse por las ramas altas."
       },
       "superClasses": [
-        "class41"
+        "class48"
       ]
     },
     {
-      "id": "datatype57",
-      "iri": "http://www.w3.org/2001/XMLSchema#string",
-      "baseIri": "http://www.w3.org/2001/XMLSchema",
-      "label": {
-        "IRI-based": "string"
-      }
-    },
-    {
-      "id": "datatype58",
-      "iri": "http://www.w3.org/2001/XMLSchema#float",
-      "baseIri": "http://www.w3.org/2001/XMLSchema",
-      "label": {
-        "IRI-based": "float"
-      }
-    },
-    {
-      "id": "datatype59",
-      "iri": "http://www.w3.org/2001/XMLSchema#integer",
-      "baseIri": "http://www.w3.org/2001/XMLSchema",
-      "label": {
-        "IRI-based": "integer"
-      }
-    },
-    {
-      "id": "datatype60",
-      "iri": "http://www.w3.org/2001/XMLSchema#float",
-      "baseIri": "http://www.w3.org/2001/XMLSchema",
-      "label": {
-        "IRI-based": "float"
-      }
-    },
-    {
-      "id": "datatype61",
-      "iri": "http://www.w3.org/2001/XMLSchema#float",
-      "baseIri": "http://www.w3.org/2001/XMLSchema",
-      "label": {
-        "IRI-based": "float"
-      }
-    },
-    {
-      "id": "datatype62",
-      "iri": "http://www.w3.org/2001/XMLSchema#string",
-      "baseIri": "http://www.w3.org/2001/XMLSchema",
-      "label": {
-        "IRI-based": "string"
-      }
-    },
-    {
-      "id": "datatype63",
-      "iri": "http://www.w3.org/2001/XMLSchema#integer",
-      "baseIri": "http://www.w3.org/2001/XMLSchema",
-      "label": {
-        "IRI-based": "integer"
-      }
-    },
-    {
       "id": "datatype64",
-      "iri": "http://www.w3.org/2001/XMLSchema#integer",
+      "iri": "http://www.w3.org/2001/XMLSchema#string",
       "baseIri": "http://www.w3.org/2001/XMLSchema",
       "label": {
-        "IRI-based": "integer"
+        "IRI-based": "string"
       }
     },
     {
       "id": "datatype65",
-      "iri": "http://www.w3.org/2001/XMLSchema#string",
+      "iri": "http://www.w3.org/2001/XMLSchema#float",
       "baseIri": "http://www.w3.org/2001/XMLSchema",
       "label": {
-        "IRI-based": "string"
+        "IRI-based": "float"
       }
     },
     {
       "id": "datatype66",
+      "iri": "http://www.w3.org/2001/XMLSchema#integer",
+      "baseIri": "http://www.w3.org/2001/XMLSchema",
+      "label": {
+        "IRI-based": "integer"
+      }
+    },
+    {
+      "id": "datatype67",
+      "iri": "http://www.w3.org/2001/XMLSchema#float",
+      "baseIri": "http://www.w3.org/2001/XMLSchema",
+      "label": {
+        "IRI-based": "float"
+      }
+    },
+    {
+      "id": "datatype68",
+      "iri": "http://www.w3.org/2001/XMLSchema#float",
+      "baseIri": "http://www.w3.org/2001/XMLSchema",
+      "label": {
+        "IRI-based": "float"
+      }
+    },
+    {
+      "id": "datatype69",
       "iri": "http://www.w3.org/2001/XMLSchema#string",
       "baseIri": "http://www.w3.org/2001/XMLSchema",
       "label": {
@@ -1733,7 +1884,55 @@
       }
     },
     {
-      "id": "datatype67",
+      "id": "datatype70",
+      "iri": "http://www.w3.org/2001/XMLSchema#integer",
+      "baseIri": "http://www.w3.org/2001/XMLSchema",
+      "label": {
+        "IRI-based": "integer"
+      }
+    },
+    {
+      "id": "datatype71",
+      "iri": "http://www.w3.org/2001/XMLSchema#integer",
+      "baseIri": "http://www.w3.org/2001/XMLSchema",
+      "label": {
+        "IRI-based": "integer"
+      }
+    },
+    {
+      "id": "datatype72",
+      "iri": "http://www.w3.org/2001/XMLSchema#string",
+      "baseIri": "http://www.w3.org/2001/XMLSchema",
+      "label": {
+        "IRI-based": "string"
+      }
+    },
+    {
+      "id": "datatype73",
+      "iri": "http://www.w3.org/2001/XMLSchema#string",
+      "baseIri": "http://www.w3.org/2001/XMLSchema",
+      "label": {
+        "IRI-based": "string"
+      }
+    },
+    {
+      "id": "datatype74",
+      "iri": "http://www.w3.org/2001/XMLSchema#string",
+      "baseIri": "http://www.w3.org/2001/XMLSchema",
+      "label": {
+        "IRI-based": "string"
+      }
+    },
+    {
+      "id": "datatype75",
+      "iri": "http://www.w3.org/2001/XMLSchema#string",
+      "baseIri": "http://www.w3.org/2001/XMLSchema",
+      "label": {
+        "IRI-based": "string"
+      }
+    },
+    {
+      "id": "datatype76",
       "iri": "http://www.w3.org/2001/XMLSchema#string",
       "baseIri": "http://www.w3.org/2001/XMLSchema",
       "label": {
@@ -1944,31 +2143,31 @@
     },
     {
       "id": "prop51",
-      "type": "owl:objectProperty"
+      "type": "rdfs:SubClassOf"
     },
     {
       "id": "prop52",
-      "type": "owl:objectProperty"
+      "type": "rdfs:SubClassOf"
     },
     {
       "id": "prop53",
-      "type": "owl:objectProperty"
+      "type": "rdfs:SubClassOf"
     },
     {
       "id": "prop54",
-      "type": "owl:objectProperty"
+      "type": "rdfs:SubClassOf"
     },
     {
       "id": "prop55",
-      "type": "owl:objectProperty"
+      "type": "rdfs:SubClassOf"
     },
     {
       "id": "prop56",
-      "type": "owl:objectProperty"
+      "type": "rdfs:SubClassOf"
     },
     {
       "id": "prop57",
-      "type": "owl:objectProperty"
+      "type": "rdfs:SubClassOf"
     },
     {
       "id": "prop58",
@@ -1976,31 +2175,31 @@
     },
     {
       "id": "prop59",
-      "type": "owl:datatypeProperty"
+      "type": "owl:objectProperty"
     },
     {
       "id": "prop60",
-      "type": "owl:datatypeProperty"
+      "type": "owl:objectProperty"
     },
     {
       "id": "prop61",
-      "type": "owl:datatypeProperty"
+      "type": "owl:objectProperty"
     },
     {
       "id": "prop62",
-      "type": "owl:datatypeProperty"
+      "type": "owl:objectProperty"
     },
     {
       "id": "prop63",
-      "type": "owl:datatypeProperty"
+      "type": "owl:objectProperty"
     },
     {
       "id": "prop64",
-      "type": "owl:datatypeProperty"
+      "type": "owl:objectProperty"
     },
     {
       "id": "prop65",
-      "type": "owl:datatypeProperty"
+      "type": "owl:objectProperty"
     },
     {
       "id": "prop66",
@@ -2020,39 +2219,39 @@
     },
     {
       "id": "prop70",
-      "type": "owl:disjointWith"
+      "type": "owl:datatypeProperty"
     },
     {
       "id": "prop71",
-      "type": "owl:disjointWith"
+      "type": "owl:datatypeProperty"
     },
     {
       "id": "prop72",
-      "type": "owl:disjointWith"
+      "type": "owl:datatypeProperty"
     },
     {
       "id": "prop73",
-      "type": "owl:disjointWith"
+      "type": "owl:datatypeProperty"
     },
     {
       "id": "prop74",
-      "type": "owl:disjointWith"
+      "type": "owl:datatypeProperty"
     },
     {
       "id": "prop75",
-      "type": "owl:disjointWith"
+      "type": "owl:datatypeProperty"
     },
     {
       "id": "prop76",
-      "type": "owl:disjointWith"
+      "type": "owl:datatypeProperty"
     },
     {
       "id": "prop77",
-      "type": "owl:disjointWith"
+      "type": "owl:datatypeProperty"
     },
     {
       "id": "prop78",
-      "type": "owl:disjointWith"
+      "type": "owl:datatypeProperty"
     },
     {
       "id": "prop79",
@@ -2089,269 +2288,384 @@
     {
       "id": "prop87",
       "type": "owl:disjointWith"
+    },
+    {
+      "id": "prop88",
+      "type": "owl:disjointWith"
+    },
+    {
+      "id": "prop89",
+      "type": "owl:disjointWith"
+    },
+    {
+      "id": "prop90",
+      "type": "owl:disjointWith"
+    },
+    {
+      "id": "prop91",
+      "type": "owl:disjointWith"
+    },
+    {
+      "id": "prop92",
+      "type": "owl:disjointWith"
+    },
+    {
+      "id": "prop93",
+      "type": "owl:disjointWith"
+    },
+    {
+      "id": "prop94",
+      "type": "owl:disjointWith"
+    },
+    {
+      "id": "prop95",
+      "type": "owl:disjointWith"
+    },
+    {
+      "id": "prop96",
+      "type": "owl:disjointWith"
+    },
+    {
+      "id": "prop97",
+      "type": "owl:disjointWith"
+    },
+    {
+      "id": "prop98",
+      "type": "owl:disjointWith"
+    },
+    {
+      "id": "prop99",
+      "type": "owl:disjointWith"
+    },
+    {
+      "id": "prop100",
+      "type": "owl:disjointWith"
+    },
+    {
+      "id": "prop101",
+      "type": "owl:disjointWith"
+    },
+    {
+      "id": "prop102",
+      "type": "owl:disjointWith"
+    },
+    {
+      "id": "prop103",
+      "type": "owl:disjointWith"
+    },
+    {
+      "id": "prop104",
+      "type": "owl:disjointWith"
+    },
+    {
+      "id": "prop105",
+      "type": "owl:disjointWith"
+    },
+    {
+      "id": "prop106",
+      "type": "owl:disjointWith"
+    },
+    {
+      "id": "prop107",
+      "type": "owl:disjointWith"
     }
   ],
   "propertyAttribute": [
     {
       "id": "prop1",
-      "domain": "class7",
+      "domain": "class2",
       "range": "class1"
     },
     {
       "id": "prop2",
-      "domain": "class8",
-      "range": "class1"
+      "domain": "class3",
+      "range": "class2"
     },
     {
       "id": "prop3",
-      "domain": "class9",
-      "range": "class1"
+      "domain": "class4",
+      "range": "class2"
     },
     {
       "id": "prop4",
-      "domain": "class10",
-      "range": "class8"
+      "domain": "class5",
+      "range": "class3"
     },
     {
       "id": "prop5",
-      "domain": "class11",
-      "range": "class10"
+      "domain": "class6",
+      "range": "class3"
     },
     {
       "id": "prop6",
-      "domain": "class12",
+      "domain": "class7",
       "range": "class3"
     },
     {
       "id": "prop7",
-      "domain": "class13",
+      "domain": "class8",
       "range": "class3"
     },
     {
       "id": "prop8",
-      "domain": "class14",
+      "domain": "class9",
       "range": "class3"
     },
     {
       "id": "prop9",
       "domain": "class15",
-      "range": "class5"
+      "range": "class2"
     },
     {
       "id": "prop10",
       "domain": "class16",
-      "range": "class5"
+      "range": "class2"
     },
     {
       "id": "prop11",
       "domain": "class17",
-      "range": "class5"
+      "range": "class2"
     },
     {
       "id": "prop12",
       "domain": "class18",
-      "range": "class5"
+      "range": "class16"
     },
     {
       "id": "prop13",
       "domain": "class19",
-      "range": "class2"
+      "range": "class18"
     },
     {
       "id": "prop14",
       "domain": "class20",
-      "range": "class2"
+      "range": "class11"
     },
     {
       "id": "prop15",
       "domain": "class21",
-      "range": "class2"
+      "range": "class11"
     },
     {
       "id": "prop16",
       "domain": "class22",
-      "range": "class2"
+      "range": "class11"
     },
     {
       "id": "prop17",
       "domain": "class23",
-      "range": "class2"
+      "range": "class13"
     },
     {
       "id": "prop18",
       "domain": "class24",
-      "range": "class2"
+      "range": "class13"
     },
     {
       "id": "prop19",
       "domain": "class25",
-      "range": "class4"
+      "range": "class13"
     },
     {
       "id": "prop20",
       "domain": "class26",
-      "range": "class4"
+      "range": "class13"
     },
     {
       "id": "prop21",
       "domain": "class27",
-      "range": "class4"
+      "range": "class10"
     },
     {
       "id": "prop22",
       "domain": "class28",
-      "range": "class6"
+      "range": "class10"
     },
     {
       "id": "prop23",
       "domain": "class29",
-      "range": "class28"
+      "range": "class10"
     },
     {
       "id": "prop24",
       "domain": "class30",
-      "range": "class28"
+      "range": "class10"
     },
     {
       "id": "prop25",
       "domain": "class31",
-      "range": "class28"
+      "range": "class10"
     },
     {
       "id": "prop26",
       "domain": "class32",
-      "range": "class1"
+      "range": "class10"
     },
     {
       "id": "prop27",
       "domain": "class33",
-      "range": "class1"
+      "range": "class12"
     },
     {
       "id": "prop28",
       "domain": "class34",
-      "range": "class1"
+      "range": "class12"
     },
     {
       "id": "prop29",
       "domain": "class35",
-      "range": "class1"
+      "range": "class12"
     },
     {
       "id": "prop30",
       "domain": "class36",
-      "range": "class1"
+      "range": "class14"
     },
     {
       "id": "prop31",
       "domain": "class37",
-      "range": "class1"
+      "range": "class36"
     },
     {
       "id": "prop32",
       "domain": "class38",
-      "range": "class1"
+      "range": "class36"
     },
     {
       "id": "prop33",
       "domain": "class39",
-      "range": "class1"
+      "range": "class36"
     },
     {
       "id": "prop34",
       "domain": "class40",
-      "range": "class39"
+      "range": "class2"
     },
     {
       "id": "prop35",
       "domain": "class41",
-      "range": "class11"
+      "range": "class2"
     },
     {
       "id": "prop36",
-      "domain": "class41",
-      "range": "class40"
+      "domain": "class42",
+      "range": "class2"
     },
     {
       "id": "prop37",
-      "domain": "class42",
-      "range": "class41"
+      "domain": "class43",
+      "range": "class2"
     },
     {
       "id": "prop38",
-      "domain": "class43",
-      "range": "class41"
+      "domain": "class44",
+      "range": "class2"
     },
     {
       "id": "prop39",
-      "domain": "class44",
-      "range": "class41"
+      "domain": "class45",
+      "range": "class2"
     },
     {
       "id": "prop40",
-      "domain": "class45",
-      "range": "class12"
+      "domain": "class46",
+      "range": "class2"
     },
     {
       "id": "prop41",
-      "domain": "class46",
-      "range": "class12"
+      "domain": "class47",
+      "range": "class5"
     },
     {
       "id": "prop42",
-      "domain": "class47",
-      "range": "class6"
+      "domain": "class48",
+      "range": "class19"
     },
     {
       "id": "prop43",
       "domain": "class48",
-      "range": "class6"
+      "range": "class47"
     },
     {
       "id": "prop44",
       "domain": "class49",
-      "range": "class6"
+      "range": "class48"
     },
     {
       "id": "prop45",
       "domain": "class50",
-      "range": "class6"
+      "range": "class48"
     },
     {
       "id": "prop46",
       "domain": "class51",
-      "range": "class6"
+      "range": "class48"
     },
     {
       "id": "prop47",
       "domain": "class52",
-      "range": "class6"
+      "range": "class20"
     },
     {
       "id": "prop48",
       "domain": "class53",
-      "range": "class41"
+      "range": "class20"
     },
     {
       "id": "prop49",
       "domain": "class54",
-      "range": "class1"
+      "range": "class14"
     },
     {
       "id": "prop50",
       "domain": "class55",
-      "range": "class41"
+      "range": "class14"
     },
     {
       "id": "prop51",
+      "domain": "class56",
+      "range": "class14"
+    },
+    {
+      "id": "prop52",
+      "domain": "class57",
+      "range": "class14"
+    },
+    {
+      "id": "prop53",
+      "domain": "class58",
+      "range": "class14"
+    },
+    {
+      "id": "prop54",
+      "domain": "class59",
+      "range": "class14"
+    },
+    {
+      "id": "prop55",
+      "domain": "class60",
+      "range": "class48"
+    },
+    {
+      "id": "prop56",
+      "domain": "class61",
+      "range": "class2"
+    },
+    {
+      "id": "prop57",
+      "domain": "class62",
+      "range": "class48"
+    },
+    {
+      "id": "prop58",
       "iri": "http://bioontoapp.edu/ontologies/core#tieneHabitat",
       "baseIri": "http://bioontoapp.edu/ontologies/core",
       "label": {
         "es": "vive en",
         "IRI-based": "tieneHabitat"
       },
-      "domain": "class1",
-      "range": "class2",
+      "domain": "class2",
+      "range": "class10",
       "attributes": [
         "object",
         "external"
@@ -2361,15 +2675,15 @@
       }
     },
     {
-      "id": "prop52",
+      "id": "prop59",
       "iri": "http://bioontoapp.edu/ontologies/core#seAlimentaDe",
       "baseIri": "http://bioontoapp.edu/ontologies/core",
       "label": {
         "es": "se alimenta de",
         "IRI-based": "seAlimentaDe"
       },
-      "domain": "class1",
-      "range": "class3",
+      "domain": "class2",
+      "range": "class11",
       "attributes": [
         "object",
         "external"
@@ -2379,15 +2693,15 @@
       }
     },
     {
-      "id": "prop53",
+      "id": "prop60",
       "iri": "http://bioontoapp.edu/ontologies/core#perteneceAClase",
       "baseIri": "http://bioontoapp.edu/ontologies/core",
       "label": {
         "es": "pertenece a la taxonomía",
         "IRI-based": "perteneceAClase"
       },
-      "domain": "class1",
-      "range": "class4",
+      "domain": "class2",
+      "range": "class12",
       "attributes": [
         "object",
         "external"
@@ -2397,15 +2711,15 @@
       }
     },
     {
-      "id": "prop54",
+      "id": "prop61",
       "iri": "http://bioontoapp.edu/ontologies/core#esDepredadorDe",
       "baseIri": "http://bioontoapp.edu/ontologies/core",
       "label": {
         "es": "es depredador de",
         "IRI-based": "esDepredadorDe"
       },
-      "domain": "class1",
-      "range": "thing56",
+      "domain": "class2",
+      "range": "thing63",
       "attributes": [
         "object",
         "external"
@@ -2413,18 +2727,18 @@
       "comment": {
         "es": "Señala qué organismo caza o controla en la cadena alimenticia."
       },
-      "inverse": "prop55"
+      "inverse": "prop62"
     },
     {
-      "id": "prop55",
+      "id": "prop62",
       "iri": "http://bioontoapp.edu/ontologies/core#esPresaDe",
       "baseIri": "http://bioontoapp.edu/ontologies/core",
       "label": {
         "es": "es presa de",
         "IRI-based": "esPresaDe"
       },
-      "domain": "thing56",
-      "range": "class1",
+      "domain": "thing63",
+      "range": "class2",
       "attributes": [
         "object",
         "external"
@@ -2432,18 +2746,18 @@
       "comment": {
         "es": "Propiedad inversa automática que indica qué depredador se alimenta de este organismo."
       },
-      "inverse": "prop54"
+      "inverse": "prop61"
     },
     {
-      "id": "prop56",
+      "id": "prop63",
       "iri": "http://bioontoapp.edu/ontologies/core#tieneEstadoConservacion",
       "baseIri": "http://bioontoapp.edu/ontologies/core",
       "label": {
         "es": "estado de conservación",
         "IRI-based": "tieneEstadoConservacion"
       },
-      "domain": "class1",
-      "range": "class5",
+      "domain": "class2",
+      "range": "class13",
       "attributes": [
         "object",
         "external"
@@ -2453,15 +2767,15 @@
       }
     },
     {
-      "id": "prop57",
+      "id": "prop64",
       "iri": "http://bioontoapp.edu/ontologies/core#poseeCaracteristica",
       "baseIri": "http://bioontoapp.edu/ontologies/core",
       "label": {
         "es": "tiene el rasgo",
         "IRI-based": "poseeCaracteristica"
       },
-      "domain": "class1",
-      "range": "class6",
+      "domain": "class2",
+      "range": "class14",
       "attributes": [
         "object",
         "external"
@@ -2471,15 +2785,15 @@
       }
     },
     {
-      "id": "prop58",
+      "id": "prop65",
       "iri": "http://bioontoapp.edu/ontologies/core#tieneTipoReproduccion",
       "baseIri": "http://bioontoapp.edu/ontologies/core",
       "label": {
         "es": "tipo de reproducción",
         "IRI-based": "tieneTipoReproduccion"
       },
-      "domain": "class1",
-      "range": "class28",
+      "domain": "class2",
+      "range": "class36",
       "attributes": [
         "object",
         "external"
@@ -2489,15 +2803,15 @@
       }
     },
     {
-      "id": "prop59",
+      "id": "prop66",
       "iri": "http://bioontoapp.edu/ontologies/core#nombreCientifico",
       "baseIri": "http://bioontoapp.edu/ontologies/core",
       "label": {
         "es": "Nombre científico",
         "IRI-based": "nombreCientifico"
       },
-      "domain": "class1",
-      "range": "datatype57",
+      "domain": "class2",
+      "range": "datatype64",
       "attributes": [
         "datatype",
         "external"
@@ -2507,15 +2821,15 @@
       }
     },
     {
-      "id": "prop60",
+      "id": "prop67",
       "iri": "http://bioontoapp.edu/ontologies/core#pesoPromedioKg",
       "baseIri": "http://bioontoapp.edu/ontologies/core",
       "label": {
         "es": "Peso promedio (kg)",
         "IRI-based": "pesoPromedioKg"
       },
-      "domain": "class1",
-      "range": "datatype58",
+      "domain": "class2",
+      "range": "datatype65",
       "attributes": [
         "datatype",
         "external"
@@ -2525,15 +2839,15 @@
       }
     },
     {
-      "id": "prop61",
+      "id": "prop68",
       "iri": "http://bioontoapp.edu/ontologies/core#esperanzaVidaAnios",
       "baseIri": "http://bioontoapp.edu/ontologies/core",
       "label": {
         "es": "Esperanza de vida (años)",
         "IRI-based": "esperanzaVidaAnios"
       },
-      "domain": "class1",
-      "range": "datatype59",
+      "domain": "class2",
+      "range": "datatype66",
       "attributes": [
         "datatype",
         "external"
@@ -2543,15 +2857,15 @@
       }
     },
     {
-      "id": "prop62",
+      "id": "prop69",
       "iri": "http://bioontoapp.edu/ontologies/core#longitudCm",
       "baseIri": "http://bioontoapp.edu/ontologies/core",
       "label": {
         "es": "Longitud (cm)",
         "IRI-based": "longitudCm"
       },
-      "domain": "class1",
-      "range": "datatype60",
+      "domain": "class2",
+      "range": "datatype67",
       "attributes": [
         "datatype",
         "external"
@@ -2561,15 +2875,15 @@
       }
     },
     {
-      "id": "prop63",
+      "id": "prop70",
       "iri": "http://bioontoapp.edu/ontologies/core#alturaPromedioCm",
       "baseIri": "http://bioontoapp.edu/ontologies/core",
       "label": {
         "es": "Altura promedio (cm)",
         "IRI-based": "alturaPromedioCm"
       },
-      "domain": "class1",
-      "range": "datatype61",
+      "domain": "class2",
+      "range": "datatype68",
       "attributes": [
         "datatype",
         "external"
@@ -2579,15 +2893,15 @@
       }
     },
     {
-      "id": "prop64",
+      "id": "prop71",
       "iri": "http://bioontoapp.edu/ontologies/core#sexo",
       "baseIri": "http://bioontoapp.edu/ontologies/core",
       "label": {
         "es": "Sexo",
         "IRI-based": "sexo"
       },
-      "domain": "class1",
-      "range": "datatype62",
+      "domain": "class2",
+      "range": "datatype69",
       "attributes": [
         "datatype",
         "external"
@@ -2597,15 +2911,15 @@
       }
     },
     {
-      "id": "prop65",
+      "id": "prop72",
       "iri": "http://bioontoapp.edu/ontologies/core#periodoGestacionDias",
       "baseIri": "http://bioontoapp.edu/ontologies/core",
       "label": {
         "es": "Gestación / incubación (días)",
         "IRI-based": "periodoGestacionDias"
       },
-      "domain": "class1",
-      "range": "datatype63",
+      "domain": "class2",
+      "range": "datatype70",
       "attributes": [
         "datatype",
         "external"
@@ -2615,15 +2929,15 @@
       }
     },
     {
-      "id": "prop66",
+      "id": "prop73",
       "iri": "http://bioontoapp.edu/ontologies/core#criasPorCamada",
       "baseIri": "http://bioontoapp.edu/ontologies/core",
       "label": {
         "es": "Crías por camada / puesta",
         "IRI-based": "criasPorCamada"
       },
-      "domain": "class1",
-      "range": "datatype64",
+      "domain": "class2",
+      "range": "datatype71",
       "attributes": [
         "datatype",
         "external"
@@ -2633,15 +2947,51 @@
       }
     },
     {
-      "id": "prop67",
+      "id": "prop74",
+      "iri": "http://bioontoapp.edu/ontologies/core#cuidadosCrias",
+      "baseIri": "http://bioontoapp.edu/ontologies/core",
+      "label": {
+        "es": "Cuidado de las crías",
+        "IRI-based": "cuidadosCrias"
+      },
+      "domain": "class2",
+      "range": "datatype72",
+      "attributes": [
+        "datatype",
+        "external"
+      ],
+      "comment": {
+        "es": "Cómo nacen, crecen y son cuidadas las crías por sus padres."
+      }
+    },
+    {
+      "id": "prop75",
+      "iri": "http://bioontoapp.edu/ontologies/core#imagenUrl",
+      "baseIri": "http://bioontoapp.edu/ontologies/core",
+      "label": {
+        "es": "Imagen de la especie",
+        "IRI-based": "imagenUrl"
+      },
+      "domain": "class2",
+      "range": "datatype73",
+      "attributes": [
+        "datatype",
+        "external"
+      ],
+      "comment": {
+        "es": "Ruta o URL de la fotografía representativa específica de esta especie o ejemplar."
+      }
+    },
+    {
+      "id": "prop76",
       "iri": "http://bioontoapp.edu/ontologies/core#datoCurioso",
       "baseIri": "http://bioontoapp.edu/ontologies/core",
       "label": {
         "es": "Dato curioso",
         "IRI-based": "datoCurioso"
       },
-      "domain": "class1",
-      "range": "datatype65",
+      "domain": "class2",
+      "range": "datatype74",
       "attributes": [
         "datatype",
         "external"
@@ -2651,15 +3001,15 @@
       }
     },
     {
-      "id": "prop68",
+      "id": "prop77",
       "iri": "http://bioontoapp.edu/ontologies/core#regionGeografica",
       "baseIri": "http://bioontoapp.edu/ontologies/core",
       "label": {
         "es": "Región geográfica",
         "IRI-based": "regionGeografica"
       },
-      "domain": "class1",
-      "range": "datatype66",
+      "domain": "class2",
+      "range": "datatype75",
       "attributes": [
         "datatype",
         "external"
@@ -2669,15 +3019,15 @@
       }
     },
     {
-      "id": "prop69",
+      "id": "prop78",
       "iri": "http://bioontoapp.edu/ontologies/core#emojiIcono",
       "baseIri": "http://bioontoapp.edu/ontologies/core",
       "label": {
         "es": "Ícono visual",
         "IRI-based": "emojiIcono"
       },
-      "domain": "class1",
-      "range": "datatype67",
+      "domain": "class2",
+      "range": "datatype76",
       "attributes": [
         "datatype",
         "external"
@@ -2687,94 +3037,149 @@
       }
     },
     {
-      "id": "prop70",
-      "domain": "class8",
-      "range": "class7"
-    },
-    {
-      "id": "prop71",
-      "domain": "class8",
-      "range": "class9"
-    },
-    {
-      "id": "prop72",
-      "domain": "class25",
-      "range": "class27"
-    },
-    {
-      "id": "prop73",
-      "domain": "class25",
-      "range": "class26"
-    },
-    {
-      "id": "prop74",
-      "domain": "class16",
-      "range": "class15"
-    },
-    {
-      "id": "prop75",
-      "domain": "class16",
-      "range": "class18"
-    },
-    {
-      "id": "prop76",
-      "domain": "class16",
-      "range": "class17"
-    },
-    {
-      "id": "prop77",
-      "domain": "class15",
-      "range": "class18"
-    },
-    {
-      "id": "prop78",
-      "domain": "class15",
-      "range": "class17"
-    },
-    {
       "id": "prop79",
-      "domain": "class27",
-      "range": "class26"
+      "domain": "class7",
+      "range": "class6"
     },
     {
       "id": "prop80",
       "domain": "class7",
-      "range": "class9"
+      "range": "class5"
     },
     {
       "id": "prop81",
-      "domain": "class30",
-      "range": "class31"
+      "domain": "class7",
+      "range": "class9"
     },
     {
       "id": "prop82",
-      "domain": "class30",
-      "range": "class29"
+      "domain": "class7",
+      "range": "class8"
     },
     {
       "id": "prop83",
-      "domain": "class31",
-      "range": "class29"
+      "domain": "class6",
+      "range": "class5"
     },
     {
       "id": "prop84",
-      "domain": "class18",
-      "range": "class17"
+      "domain": "class6",
+      "range": "class9"
     },
     {
       "id": "prop85",
-      "domain": "class44",
-      "range": "class42"
+      "domain": "class6",
+      "range": "class8"
     },
     {
       "id": "prop86",
-      "domain": "class44",
-      "range": "class43"
+      "domain": "class16",
+      "range": "class15"
     },
     {
       "id": "prop87",
-      "domain": "class42",
-      "range": "class43"
+      "domain": "class16",
+      "range": "class17"
+    },
+    {
+      "id": "prop88",
+      "domain": "class33",
+      "range": "class35"
+    },
+    {
+      "id": "prop89",
+      "domain": "class33",
+      "range": "class34"
+    },
+    {
+      "id": "prop90",
+      "domain": "class24",
+      "range": "class23"
+    },
+    {
+      "id": "prop91",
+      "domain": "class24",
+      "range": "class26"
+    },
+    {
+      "id": "prop92",
+      "domain": "class24",
+      "range": "class25"
+    },
+    {
+      "id": "prop93",
+      "domain": "class23",
+      "range": "class26"
+    },
+    {
+      "id": "prop94",
+      "domain": "class23",
+      "range": "class25"
+    },
+    {
+      "id": "prop95",
+      "domain": "class35",
+      "range": "class34"
+    },
+    {
+      "id": "prop96",
+      "domain": "class15",
+      "range": "class17"
+    },
+    {
+      "id": "prop97",
+      "domain": "class4",
+      "range": "class3"
+    },
+    {
+      "id": "prop98",
+      "domain": "class5",
+      "range": "class9"
+    },
+    {
+      "id": "prop99",
+      "domain": "class5",
+      "range": "class8"
+    },
+    {
+      "id": "prop100",
+      "domain": "class38",
+      "range": "class39"
+    },
+    {
+      "id": "prop101",
+      "domain": "class38",
+      "range": "class37"
+    },
+    {
+      "id": "prop102",
+      "domain": "class39",
+      "range": "class37"
+    },
+    {
+      "id": "prop103",
+      "domain": "class9",
+      "range": "class8"
+    },
+    {
+      "id": "prop104",
+      "domain": "class26",
+      "range": "class25"
+    },
+    {
+      "id": "prop105",
+      "domain": "class51",
+      "range": "class49"
+    },
+    {
+      "id": "prop106",
+      "domain": "class51",
+      "range": "class50"
+    },
+    {
+      "id": "prop107",
+      "domain": "class49",
+      "range": "class50"
     }
   ]
 }

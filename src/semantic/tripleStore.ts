@@ -50,12 +50,24 @@ export class TripleStore {
   public sourceAuthors = new Map<string, string>();
   public sourceEmojis = new Map<string, string>();
   public sourceImages = new Map<string, string>();
+  public individualImages = new Map<string, string>();
 
-  addParsedOntology(parsed: ParsedOntology, author?: string, emoji?: string, imageUrl?: string) {
+  addParsedOntology(
+    parsed: ParsedOntology,
+    author?: string,
+    emoji?: string,
+    imageUrl?: string,
+    indImages?: Record<string, string>
+  ) {
     Object.assign(this.prefixes, parsed.prefixes);
     if (author) this.sourceAuthors.set(parsed.sourceId, author);
     if (emoji) this.sourceEmojis.set(parsed.sourceId, emoji);
     if (imageUrl) this.sourceImages.set(parsed.sourceId, imageUrl);
+    if (indImages) {
+      for (const [k, v] of Object.entries(indImages)) {
+        if (v) this.individualImages.set(k, v);
+      }
+    }
 
     for (const t of parsed.triples) {
       this.addTriple(t);
@@ -281,9 +293,13 @@ export class TripleStore {
       let sex: string | undefined;
       let gestationDays: number | undefined;
       let offspringCount: number | undefined;
+      let offspringCare: string | undefined;
       let region: string | undefined;
       let funFact: string | undefined;
-      let imageUrl: string | undefined = this.sourceImages.get(primarySource);
+      const shortName = getShortName(uri);
+      const uploadedIndImg = this.individualImages.get(uri) || this.individualImages.get(shortName);
+      let owlImageUrl: string | undefined;
+      const fallbackSourceImg = this.sourceImages.get(primarySource);
       let emoji = this.sourceEmojis.get(primarySource) || '🐾';
 
       for (const t of subjTriples) {
@@ -319,9 +335,11 @@ export class TripleStore {
           } else if (pName === 'criasPorCamada') {
             const n = parseInt(t.object, 10);
             if (!Number.isNaN(n)) offspringCount = n;
+          } else if (pName === 'cuidadosCrias') {
+            offspringCare = t.object;
           } else if (pName === 'regionGeografica') region = t.object;
           else if (pName === 'datoCurioso') funFact = t.object;
-          else if (pName === 'imagenUrl') imageUrl = t.object;
+          else if (pName === 'imagenUrl') owlImageUrl = t.object;
           else if (pName === 'emojiIcono') emoji = t.object;
         } else if (!t.object.startsWith('_:')) {
           const objTypes = this.getTypes(t.object, true).map((ot) => ot.object);
@@ -376,18 +394,51 @@ export class TripleStore {
       }
 
       const dietCandidates = ['Herbivoro', 'Carnivoro', 'Omnivoro', 'Insectivoro', 'Mirmecofago'];
-      const dietClasses = Array.from(allClassesMap.keys())
-        .map((u) => getShortName(u))
-        .filter((n) => dietCandidates.includes(n));
+      const allClassShortSet = new Set(Array.from(allClassesMap.keys()).map((u) => getShortName(u)));
+      const dietClasses = Array.from(allClassShortSet).filter((n) => dietCandidates.includes(n));
+
+      // Main organism classification group
+      const organismGroup = allClassShortSet.has('Mamifero')
+        ? 'Mamífero'
+        : allClassShortSet.has('Ave')
+        ? 'Ave'
+        : allClassShortSet.has('Anfibio')
+        ? 'Anfibio'
+        : allClassShortSet.has('Reptil')
+        ? 'Reptil'
+        : allClassShortSet.has('Pez')
+        ? 'Pez'
+        : allClassShortSet.has('Invertebrado')
+        ? 'Invertebrado'
+        : allClassShortSet.has('Vertebrado')
+        ? 'Vertebrado'
+        : 'Animal';
+
+      // Build clean hierarchical organism path (Organismo -> Animal -> Vertebrado -> Grupo -> Especie)
+      const organismPath: string[] = ['Organismo', 'Animal'];
+      if (allClassShortSet.has('Vertebrado')) organismPath.push('Vertebrado');
+      else if (allClassShortSet.has('Invertebrado')) organismPath.push('Invertebrado');
+      if (
+        organismGroup !== 'Animal' &&
+        organismGroup !== 'Vertebrado' &&
+        organismGroup !== 'Invertebrado'
+      ) {
+        organismPath.push(organismGroup);
+      }
+      if (explicitClasses[0] && !organismPath.includes(explicitClasses[0].label)) {
+        organismPath.push(explicitClasses[0].label);
+      }
+
+      const finalImageUrl = uploadedIndImg || owlImageUrl || fallbackSourceImg;
 
       profiles.push({
         uri,
-        shortName: getShortName(uri),
+        shortName,
         label: this.getLabel(uri),
         comment: this.getComment(uri),
         sourceId: primarySource,
         author: this.sourceAuthors.get(primarySource) || 'Integrante',
-        imageUrl,
+        imageUrl: finalImageUrl,
         emoji,
         scientificName,
         weightKg,
@@ -397,6 +448,9 @@ export class TripleStore {
         sex,
         gestationDays,
         offspringCount,
+        offspringCare,
+        organismGroup,
+        organismPath,
         region,
         funFact,
         explicitClasses,

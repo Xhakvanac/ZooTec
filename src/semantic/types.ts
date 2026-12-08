@@ -32,6 +32,7 @@ export const STANDARD_DATA_PROPERTIES = [
   'alturaPromedioCm',
   'esperanzaVidaAnios',
   'sexo',
+  'criasPorCamada',
 ] as const;
 
 export interface Triple {
@@ -121,6 +122,7 @@ export interface LoadedOntologyMeta {
   role: string;
   accentColor: string;
   imageUrl?: string;
+  individualImages?: Record<string, string>;
   emoji: string;
   isCore: boolean;
   isUserImported: boolean;
@@ -179,6 +181,9 @@ export interface AnimalProfile {
   sex?: string;
   gestationDays?: number;
   offspringCount?: number;
+  offspringCare?: string;
+  organismGroup: string;
+  organismPath: string[];
   region?: string;
   funFact?: string;
   explicitClasses: Array<{ uri: string; label: string }>;

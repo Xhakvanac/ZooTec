@@ -1,4 +1,4 @@
-# Documentación Oficial de la Ontología Base (`core_base.owl` — v1.1.0)
+# Documentación Oficial de la Ontología Base (`core_base.owl` — v1.2.0)
 
 Este documento es el **contrato semántico obligatorio** que todos los integrantes del grupo deben seguir al modelar su animal en **Protégé**, para asegurar compatibilidad total con la aplicación **ZooTec**, las consultas **SPARQL**, el **Razonador OWL** (HermiT/Pellet) y la visualización en **WebVOWL**.
 
@@ -11,20 +11,21 @@ Este documento es el **contrato semántico obligatorio** que todos los integrant
 | **Archivo Base** | `public/ontologies/core_base.owl` |
 | **IRI de la Ontología** | `http://bioontoapp.edu/ontologies/core` |
 | **Namespace / Prefijo** | `xmlns:core="http://bioontoapp.edu/ontologies/core#"` |
-| **Versión** | `1.1.0` |
+| **Versión** | `1.2.0` |
 | **Nombres de Clases** | `UpperCamelCase`, sin tildes ni caracteres especiales en la URI (ej. `OsoHormigueroGigante`) |
 | **Nombres de Propiedades** | `lowerCamelCase`, sin tildes ni caracteres especiales en la URI (ej. `alturaPromedioCm`) |
 | **Anotaciones Obligatorias** | `rdfs:label xml:lang="es"` y `rdfs:comment xml:lang="es"` en lenguaje claro y educativo para niños |
 
 ---
 
-## 2. Superclases Obligatorias (Jerarquía Base)
+## 2. Clasificación Principal como Organismos y Superclases Obligatorias
 
-Toda clase creada por cada integrante debe heredar (`rdfs:subClassOf`) directa o indirectamente de estas **6 superclases raíz**:
+La raíz superior de los seres vivos es **`core:Organismo`**, de la cual hereda `core:Animal` y sus grandes grupos biológicos. Toda clase creada por cada integrante debe conectarse a estas superclases:
 
 | Superclase (URI) | `rdfs:label` (`@es`) | Propósito / Uso Obligatorio |
 | :--- | :--- | :--- |
-| `core:Animal` | Animal | Raíz biológica de todos los animales, especies y subespecies del proyecto. |
+| `core:Organismo` | Organismo | Raíz principal de todo ser vivo representado en la ontología. |
+| `core:Animal` *(⊑ `core:Organismo`)* | Animal | Raíz biológica de todos los animales, especies y subespecies del proyecto. |
 | `core:Habitat` | Hábitat | Ecosistemas u hogares naturales donde viven los ejemplares. |
 | `core:Alimentacion` | Alimentación | Alimentos, plantas o presas que consumen los animales. |
 | `core:Taxonomia` | Taxonomía | Categorías científicas formales (clase, orden, familia) conectadas vía `core:perteneceAClase`. |
@@ -36,8 +37,16 @@ Toda clase creada por cada integrante debe heredar (`rdfs:subClassOf`) directa o
 
 ### Subclases Estándar Predefinidas en `core_base.owl`
 
-Para garantizar consultas cruzadas entre todos los integrantes, el archivo base ya incluye estas subclases listas para usar:
+Para garantizar consultas cruzadas y la organización por organismos en el Inicio de **ZooTec**, el archivo base incluye estas subclases listas para usar:
 
+* **Bajo `core:Organismo` → `core:Animal` (Clasificación Principal de Organismo):**
+  * `core:Vertebrado` (*Vertebrado*)
+    * `core:Mamifero` (*Mamífero*)
+    * `core:Ave` (*Ave*)
+    * `core:Anfibio` (*Anfibio*)
+    * `core:Reptil` (*Reptil*)
+    * `core:Pez` (*Pez*)
+  * `core:Invertebrado` (*Invertebrado*)
 * **Bajo `core:Animal` (Dieta):**
   * `core:Herbivoro` (*Herbívoro*)
   * `core:Carnivoro` (*Carnívoro*)
@@ -68,7 +77,11 @@ Para garantizar consultas cruzadas entre todos los integrantes, el archivo base 
 
 ## 3. Clases Disjuntas Obligatorias (`owl:disjointWith` / `owl:AllDisjointClasses`)
 
-Estas **4 particiones disjuntas** están definidas sí o sí en `core_base.owl` para asegurar consistencia lógica bajo **HermiT / Pellet** y evitar clasificaciones contradictorias:
+Estas **5 particiones disjuntas** están definidas sí o sí en `core_base.owl` para asegurar consistencia lógica bajo **HermiT / Pellet** y evitar clasificaciones contradictorias:
+
+### Bloque 0 — Disjunción de Clasificación Principal de Organismos (Obligatorio)
+* `core:Vertebrado` $\perp$ `core:Invertebrado`
+* `core:Mamifero` $\perp$ `core:Ave` $\perp$ `core:Anfibio` $\perp$ `core:Reptil` $\perp$ `core:Pez`
 
 ### Bloque 1 — Disjunción de Dietas (Obligatorio)
 * `core:Herbivoro` $\perp$ `core:Carnivoro` $\perp$ `core:Omnivoro`
@@ -121,10 +134,12 @@ Todos los atributos literales del animal (incluyendo **peso, altura, longitud, s
 | **Biológica — Vida** | `core:esperanzaVidaAnios` | Esperanza de vida (años) | `xsd:integer` | Sí | `"16"^^xsd:integer` |
 | **Biológica — Sexo** | `core:sexo` | Sexo | `xsd:string` | Sí | `"Macho"`, `"Hembra"` o `"Macho y Hembra (especie)"` |
 | **Reproducción** | `core:periodoGestacionDias` | Gestación / incubación (días) | `xsd:integer` | Recomendada | `"190"^^xsd:integer` |
-| **Reproducción** | `core:criasPorCamada` | Crías por camada / puesta | `xsd:integer` | Recomendada | `"1"^^xsd:integer` |
+| **Reproducción — Crías** | `core:criasPorCamada` | Crías por camada / puesta | `xsd:integer` | Sí | `"1"^^xsd:integer` |
+| **Reproducción — Crías** | `core:cuidadosCrias` | Cuidado de las crías | `xsd:string` | Recomendada | `"Nace 1 cría que viaja sobre el lomo de su mamá..."` |
 | **Ubicación** | `core:regionGeografica` | Región geográfica | `xsd:string` | Recomendada | `"Pantanal (Brasil, Bolivia y Paraguay)"` |
 | **Didáctica (UI)** | `core:datoCurioso` | Dato curioso | `xsd:string` | Recomendada | `"¡Come hasta 30,000 insectos al día!"` |
-| **Didáctica (UI)** | `core:emojiIcono` | Ícono visual | `xsd:string` | Recomendada | `"🐜"` |
+| **Fotografía por Especie** | `core:imagenUrl` | Imagen de la especie | `xsd:string` | Recomendada | `"/images/oso_hormiguero.jpg"` *(o se sube directo en ZooTec)* |
+| **Didáctica (UI)** | `core:emojiIcono` | Ícono visual (respaldo) | `xsd:string` | Opcional | `"🐜"` |
 
 *(Todas estas Data Properties tienen como dominio `core:Animal`.)*
 

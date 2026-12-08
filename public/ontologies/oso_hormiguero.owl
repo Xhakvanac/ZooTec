@@ -18,17 +18,11 @@
     </owl:Ontology>
 
     <!-- ================================================================ -->
-    <!-- JERARQUÍA DE CLASES DEL OSO HORMIGUERO                           -->
+    <!-- JERARQUÍA DE CLASES DEL OSO HORMIGUERO (Organismo > Mamífero)    -->
     <!-- ================================================================ -->
 
-    <owl:Class rdf:about="http://bioontoapp.edu/ontologies/oso_hormiguero#Mamifero">
-        <rdfs:subClassOf rdf:resource="http://bioontoapp.edu/ontologies/core#Animal"/>
-        <rdfs:label xml:lang="es">Mamífero</rdfs:label>
-        <rdfs:comment xml:lang="es">Animal de sangre caliente que tiene pelaje y alimenta a sus crías con leche materna.</rdfs:comment>
-    </owl:Class>
-
     <owl:Class rdf:about="http://bioontoapp.edu/ontologies/oso_hormiguero#Xenartro">
-        <rdfs:subClassOf rdf:resource="http://bioontoapp.edu/ontologies/oso_hormiguero#Mamifero"/>
+        <rdfs:subClassOf rdf:resource="http://bioontoapp.edu/ontologies/core#Mamifero"/>
         <rdfs:label xml:lang="es">Xenartro</rdfs:label>
         <rdfs:comment xml:lang="es">Familia muy antigua de mamíferos americanos que incluye osos hormigueros, perezosos y armadillos.</rdfs:comment>
     </owl:Class>
@@ -345,6 +339,8 @@
         <core:sexo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Macho (especie sin dimorfismo marcado)</core:sexo>
         <core:periodoGestacionDias rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">190</core:periodoGestacionDias>
         <core:criasPorCamada rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</core:criasPorCamada>
+        <core:cuidadosCrias rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Nace 1 sola cría que trepa inmediatamente a la espalda de su mamá y viaja allí de 6 a 9 meses hasta aprender a buscar termiteros.</core:cuidadosCrias>
+        <core:imagenUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">/images/oso_hormiguero.jpg</core:imagenUrl>
         <core:regionGeografica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Pantanal (Brasil, Bolivia y Paraguay)</core:regionGeografica>
         <core:emojiIcono rdf:datatype="http://www.w3.org/2001/XMLSchema#string">🐜</core:emojiIcono>
         <core:datoCurioso rdf:datatype="http://www.w3.org/2001/XMLSchema#string">¡Puede comer hasta 30,000 hormigas y termitas en un solo día, pero solo pasa 1 minuto en cada nido para no acabar con la colonia!</core:datoCurioso>
@@ -377,6 +373,8 @@
         <core:sexo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Hembra</core:sexo>
         <core:periodoGestacionDias rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">185</core:periodoGestacionDias>
         <core:criasPorCamada rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</core:criasPorCamada>
+        <core:cuidadosCrias rdf:datatype="http://www.w3.org/2001/XMLSchema#string">La hembra tiene 1 cría al año; la protege del calor cubriéndola con su cola peluda mientras duermen en el bosque seco.</core:cuidadosCrias>
+        <core:imagenUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">/images/oso_gran_chaco.jpg</core:imagenUrl>
         <core:regionGeografica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Gran Chaco (Argentina y Paraguay)</core:regionGeografica>
         <core:emojiIcono rdf:datatype="http://www.w3.org/2001/XMLSchema#string">🌿</core:emojiIcono>
         <core:datoCurioso rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Su temperatura corporal es de las más bajas entre los mamíferos (32.7 °C), lo que le ayuda a ahorrar energía.</core:datoCurioso>
@@ -404,6 +402,8 @@
         <core:sexo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Hembra (madre con cría en el lomo)</core:sexo>
         <core:periodoGestacionDias rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">190</core:periodoGestacionDias>
         <core:criasPorCamada rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</core:criasPorCamada>
+        <core:cuidadosCrias rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tiene 1 cría por parto cuyas rayas blancas y negras coinciden exactas con las de su madre para camuflarse al viajar sobre su lomo.</core:cuidadosCrias>
+        <core:imagenUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">/images/oso_centroamericano.jpg</core:imagenUrl>
         <core:regionGeografica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Selvas de Centroamérica y Colombia</core:regionGeografica>
         <core:emojiIcono rdf:datatype="http://www.w3.org/2001/XMLSchema#string">🌴</core:emojiIcono>
         <core:datoCurioso rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Aunque no lo parezca, es un gran nadador y usa su hocico largo como si fuera un esnórquel al cruzar ríos.</core:datoCurioso>
@@ -430,6 +430,8 @@
         <core:sexo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Macho y Hembra (especie)</core:sexo>
         <core:periodoGestacionDias rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">150</core:periodoGestacionDias>
         <core:criasPorCamada rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</core:criasPorCamada>
+        <core:cuidadosCrias rdf:datatype="http://www.w3.org/2001/XMLSchema#string">La mamá tiene 1 cría cada primavera, la lleva en su espalda entre las ramas y a veces la deja segura en un tronco hueco mientras come.</core:cuidadosCrias>
+        <core:imagenUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">/images/tamandua_norteno.jpg</core:imagenUrl>
         <core:regionGeografica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Sureste de México y Centroamérica</core:regionGeografica>
         <core:emojiIcono rdf:datatype="http://www.w3.org/2001/XMLSchema#string">🌳</core:emojiIcono>
         <core:datoCurioso rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Cuando se asusta se para en sus patas traseras, abre los brazos en pose de "abrazo" y libera un olor fuerte parecido al del zorrillo.</core:datoCurioso>
@@ -457,6 +459,8 @@
         <core:sexo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Macho y Hembra (especie)</core:sexo>
         <core:periodoGestacionDias rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">135</core:periodoGestacionDias>
         <core:criasPorCamada rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</core:criasPorCamada>
+        <core:cuidadosCrias rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Nace 1 diminuta cría que ambos padres cuidan en nidos de hojas secas en lo alto de los árboles, alimentándola con leche e insectos triturados.</core:cuidadosCrias>
+        <core:imagenUrl rdf:datatype="http://www.w3.org/2001/XMLSchema#string">/images/serafin_platanar.jpg</core:imagenUrl>
         <core:regionGeografica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Amazonía y selvas húmedas tropicales</core:regionGeografica>
         <core:emojiIcono rdf:datatype="http://www.w3.org/2001/XMLSchema#string">✨</core:emojiIcono>
         <core:datoCurioso rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Pesa menos que una botella de agua de medio litro y casi nunca baja al suelo en toda su vida.</core:datoCurioso>

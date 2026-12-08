@@ -36,7 +36,10 @@ export const OntologyMapView: React.FC<Props> = ({
   const [selectedEdge, setSelectedEdge] = useState<VowlEdge | null>(null);
 
   const [expandedClasses, setExpandedClasses] = useState<Record<string, boolean>>({
+    [`${NS.CORE}Organismo`]: true,
     [`${NS.CORE}Animal`]: true,
+    [`${NS.CORE}Vertebrado`]: true,
+    [`${NS.CORE}Mamifero`]: true,
     [`${NS.CORE}Habitat`]: false,
     [`${NS.CORE}Alimentacion`]: false,
     [`${NS.CORE}Taxonomia`]: false,
@@ -63,7 +66,14 @@ export const OntologyMapView: React.FC<Props> = ({
     );
 
     const coreSuperSet = new Set([
+      `${NS.CORE}Organismo`,
       `${NS.CORE}Animal`,
+      `${NS.CORE}Vertebrado`,
+      `${NS.CORE}Mamifero`,
+      `${NS.CORE}Ave`,
+      `${NS.CORE}Anfibio`,
+      `${NS.CORE}Reptil`,
+      `${NS.CORE}Pez`,
       `${NS.CORE}Habitat`,
       `${NS.CORE}Alimentacion`,
       `${NS.CORE}Taxonomia`,
@@ -94,9 +104,11 @@ export const OntologyMapView: React.FC<Props> = ({
       }
     }
 
-    // Always include the 6 root superclasses + TipoReproduccion so Object Properties connect cleanly
+    // Always include the root superclasses + TipoReproduccion so Object Properties connect cleanly
     [
+      `${NS.CORE}Organismo`,
       `${NS.CORE}Animal`,
+      `${NS.CORE}Vertebrado`,
       `${NS.CORE}Habitat`,
       `${NS.CORE}Alimentacion`,
       `${NS.CORE}Taxonomia`,
@@ -192,6 +204,7 @@ export const OntologyMapView: React.FC<Props> = ({
         'alturaPromedioCm',
         'esperanzaVidaAnios',
         'sexo',
+        'criasPorCamada',
         'periodoGestacionDias',
       ]);
 
@@ -531,7 +544,7 @@ export const OntologyMapView: React.FC<Props> = ({
   };
 
   const rootSuperClasses = [
-    `${NS.CORE}Animal`,
+    `${NS.CORE}Organismo`,
     `${NS.CORE}Habitat`,
     `${NS.CORE}Alimentacion`,
     `${NS.CORE}Taxonomia`,

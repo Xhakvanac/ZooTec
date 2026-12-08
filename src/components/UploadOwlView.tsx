@@ -1,11 +1,23 @@
 import React, { useState } from 'react';
-import { Upload, Globe, Download, CheckCircle2, AlertTriangle, XCircle, Trash2, FileCode2, Camera, Image as ImageIcon } from 'lucide-react';
+import {
+  Upload,
+  Globe,
+  Download,
+  CheckCircle2,
+  AlertTriangle,
+  XCircle,
+  Trash2,
+  FileCode2,
+  Camera,
+  Image as ImageIcon,
+  Images,
+} from 'lucide-react';
 import { pickNextColor, removeUserOntology, saveUserOntology } from '../semantic/ontologyManager';
 import { parseOntology } from '../semantic/owlParser';
 import { runReasoner } from '../semantic/reasoner';
 import { validateOntology } from '../semantic/schemaValidator';
 import { TripleStore } from '../semantic/tripleStore';
-import { LoadedOntologyMeta, ValidationReport } from '../semantic/types';
+import { AnimalProfile, LoadedOntologyMeta, ValidationReport } from '../semantic/types';
 import { AnimalAvatar } from './AnimalAvatar';
 
 interface Props {
@@ -14,11 +26,7 @@ interface Props {
   onReload: () => Promise<void>;
 }
 
-/**
- * Resizes and compresses an uploaded image client-side so it fits comfortably
- * inside localStorage while looking crisp on mobile cards, modals, and graphs.
- */
-async function compressImageToDataUrl(file: File, maxSize = 420): Promise<string> {
+async function compressImageToDataUrl(file: File, maxSize = 360): Promise<string> {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onerror = () => reject(new Error('No se pudo leer la imagen seleccionada.'));
@@ -38,7 +46,7 @@ async function compressImageToDataUrl(file: File, maxSize = 420): Promise<string
           return;
         }
         ctx.drawImage(img, 0, 0, w, h);
-        resolve(canvas.toDataURL('image/jpeg', 0.84));
+        resolve(canvas.toDataURL('image/jpeg', 0.78));
       };
       img.src = String(reader.result);
     };
@@ -49,9 +57,11 @@ async function compressImageToDataUrl(file: File, maxSize = 420): Promise<string
 export const UploadOwlView: React.FC<Props> = ({ ontologies, coreRawText, onReload }) => {
   const [animalName, setAnimalName] = useState('');
   const [authorName, setAuthorName] = useState('');
-  const [photoDataUrl, setPhotoDataUrl] = useState('');
-  const [photoUrlInput, setPhotoUrlInput] = useState('');
-  const [photoFileName, setPhotoFileName] = useState('');
+  const [coverPhotoDataUrl, setCoverPhotoDataUrl] = useState('');
+  const [coverPhotoUrlInput, setCoverPhotoUrlInput] = useState('');
+  const [coverFileName, setCoverFileName] = useState('');
+  const [detectedSpecies, setDetectedSpecies] = useState<AnimalProfile[]>([]);
+  const [speciesPhotos, setSpeciesPhotos] = useState<Record<string, string>>({});
   const [githubUrl, setGithubUrl] = useState('');
   const [fileName, setFileName] = useState('');
   const [rawContent, setRawContent] = useState('');
@@ -61,7 +71,7 @@ export const UploadOwlView: React.FC<Props> = ({ ontologies, coreRawText, onRelo
   const [successMsg, setSuccessMsg] = useState('');
   const [loadingUrl, setLoadingUrl] = useState(false);
 
-  const activePhotoUrl = photoDataUrl || photoUrlInput.trim();
+  const activeCoverUrl = coverPhotoDataUrl || coverPhotoUrlInput.trim();
 
   const analyzeOwlText = (text: string, fName: string) => {
     setErrorMsg('');
@@ -76,10 +86,20 @@ export const UploadOwlView: React.FC<Props> = ({ ontologies, coreRawText, onRelo
       tempStore.addParsedOntology(parsed);
       const reasoning = runReasoner(tempStore);
       const report = validateOntology(parsed, tempStore, false);
+      const foundAnimals = tempStore.getAllAnimalProfiles(candidateId);
 
       setRawContent(text);
       setFileName(fName);
       setPreviewReport(report);
+      setDetectedSpecies(foundAnimals);
+
+      // Pre-fill any core:imagenUrl already declared inside the .owl
+      const initialMap: Record<string, string> = {};
+      for (const sp of foundAnimals) {
+        if (sp.imageUrl) initialMap[sp.shortName] = sp.imageUrl;
+      }
+      setSpeciesPhotos(initialMap);
+
       setPreviewStats({
         classes: parsed.declaredClasses.length,
         inds: parsed.declaredIndividuals.length,
@@ -91,6 +111,8 @@ export const UploadOwlView: React.FC<Props> = ({ ontologies, coreRawText, onRelo
     } catch (err) {
       setPreviewReport(null);
       setPreviewStats(null);
+      setDetectedSpecies([]);
+      setSpeciesPhotos({});
       setErrorMsg(err instanceof Error ? err.message : 'No se pudo procesar el archivo OWL.');
     }
   };
@@ -102,17 +124,29 @@ export const UploadOwlView: React.FC<Props> = ({ ontologies, coreRawText, onRelo
     analyzeOwlText(text, file.name);
   };
 
-  const handlePhotoChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleCoverPhotoChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
     setErrorMsg('');
     try {
-      const compressed = await compressImageToDataUrl(file);
-      setPhotoDataUrl(compressed);
-      setPhotoFileName(file.name);
-      setPhotoUrlInput('');
+      const compressed = await compressImageToDataUrl(file, 400);
+      setCoverPhotoDataUrl(compressed);
+      setCoverFileName(file.name);
+      setCoverPhotoUrlInput('');
     } catch (err) {
-      setErrorMsg(err instanceof Error ? err.message : 'Error al procesar la fotografía.');
+      setErrorMsg(err instanceof Error ? err.message : 'Error al procesar la foto de portada.');
+    }
+  };
+
+  const handleSpeciesPhotoChange = async (shortName: string, e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setErrorMsg('');
+    try {
+      const compressed = await compressImageToDataUrl(file, 340);
+      setSpeciesPhotos((prev) => ({ ...prev, [shortName]: compressed }));
+    } catch (err) {
+      setErrorMsg(err instanceof Error ? err.message : 'Error al procesar la foto de la especie.');
     }
   };
 
@@ -147,30 +181,42 @@ export const UploadOwlView: React.FC<Props> = ({ ontologies, coreRawText, onRelo
       '_' +
       Date.now().toString().slice(-4);
 
-    saveUserOntology({
-      id,
-      fileName: fileName || `${id}.owl`,
-      animalName: animalName.trim() || 'Nuevo Animal',
-      author: authorName.trim() || 'Integrante del Grupo',
-      accentColor: pickNextColor(ontologies.length),
-      imageUrl: activePhotoUrl || undefined,
-      emoji: '🐾',
-      rawText: rawContent,
-    });
+    // If user didn't pick a separate cover photo, reuse the first species photo as cover
+    const firstSpeciesPhoto = Object.values(speciesPhotos)[0];
+    const finalCover = activeCoverUrl || firstSpeciesPhoto || undefined;
+
+    try {
+      saveUserOntology({
+        id,
+        fileName: fileName || `${id}.owl`,
+        animalName: animalName.trim() || 'Nuevo Animal',
+        author: authorName.trim() || 'Integrante del Grupo',
+        accentColor: pickNextColor(ontologies.length),
+        imageUrl: finalCover,
+        individualImages: Object.keys(speciesPhotos).length > 0 ? speciesPhotos : undefined,
+        emoji: '🐾',
+        rawText: rawContent,
+      });
+    } catch {
+      setErrorMsg('Las imágenes son demasiado pesadas para el almacenamiento local. Prueba subir fotos más ligeras.');
+      return;
+    }
 
     await onReload();
     setSuccessMsg(
-      `¡Listo! "${animalName || fileName}" y su fotografía ya aparecen en el Directorio, Grafo WebVOWL, Consultas y Juegos.`
+      `¡Listo! "${animalName || fileName}" y las fotos de sus ${detectedSpecies.length} especies ya aparecen en Inicio, Grafo WebVOWL, Consultas y Juegos.`
     );
     setRawContent('');
     setFileName('');
     setPreviewReport(null);
     setPreviewStats(null);
+    setDetectedSpecies([]);
+    setSpeciesPhotos({});
     setAnimalName('');
     setAuthorName('');
-    setPhotoDataUrl('');
-    setPhotoUrlInput('');
-    setPhotoFileName('');
+    setCoverPhotoDataUrl('');
+    setCoverPhotoUrlInput('');
+    setCoverFileName('');
     setGithubUrl('');
   };
 
@@ -190,6 +236,7 @@ export const UploadOwlView: React.FC<Props> = ({ ontologies, coreRawText, onRelo
   };
 
   const osoOnt = ontologies.find((o) => o.id === 'oso_hormiguero');
+  const assignedPhotosCount = detectedSpecies.filter((sp) => Boolean(speciesPhotos[sp.shortName])).length;
 
   return (
     <div>
@@ -197,7 +244,7 @@ export const UploadOwlView: React.FC<Props> = ({ ontologies, coreRawText, onRelo
       <div className="card" style={{ background: 'linear-gradient(135deg, #ecfdf5, #e0f2fe)' }}>
         <h3 style={{ fontSize: '0.96rem', marginBottom: 4 }}>📦 Plantillas Base para el Grupo (Protégé)</h3>
         <p style={{ fontSize: '0.78rem', color: 'var(--ink-muted)', margin: '0 0 10px' }}>
-          Descarga <code>core_base.owl</code> y el ejemplo del <strong>Oso Hormiguero</strong> para que cada integrante modele su animal con las mismas superclases y propiedades.
+          Descarga <code>core_base.owl</code> (v1.2 con clasificación de Organismos y Crías) y el ejemplo del <strong>Oso Hormiguero</strong>.
         </p>
         <div style={{ display: 'flex', gap: 7, flexWrap: 'wrap' }}>
           <button className="btn btn-primary btn-sm" onClick={() => downloadFile(coreRawText, 'core_base.owl')}>
@@ -214,13 +261,13 @@ export const UploadOwlView: React.FC<Props> = ({ ontologies, coreRawText, onRelo
       {/* Upload & Validate OWL Form (UC-06) */}
       <div className="card">
         <h3 style={{ fontSize: '1rem', marginBottom: 6, display: 'flex', alignItems: 'center', gap: 6 }}>
-          <Upload size={17} color="#16a34a" /> Cargar Ontología .OWL y Foto del Animal
+          <Upload size={17} color="#16a34a" /> Subir Ontología .OWL y Fotos por Especie
         </h3>
         <p style={{ fontSize: '0.78rem', color: 'var(--ink-muted)', margin: '0 0 12px' }}>
-          Sube tu archivo RDF/XML (<code>.owl</code>) o Turtle (<code>.ttl</code>) junto con la fotografía representativa del ejemplar. Esa foto se mostrará en toda la app.
+          Paso 1: sube tu archivo <code>.owl</code> o <code>.ttl</code>. ZooTec detectará automáticamente cada especie/ejemplar para que subas su fotografía específica.
         </p>
 
-        {/* OWL File Picker */}
+        {/* STEP 1: OWL File Picker */}
         <label
           style={{
             display: 'block',
@@ -235,10 +282,10 @@ export const UploadOwlView: React.FC<Props> = ({ ontologies, coreRawText, onRelo
         >
           <FileCode2 size={26} color="#16a34a" style={{ marginBottom: 4 }} />
           <div style={{ fontWeight: 800, fontSize: '0.85rem', color: '#166534' }}>
-            {fileName ? `📄 ${fileName}` : '1. Toca aquí para elegir archivo .owl o .ttl'}
+            {fileName ? `📄 ${fileName}` : 'Paso 1: Toca aquí para elegir archivo .owl o .ttl'}
           </div>
           <div style={{ fontSize: '0.72rem', color: 'var(--ink-muted)', marginTop: 2 }}>
-            Ej. jaguar_garcia.owl, ajolote_mendoza.owl
+            Ej. aura_tinosa_romero.owl, jaguar_garcia.owl
           </div>
           <input
             type="file"
@@ -262,7 +309,25 @@ export const UploadOwlView: React.FC<Props> = ({ ontologies, coreRawText, onRelo
           </button>
         </div>
 
-        {/* Representative Animal Photo Uploader (Replaces Emoji Picker!) */}
+        {/* Metadata fields */}
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, marginBottom: 12 }}>
+          <input
+            type="text"
+            className="input-field"
+            placeholder="Animal principal (ej. Aura Tiñosa)"
+            value={animalName}
+            onChange={(e) => setAnimalName(e.target.value)}
+          />
+          <input
+            type="text"
+            className="input-field"
+            placeholder="Integrante (ej. Luz Fátima)"
+            value={authorName}
+            onChange={(e) => setAuthorName(e.target.value)}
+          />
+        </div>
+
+        {/* Cover Photo (Group representative) */}
         <div
           style={{
             background: '#f8fafc',
@@ -274,69 +339,116 @@ export const UploadOwlView: React.FC<Props> = ({ ontologies, coreRawText, onRelo
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
             <AnimalAvatar
-              imageUrl={activePhotoUrl}
-              label={animalName || 'Vista previa del animal'}
+              imageUrl={activeCoverUrl || Object.values(speciesPhotos)[0]}
+              label={animalName || 'Portada del grupo'}
               fallbackEmoji="📷"
-              size={68}
+              size={62}
               borderColor="#93c5fd"
             />
             <div style={{ flex: 1, minWidth: 0 }}>
-              <strong style={{ fontSize: '0.85rem', color: '#1e3a8a', display: 'block', marginBottom: 4 }}>
-                2. Foto representativa del ejemplar
+              <strong style={{ fontSize: '0.84rem', color: '#1e3a8a', display: 'block', marginBottom: 4 }}>
+                Paso 2: Foto de portada del grupo animal
               </strong>
-              <label className="btn btn-soft btn-sm" style={{ cursor: 'pointer', marginBottom: 6 }}>
-                <Camera size={14} /> {photoFileName ? 'Cambiar foto' : 'Subir foto (JPG / PNG)'}
+              <label className="btn btn-soft btn-sm" style={{ cursor: 'pointer' }}>
+                <Camera size={14} /> {coverFileName ? 'Cambiar portada' : 'Subir portada (JPG/PNG)'}
                 <input
                   type="file"
                   accept="image/*"
-                  onChange={handlePhotoChange}
+                  onChange={handleCoverPhotoChange}
                   style={{ display: 'none' }}
                 />
               </label>
-              {photoFileName && (
-                <div style={{ fontSize: '0.71rem', color: '#15803d', fontWeight: 700 }}>
-                  ✓ {photoFileName} (optimizada para la app)
-                </div>
-              )}
             </div>
           </div>
-
           <div style={{ marginTop: 8, display: 'flex', alignItems: 'center', gap: 6 }}>
             <ImageIcon size={15} color="#64748b" />
             <input
               type="url"
               className="input-field"
               style={{ padding: '7px 10px', fontSize: '0.78rem' }}
-              placeholder="O pega URL directa de una imagen (opcional)"
-              value={photoUrlInput}
+              placeholder="O pega URL de imagen de portada (opcional)"
+              value={coverPhotoUrlInput}
               onChange={(e) => {
-                setPhotoUrlInput(e.target.value);
+                setCoverPhotoUrlInput(e.target.value);
                 if (e.target.value.trim()) {
-                  setPhotoDataUrl('');
-                  setPhotoFileName('');
+                  setCoverPhotoDataUrl('');
+                  setCoverFileName('');
                 }
               }}
             />
           </div>
         </div>
 
-        {/* Metadata fields */}
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, marginBottom: 10 }}>
-          <input
-            type="text"
-            className="input-field"
-            placeholder="Animal (ej. Jaguar)"
-            value={animalName}
-            onChange={(e) => setAnimalName(e.target.value)}
-          />
-          <input
-            type="text"
-            className="input-field"
-            placeholder="Integrante (ej. Ana García)"
-            value={authorName}
-            onChange={(e) => setAuthorName(e.target.value)}
-          />
-        </div>
+        {/* STEP 3: Per-Species Specific Photos! */}
+        {detectedSpecies.length > 0 && (
+          <div
+            style={{
+              background: '#f0fdf4',
+              border: '2px solid #86efac',
+              borderRadius: 16,
+              padding: 12,
+              marginBottom: 12,
+            }}
+          >
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8, gap: 6, flexWrap: 'wrap' }}>
+              <strong style={{ fontSize: '0.86rem', color: '#14532d', display: 'flex', alignItems: 'center', gap: 5 }}>
+                <Images size={16} color="#16a34a" /> Paso 3: Fotos específicas por especie ({detectedSpecies.length})
+              </strong>
+              <span className="badge badge-green">
+                {assignedPhotosCount}/{detectedSpecies.length} con foto propia
+              </span>
+            </div>
+            <p style={{ fontSize: '0.74rem', color: '#166534', margin: '0 0 10px' }}>
+              Asigna una fotografía distinta a cada especie/ejemplar detectado en tu <code>.owl</code>. Si dejas alguna sin foto, usará la portada.
+            </p>
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+              {detectedSpecies.map((sp) => {
+                const spImg = speciesPhotos[sp.shortName];
+                return (
+                  <div
+                    key={sp.uri}
+                    style={{
+                      background: '#ffffff',
+                      border: '1.5px solid #bbf7d0',
+                      borderRadius: 13,
+                      padding: '8px 10px',
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: 10,
+                    }}
+                  >
+                    <AnimalAvatar
+                      imageUrl={spImg || activeCoverUrl}
+                      label={sp.label}
+                      fallbackEmoji="📷"
+                      size={48}
+                      borderColor={spImg ? '#16a34a' : '#cbd5e1'}
+                    />
+                    <div style={{ flex: 1, minWidth: 0 }}>
+                      <strong style={{ fontSize: '0.82rem', display: 'block', color: 'var(--ink)' }}>
+                        {sp.label}
+                      </strong>
+                      <div style={{ fontSize: '0.71rem', color: 'var(--ink-muted)' }}>
+                        {sp.scientificName || sp.organismGroup}
+                        {sp.offspringCount !== undefined ? ` · 👶 ${sp.offspringCount} cría(s)` : ''}
+                      </div>
+                    </div>
+                    <label className={`btn btn-sm ${spImg ? 'btn-outline' : 'btn-soft'}`} style={{ cursor: 'pointer', flexShrink: 0 }}>
+                      <Camera size={13} /> {spImg ? 'Cambiar' : 'Foto'}
+                      <input
+                        type="file"
+                        accept="image/*"
+                        onChange={(e) => handleSpeciesPhotoChange(sp.shortName, e)}
+                        style={{ display: 'none' }}
+                      />
+                    </label>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        )}
 
         {errorMsg && (
           <div style={{ background: '#ffe4e6', color: '#9f1239', padding: 10, borderRadius: 12, fontSize: '0.8rem', fontWeight: 700, marginBottom: 10 }}>
@@ -381,7 +493,7 @@ export const UploadOwlView: React.FC<Props> = ({ ontologies, coreRawText, onRelo
 
             <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginBottom: 8 }}>
               <span className="badge badge-sky">{previewStats.classes} clases</span>
-              <span className="badge badge-sky">{previewStats.inds} individuos</span>
+              <span className="badge badge-sky">{detectedSpecies.length} especies/ejemplares</span>
               <span className="badge badge-purple">✨ {previewStats.inferred} tripletas inferidas</span>
             </div>
 
@@ -399,7 +511,7 @@ export const UploadOwlView: React.FC<Props> = ({ ontologies, coreRawText, onRelo
               style={{ width: '100%', marginTop: 12 }}
               onClick={handleCommitImport}
             >
-              ✅ Integrar Ontología y Foto a ZooTec
+              ✅ Integrar Ontología y Fotos de Especies a ZooTec
             </button>
           </div>
         )}
