@@ -1,3 +1,10 @@
+import {
+  deleteCloudOntology,
+  fetchCloudOntologies,
+  insertCloudOntology,
+  isCloudDbConfigured,
+  SharedOntologyRecord,
+} from './cloudDb';
 import { parseOntology } from './owlParser';
 import { ReasoningSummary, runReasoner } from './reasoner';
 import { validateOntology } from './schemaValidator';
@@ -5,18 +12,6 @@ import { TripleStore } from './tripleStore';
 import { AnimalProfile, LoadedOntologyMeta, ParsedOntology } from './types';
 
 const STORAGE_KEY = 'bioonto_kids_user_ontologies_v1';
-
-interface StoredUserOntology {
-  id: string;
-  fileName: string;
-  animalName: string;
-  author: string;
-  accentColor: string;
-  imageUrl?: string;
-  individualImages?: Record<string, string>;
-  emoji?: string;
-  rawText: string;
-}
 
 interface ManifestFile {
   core: string;
@@ -39,11 +34,13 @@ export interface KnowledgeBaseState {
   animals: AnimalProfile[];
   reasoning: ReasoningSummary;
   coreRawText: string;
+  cloudStatus: 'connected' | 'local_only' | 'error';
+  cloudError?: string;
 }
 
 const PALETTE = ['#16a34a', '#d97706', '#0284c7', '#9333ea', '#e11d48', '#0d9488'];
 
-export function getSavedUserOntologies(): StoredUserOntology[] {
+export function getSavedUserOntologies(): SharedOntologyRecord[] {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return [];
@@ -54,15 +51,38 @@ export function getSavedUserOntologies(): StoredUserOntology[] {
   }
 }
 
-export function saveUserOntology(entry: StoredUserOntology): void {
+function saveLocalUserOntology(entry: SharedOntologyRecord): void {
   const existing = getSavedUserOntologies().filter((e) => e.id !== entry.id);
   existing.push(entry);
   localStorage.setItem(STORAGE_KEY, JSON.stringify(existing));
 }
 
-export function removeUserOntology(id: string): void {
+function removeLocalUserOntology(id: string): void {
   const existing = getSavedUserOntologies().filter((e) => e.id !== id);
   localStorage.setItem(STORAGE_KEY, JSON.stringify(existing));
+}
+
+export async function saveUserOntology(
+  entry: SharedOntologyRecord
+): Promise<{ savedIn: 'cloud' | 'local' }> {
+  if (isCloudDbConfigured()) {
+    await insertCloudOntology(entry);
+    try {
+      saveLocalUserOntology(entry);
+    } catch {
+      // Ignore localStorage quota error when already stored in cloud DB
+    }
+    return { savedIn: 'cloud' };
+  }
+  saveLocalUserOntology(entry);
+  return { savedIn: 'local' };
+}
+
+export async function removeUserOntology(id: string): Promise<void> {
+  if (isCloudDbConfigured()) {
+    await deleteCloudOntology(id);
+  }
+  removeLocalUserOntology(id);
 }
 
 export async function loadKnowledgeBase(): Promise<KnowledgeBaseState> {
@@ -150,10 +170,34 @@ export async function loadKnowledgeBase(): Promise<KnowledgeBaseState> {
     });
   }
 
-  // 3. Parse user-imported ontologies from localStorage
-  const userEntries = getSavedUserOntologies();
+  // 3. Load shared user ontologies from Cloud DB (Supabase) + fallback local entries
+  let cloudStatus: KnowledgeBaseState['cloudStatus'] = 'local_only';
+  let cloudError: string | undefined;
+  const mergedUserMap = new Map<string, { record: SharedOntologyRecord; fromCloud: boolean }>();
+
+  const localEntries = getSavedUserOntologies();
+  for (const loc of localEntries) {
+    mergedUserMap.set(loc.id, { record: loc, fromCloud: false });
+  }
+
+  if (isCloudDbConfigured()) {
+    const cloudRes = await fetchCloudOntologies();
+    if (cloudRes.ok) {
+      cloudStatus = 'connected';
+      // When cloud DB is active, cloud records are the shared source of truth
+      mergedUserMap.clear();
+      for (const rec of cloudRes.records) {
+        mergedUserMap.set(rec.id, { record: rec, fromCloud: true });
+      }
+    } else {
+      cloudStatus = 'error';
+      cloudError = cloudRes.error;
+    }
+  }
+
+  const userEntries = Array.from(mergedUserMap.values());
   for (let i = 0; i < userEntries.length; i++) {
-    const u = userEntries[i];
+    const { record: u, fromCloud } = userEntries[i];
     try {
       const parsed = parseOntology(u.rawText, u.id);
       store.addParsedOntology(
@@ -172,7 +216,7 @@ export async function loadKnowledgeBase(): Promise<KnowledgeBaseState> {
           comment: parsed.comment,
           animalName: u.animalName,
           author: u.author || parsed.creator || 'Integrante',
-          role: 'Importado en la app',
+          role: fromCloud ? '☁️ Compartido en BDD' : '📱 Guardado local',
           accentColor: u.accentColor || PALETTE[(i + 1) % PALETTE.length],
           imageUrl: u.imageUrl,
           individualImages: u.individualImages,
@@ -184,7 +228,7 @@ export async function loadKnowledgeBase(): Promise<KnowledgeBaseState> {
         },
       });
     } catch {
-      // Ignore corrupted localStorage entry
+      // Ignore corrupted entry
     }
   }
 
@@ -221,6 +265,8 @@ export async function loadKnowledgeBase(): Promise<KnowledgeBaseState> {
     animals,
     reasoning,
     coreRawText,
+    cloudStatus,
+    cloudError,
   };
 }
 

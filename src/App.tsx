@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { Home, Network, Search, Gamepad2, Upload, Compass, Microscope } from 'lucide-react';
+import { Home, Network, Search, Gamepad2, Upload, Compass, Microscope, RefreshCw } from 'lucide-react';
 import { AnimalDetailModal } from './components/AnimalDetailModal';
 import { DirectoryView } from './components/DirectoryView';
 import { GamesHubView } from './components/GamesHubView';
@@ -56,14 +56,25 @@ export const App: React.FC = () => {
           </div>
         </div>
 
-        <button
-          className={`mode-toggle ${scientificMode ? 'scientific' : ''}`}
-          onClick={() => setScientificMode((m) => !m)}
-          title="Cambia entre vista didáctica para niños y vista técnica de Ingeniería del Conocimiento"
-        >
-          {scientificMode ? <Microscope size={14} /> : <Compass size={14} />}
-          {scientificMode ? 'Modo Científico' : 'Modo Niños'}
-        </button>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+          <button
+            className="mode-toggle"
+            style={{ padding: '6px 8px' }}
+            onClick={() => refreshKB()}
+            title="Sincronizar ontologías compartidas"
+            aria-label="Sincronizar ontologías compartidas"
+          >
+            <RefreshCw size={14} />
+          </button>
+          <button
+            className={`mode-toggle ${scientificMode ? 'scientific' : ''}`}
+            onClick={() => setScientificMode((m) => !m)}
+            title="Cambia entre vista didáctica para niños y vista técnica de Ingeniería del Conocimiento"
+          >
+            {scientificMode ? <Microscope size={14} /> : <Compass size={14} />}
+            {scientificMode ? 'Científico' : 'Niños'}
+          </button>
+        </div>
       </header>
 
       {/* Scientific Mode Status Ribbon */}
@@ -141,6 +152,8 @@ export const App: React.FC = () => {
               <UploadOwlView
                 ontologies={kb.ontologies}
                 coreRawText={kb.coreRawText}
+                cloudStatus={kb.cloudStatus}
+                cloudError={kb.cloudError}
                 onReload={refreshKB}
               />
             )}

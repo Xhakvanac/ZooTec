@@ -1,58 +1,58 @@
-# Despliegue en Render — ZooTec
+# Despliegue en Render + Base de Datos Compartida (Supabase) — ZooTec
 
-El proyecto ya está configurado para desplegarse gratis y sin fallas en **Render** como **Static Site** (recomendado: carga instantánea, HTTPS automático, sin *cold starts* y sirviendo las ontologías `.owl` / `.json` con cabeceras CORS y MIME correctas).
+Con esta configuración, **cualquier integrante que entre a tu enlace de Render desde su celular o PC** podrá subir su archivo `.owl` y las fotos de cada especie, y **todos los demás lo verán automáticamente**.
 
 ---
 
-## Paso 1 — Subir el proyecto a GitHub
+## Paso 1 — Crear la Base de Datos gratis en Supabase (2 minutos)
 
-Abre PowerShell dentro de la carpeta del proyecto (`c:\Users\AVRB9\Downloads\AliciaGod\aplicación`) y ejecuta:
+1. Entra a **https://supabase.com/** → inicia sesión (puedes usar GitHub) → clic en **New Project**.
+2. Ponle nombre `zootec-db`, elige una contraseña y crea el proyecto.
+3. En el menú izquierdo de Supabase ve a **SQL Editor** → **New query**.
+4. Copia y pega todo el contenido del archivo **`supabase/schema.sql`** de este proyecto y presiona **Run** (debe decir `Success`).
+5. Ahora ve en el menú izquierdo a **Project Settings** (ícono de engrane ⚙️) → **Data API** (o **API**) y copia estos 2 datos:
+   * **Project URL** (ej. `https://abcdefghijk.supabase.co`)
+   * **anon / public key** (o *Publishable key*)
+
+---
+
+## Paso 2 — Subir los nuevos cambios a GitHub
+
+Abre PowerShell en la carpeta del proyecto (`c:\Users\AVRB9\Downloads\AliciaGod\aplicación`) y ejecuta:
 
 ```powershell
-git init
 git add .
-git commit -m "ZooTec: plantilla base con Oso Hormiguero lista para Render"
-git branch -M main
-git remote add origin https://github.com/TU_USUARIO/TU_REPOSITORIO.git
-git push -u origin main
+git commit -m "ZooTec: fotos por especie, organismos, crias y BDD compartida Supabase"
+git push origin main
 ```
 
-*(Nota: `.gitignore` ya excluye `node_modules/` y `dist/` automáticamente.)*
+---
+
+## Paso 3 — Conectar la BDD en Render y actualizar la app
+
+1. Entra a tu servicio **`zootec`** en **https://dashboard.render.com/**.
+2. En el menú izquierdo del servicio haz clic en **Environment**.
+3. Agrega estas **2 variables de entorno** (Environment Variables):
+   * `VITE_SUPABASE_URL` → pega tu **Project URL** de Supabase
+   * `VITE_SUPABASE_ANON_KEY` → pega tu **anon public key** de Supabase
+4. Haz clic en **Save Changes**.
+5. Arriba a la derecha haz clic en **Manual Deploy** → **Clear build cache & deploy** (para que Vite compile con las 2 variables nuevas).
+
+> **Importante:** En Vite las variables `VITE_...` se inyectan durante el `build`. Por eso es obligatorio hacer un **Deploy** después de guardar las variables en Render.
 
 ---
 
-## Paso 2 — Desplegar en Render (2 formas)
+## Paso 4 — Verificar que todos ven los animales
 
-### Opción A — Automática con Blueprint (`render.yaml`) — Recomendada
-1. Entra a **https://dashboard.render.com/** e inicia sesión con GitHub.
-2. Haz clic en **New +** → **Blueprint**.
-3. Selecciona tu repositorio de GitHub.
-4. Render leerá automáticamente `render.yaml`, configurará todo y te dará tu URL pública:  
-   `https://zootec.onrender.com` *(o el nombre que elijas)*.
-
-### Opción B — Manual como Static Site
-Si prefieres crearlo manualmente (**New +** → **Static Site**):
-* **Build Command:** `npm install && npm run build`
-* **Publish Directory:** `dist`
-* *(En Redirects/Rewrites)*: Source `/*` → Destination `/index.html` → Action **Rewrite**.
+1. Abre tu enlace público de Render (en **Services → zootec**, debajo del título arriba a la izquierda).
+2. Entra a la pestaña **`.OWL`**: arriba debe aparecer el banner verde:  
+   **`Base de Datos Compartida (Supabase) Conectada`**.
+3. Sube ahí el archivo corregido `public/ontologies/aura_tinosa_romero.owl` junto con las fotos de sus especies y presiona **`Guardar y Compartir con Todo el Equipo`**.
+4. Abre el mismo link desde otro celular o en ventana de incógnito: **verás el Oso Hormiguero + el Aura Tiñosa y todas sus especies en Inicio, Mapa WebVOWL, Consultas y el juego ¿Quién Soy?**
 
 ---
 
-## Paso 3 — Cómo agregan sus animales tus compañeros en Render
-
-1. **Prueba inmediata en el celular (sin tocar GitHub):**  
-   Cualquiera entra a la URL de Render → pestaña **`.OWL`** → sube su archivo `animal_apellido.owl` y la **foto de su animal** → se valida y aparece en toda la app.
-2. **Integración permanente para todo el grupo (Pull Request):**  
-   Cada integrante agrega en GitHub:
-   * Su ontología en `public/ontologies/animal_apellido.owl`
-   * Su foto en `public/images/animal_apellido.jpg`
-   * Su registro en `public/ontologies/manifest.json`  
-   Al hacer merge a `main`, **Render recompila y publica automáticamente** la app con el nuevo animal visible para todos.
-
----
-
-## Enlaces directos públicos que quedarán activos en Render
-Una vez desplegada tu app en `https://TU-APP.onrender.com`, también podrás compartir directo:
-* **Ontología Base:** `https://TU-APP.onrender.com/ontologies/core_base.owl`
-* **Ontología Oso Hormiguero:** `https://TU-APP.onrender.com/ontologies/oso_hormiguero.owl`
-* **JSON para WebVOWL:** `https://TU-APP.onrender.com/ontologies/oso_hormiguero.json`
+## Enlaces directos públicos activos en Render
+* **Ontología Base:** `https://TU-LINK.onrender.com/ontologies/core_base.owl`
+* **Ontología Oso Hormiguero:** `https://TU-LINK.onrender.com/ontologies/oso_hormiguero.owl`
+* **JSON para WebVOWL:** `https://TU-LINK.onrender.com/ontologies/oso_hormiguero.json`

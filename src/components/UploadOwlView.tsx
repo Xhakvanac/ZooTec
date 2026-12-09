@@ -11,6 +11,9 @@ import {
   Camera,
   Image as ImageIcon,
   Images,
+  Cloud,
+  CloudOff,
+  RefreshCw,
 } from 'lucide-react';
 import { pickNextColor, removeUserOntology, saveUserOntology } from '../semantic/ontologyManager';
 import { parseOntology } from '../semantic/owlParser';
@@ -23,6 +26,8 @@ import { AnimalAvatar } from './AnimalAvatar';
 interface Props {
   ontologies: LoadedOntologyMeta[];
   coreRawText: string;
+  cloudStatus: 'connected' | 'local_only' | 'error';
+  cloudError?: string;
   onReload: () => Promise<void>;
 }
 
@@ -54,7 +59,13 @@ async function compressImageToDataUrl(file: File, maxSize = 360): Promise<string
   });
 }
 
-export const UploadOwlView: React.FC<Props> = ({ ontologies, coreRawText, onReload }) => {
+export const UploadOwlView: React.FC<Props> = ({
+  ontologies,
+  coreRawText,
+  cloudStatus,
+  cloudError,
+  onReload,
+}) => {
   const [animalName, setAnimalName] = useState('');
   const [authorName, setAuthorName] = useState('');
   const [coverPhotoDataUrl, setCoverPhotoDataUrl] = useState('');
@@ -70,6 +81,7 @@ export const UploadOwlView: React.FC<Props> = ({ ontologies, coreRawText, onRelo
   const [errorMsg, setErrorMsg] = useState('');
   const [successMsg, setSuccessMsg] = useState('');
   const [loadingUrl, setLoadingUrl] = useState(false);
+  const [savingToDb, setSavingToDb] = useState(false);
 
   const activeCoverUrl = coverPhotoDataUrl || coverPhotoUrlInput.trim();
 
@@ -185,8 +197,10 @@ export const UploadOwlView: React.FC<Props> = ({ ontologies, coreRawText, onRelo
     const firstSpeciesPhoto = Object.values(speciesPhotos)[0];
     const finalCover = activeCoverUrl || firstSpeciesPhoto || undefined;
 
+    setSavingToDb(true);
+    setErrorMsg('');
     try {
-      saveUserOntology({
+      const result = await saveUserOntology({
         id,
         fileName: fileName || `${id}.owl`,
         animalName: animalName.trim() || 'Nuevo Animal',
@@ -197,32 +211,43 @@ export const UploadOwlView: React.FC<Props> = ({ ontologies, coreRawText, onRelo
         emoji: '🐾',
         rawText: rawContent,
       });
-    } catch {
-      setErrorMsg('Las imágenes son demasiado pesadas para el almacenamiento local. Prueba subir fotos más ligeras.');
-      return;
-    }
 
-    await onReload();
-    setSuccessMsg(
-      `¡Listo! "${animalName || fileName}" y las fotos de sus ${detectedSpecies.length} especies ya aparecen en Inicio, Grafo WebVOWL, Consultas y Juegos.`
-    );
-    setRawContent('');
-    setFileName('');
-    setPreviewReport(null);
-    setPreviewStats(null);
-    setDetectedSpecies([]);
-    setSpeciesPhotos({});
-    setAnimalName('');
-    setAuthorName('');
-    setCoverPhotoDataUrl('');
-    setCoverPhotoUrlInput('');
-    setCoverFileName('');
-    setGithubUrl('');
+      await onReload();
+      setSuccessMsg(
+        result.savedIn === 'cloud'
+          ? `¡Guardado en la Base de Datos Compartida! "${animalName || fileName}" y las fotos de sus ${detectedSpecies.length} especies ya son visibles para todos los dispositivos.`
+          : `¡Listo en modo local! "${animalName || fileName}" se guardó en este dispositivo. (Configura Supabase en Render para compartirlo con todo el equipo.)`
+      );
+      setRawContent('');
+      setFileName('');
+      setPreviewReport(null);
+      setPreviewStats(null);
+      setDetectedSpecies([]);
+      setSpeciesPhotos({});
+      setAnimalName('');
+      setAuthorName('');
+      setCoverPhotoDataUrl('');
+      setCoverPhotoUrlInput('');
+      setCoverFileName('');
+      setGithubUrl('');
+    } catch (err) {
+      setErrorMsg(
+        err instanceof Error
+          ? err.message
+          : 'No se pudo guardar la ontología. Verifica la conexión o el tamaño de las imágenes.'
+      );
+    } finally {
+      setSavingToDb(false);
+    }
   };
 
   const handleRemove = async (id: string) => {
-    removeUserOntology(id);
-    await onReload();
+    try {
+      await removeUserOntology(id);
+      await onReload();
+    } catch (err) {
+      setErrorMsg(err instanceof Error ? err.message : 'No se pudo eliminar la ontología.');
+    }
   };
 
   const downloadFile = (content: string, name: string) => {
@@ -240,6 +265,57 @@ export const UploadOwlView: React.FC<Props> = ({ ontologies, coreRawText, onRelo
 
   return (
     <div>
+      {/* Cloud Database Status Banner */}
+      <div
+        className="card"
+        style={{
+          padding: 11,
+          background:
+            cloudStatus === 'connected'
+              ? '#ecfdf5'
+              : cloudStatus === 'error'
+              ? '#fff1f2'
+              : '#fffbeb',
+          borderColor:
+            cloudStatus === 'connected'
+              ? '#86efac'
+              : cloudStatus === 'error'
+              ? '#fda4af'
+              : '#fde68a',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          gap: 8,
+        }}
+      >
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+          {cloudStatus === 'connected' ? (
+            <Cloud size={18} color="#16a34a" />
+          ) : (
+            <CloudOff size={18} color={cloudStatus === 'error' ? '#e11d48' : '#d97706'} />
+          )}
+          <div style={{ fontSize: '0.76rem' }}>
+            <strong style={{ display: 'block', color: 'var(--ink)' }}>
+              {cloudStatus === 'connected'
+                ? 'Base de Datos Compartida (Supabase) Conectada'
+                : cloudStatus === 'error'
+                ? 'Error conectando a Supabase'
+                : 'Modo Local (sin BDD compartida)'}
+            </strong>
+            <span style={{ color: 'var(--ink-muted)' }}>
+              {cloudStatus === 'connected'
+                ? 'Todo lo que subas aquí lo verán tus compañeros desde cualquier celular.'
+                : cloudStatus === 'error'
+                ? cloudError || 'Verifica VITE_SUPABASE_URL, la clave y el SQL de la tabla.'
+                : 'Configura Supabase en Render para que todos compartan las ontologías.'}
+            </span>
+          </div>
+        </div>
+        <button className="btn btn-outline btn-sm" style={{ padding: 6 }} onClick={() => onReload()} title="Sincronizar">
+          <RefreshCw size={14} />
+        </button>
+      </div>
+
       {/* Starter Templates Download */}
       <div className="card" style={{ background: 'linear-gradient(135deg, #ecfdf5, #e0f2fe)' }}>
         <h3 style={{ fontSize: '0.96rem', marginBottom: 4 }}>📦 Plantillas Base para el Grupo (Protégé)</h3>
@@ -510,8 +586,13 @@ export const UploadOwlView: React.FC<Props> = ({ ontologies, coreRawText, onRelo
               className="btn btn-primary"
               style={{ width: '100%', marginTop: 12 }}
               onClick={handleCommitImport}
+              disabled={savingToDb}
             >
-              ✅ Integrar Ontología y Fotos de Especies a ZooTec
+              {savingToDb
+                ? '⏳ Guardando en Base de Datos...'
+                : cloudStatus === 'connected'
+                ? '☁️ Guardar y Compartir con Todo el Equipo'
+                : '✅ Integrar Ontología y Fotos de Especies a ZooTec'}
             </button>
           </div>
         )}
